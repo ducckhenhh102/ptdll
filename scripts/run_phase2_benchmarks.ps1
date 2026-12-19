@@ -33,9 +33,15 @@ function Resolve-HostPort {
         }
     } catch {}
     try {
-        $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, $PreferredHostPort)
-        $listener.Start()
-        $listener.Stop()
+        $existingListen = Get-NetTCPConnection -LocalPort $PreferredHostPort -State Listen -ErrorAction SilentlyContinue
+        if ($existingListen) {
+            return $FallbackHostPort
+        }
+        foreach ($addr in @([System.Net.IPAddress]::Any, [System.Net.IPAddress]::IPv6Any)) {
+            $listener = [System.Net.Sockets.TcpListener]::new($addr, $PreferredHostPort)
+            $listener.Start()
+            $listener.Stop()
+        }
         return $PreferredHostPort
     } catch {
         return $FallbackHostPort
@@ -234,7 +240,7 @@ Invoke-HadoopCli @(
 )
 
 Write-Host "=== Starting Javalin Web Demo ==="
-& docker compose -f $ComposeFile up -d web-demo
+& docker compose -f $ComposeFile up -d --force-recreate web-demo
 if ($LASTEXITCODE -ne 0) {
     throw "Failed to start web-demo container."
 }
