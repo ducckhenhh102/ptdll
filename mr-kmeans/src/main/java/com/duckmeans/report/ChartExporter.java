@@ -31,9 +31,11 @@ import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.GradientPaint;
 import java.awt.Graphics2D;
+import java.awt.Polygon;
 import java.awt.RenderingHints;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
+import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -57,6 +59,10 @@ public final class ChartExporter {
     public static final String CHART_HEATMAP = "chart_heatmap.png";
     public static final String CHART_SHUFFLE_COUNTERS = "chart_shuffle_counters.png";
     public static final String CHART_INIT_CONVERGENCE = "chart_init_convergence.png";
+    public static final String DIAGRAM_HDFS_YARN = "diagram_hdfs_yarn.png";
+    public static final String DIAGRAM_SHUFFLE_MODES = "diagram_shuffle_modes.png";
+    public static final String DIAGRAM_PIPELINE_E2E = "diagram_pipeline_e2e.png";
+    public static final String CHART_EDA_STACKSAMPLE = "chart_eda_stacksample.png";
 
     private static final int CHART_WIDTH = 2200;
     private static final int CHART_HEIGHT = 1300;
@@ -104,6 +110,10 @@ public final class ChartExporter {
         exportHeatmapChart(heatmap, chartsDir.resolve(CHART_HEATMAP));
         exportShuffleCountersChart(benchmarks, chartsDir.resolve(CHART_SHUFFLE_COUNTERS));
         exportInitConvergenceChart(benchmarks, chartsDir.resolve(CHART_INIT_CONVERGENCE));
+        exportHdfsYarnDiagram(chartsDir.resolve(DIAGRAM_HDFS_YARN));
+        exportShuffleModesDiagram(benchmarks, chartsDir.resolve(DIAGRAM_SHUFFLE_MODES));
+        exportPipelineE2eDiagram(summary, chartsDir.resolve(DIAGRAM_PIPELINE_E2E));
+        exportEdaStacksampleChart(summary, heatmap, chartsDir.resolve(CHART_EDA_STACKSAMPLE));
     }
 
     private static void exportKSweepChart(MetricsExporter.KSweepData kSweep,
@@ -594,6 +604,483 @@ public final class ChartExporter {
                 return "In-Mapper Combining";
             default:
                 return mode;
+        }
+    }
+
+    private static void exportHdfsYarnDiagram(Path outPng) throws IOException {
+        int w = 2200;
+        int h = 1150;
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = createDiagramGraphics(img, w, h);
+
+        drawDiagramHeader(g, w,
+                "Kiến trúc tổng quan Cụm Apache Hadoop 3.3.6 (HDFS + YARN trên Docker)",
+                "Mô hình 4 container Pseudo-Distributed kết hợp Web Demo Javalin (mạng nội bộ duckmeans)");
+
+        // Client box
+        drawBox(g, 80, 220, 360, 230, new Color(239, 246, 255), BLUE,
+                "Hadoop Client / Driver",
+                new String[]{
+                        "PipelineMain (Java 8)",
+                        "hadoop jar mr-kmeans.jar",
+                        "hdfs dfs -put / -get",
+                        "Nộp Job & đọc Counters"
+                });
+
+        // HDFS Region
+        drawGroupPanel(g, 520, 210, 760, 860, new Color(240, 253, 244), EMERALD,
+                "TẦNG LƯU TRỮ PHÂN TÁN — HDFS (/duckmeans/)");
+        drawBox(g, 570, 285, 660, 260, Color.WHITE, EMERALD,
+                "NameNode (duckmeans-namenode)",
+                new String[]{
+                        "• Quản lý Metadata & Namespace /duckmeans/",
+                        "• Theo dõi Block Mapping & Trạng thái DataNode",
+                        "• RPC nội bộ: namenode:9000",
+                        "• Web UI giám sát: http://localhost:9870"
+                });
+        drawBox(g, 570, 660, 660, 350, Color.WHITE, EMERALD,
+                "DataNode (duckmeans-datanode)",
+                new String[]{
+                        "• Lưu trữ khối dữ liệu vật lý (replication = 1)",
+                        "• /duckmeans/raw/questions.tsv & tags.csv",
+                        "• /duckmeans/vocab/vocab.tsv (15.000 từ)",
+                        "• /duckmeans/vectors/ (SequenceFile L2)",
+                        "• /duckmeans/runs/ (centroids & metrics)"
+                });
+        drawArrow(g, 900, 545, 900, 660, EMERALD, "Heartbeat & Block Reports");
+
+        // YARN Region
+        drawGroupPanel(g, 1340, 210, 780, 860, new Color(255, 251, 235), AMBER,
+                "TẦNG ĐIỀU PHỐI TÀI NGUYÊN & TÍNH TOÁN — YARN");
+        drawBox(g, 1390, 285, 680, 260, Color.WHITE, AMBER,
+                "ResourceManager (duckmeans-resourcemanager)",
+                new String[]{
+                        "• Lập lịch Capacity Scheduler toàn cụm",
+                        "• Cấp phát Container cho ApplicationMaster",
+                        "• Ghi nhận trạng thái & lịch sử Job (SUCCEEDED)",
+                        "• Web UI: http://localhost:8088 (:18088)"
+                });
+        drawBox(g, 1390, 660, 680, 350, Color.WHITE, AMBER,
+                "NodeManager (4 GB RAM / 4 vCPU)",
+                new String[]{
+                        "• Container: duckmeans-nodemanager",
+                        "• ApplicationMaster (512 MB, -Xmx384m)",
+                        "• Map / Reduce Containers (1024 MB, -Xmx768m)",
+                        "• Chạy CleanAndDf, TfIdf, KMeans, Assign, TagJoin"
+                });
+        drawArrow(g, 1730, 545, 1730, 660, AMBER, "Cấp phát Container");
+
+        // Web Demo box
+        drawBox(g, 80, 690, 360, 300, new Color(245, 243, 255), NAVY,
+                "Web Demo (Javalin 4.6.8)",
+                new String[]{
+                        "duckmeans-web-demo",
+                        "Port :8080 (:18080)",
+                        "Đọc output/web-data/",
+                        "Dashboard + Live Predictor",
+                        "(Tái sử dụng TextPreprocessor)"
+                });
+
+        // Cross arrows (routed cleanly without overlapping any box!)
+        drawArrow(g, 440, 370, 570, 370, BLUE, "HDFS Metadata");
+        drawOrthogonalArrow(g, new int[]{260, 260, 1730, 1730}, new int[]{220, 165, 165, 285},
+                BLUE, "Submit MapReduce Job (hadoop jar)", 1000, 154);
+        drawArrow(g, 1230, 835, 1390, 835, SLATE_DARK, "Đọc/Ghi HDFS");
+        drawArrow(g, 570, 840, 440, 840, NAVY, "Export JSON");
+
+        g.dispose();
+        ImageIO.write(img, "png", outPng.toFile());
+    }
+
+    private static void exportShuffleModesDiagram(MetricsExporter.BenchmarksData benchmarks,
+                                                  Path outPng) throws IOException {
+        int w = 2200;
+        int h = 1220;
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = createDiagramGraphics(img, w, h);
+
+        String basicRecs = "999.600 bản ghi";
+        String basicMapBytes = "179,92 MB";
+        String basicBytes = "182,65 MB";
+        String combOutRecs = "240 bản ghi";
+        String optBytes = "11,68 MB";
+        String mapRedPct = "93,51%";
+        String shufRedPct = "93,60%";
+        String maxDiffStr = "5,22e-15";
+        if (benchmarks != null && benchmarks.getShuffleComparison() != null) {
+            MetricsExporter.ShuffleBenchmarkEntry bEntry = null;
+            MetricsExporter.ShuffleBenchmarkEntry inEntry = null;
+            double maxDiff = 0.0;
+            for (MetricsExporter.ShuffleBenchmarkEntry e : benchmarks.getShuffleComparison()) {
+                maxDiff = Math.max(maxDiff, Math.abs(e.getMaxCentroidCosineDiff()));
+                if ("basic".equalsIgnoreCase(e.getMode())) {
+                    bEntry = e;
+                    basicRecs = String.format(Locale.ROOT, "%,d bản ghi", e.getTotalMapOutputRecords());
+                    basicMapBytes = String.format(Locale.ROOT, "%.2f MB", e.getTotalMapOutputBytes() / (1024.0 * 1024.0));
+                    basicBytes = String.format(Locale.ROOT, "%.2f MB", e.getTotalReduceShuffleBytes() / (1024.0 * 1024.0));
+                } else if ("combiner".equalsIgnoreCase(e.getMode())) {
+                    combOutRecs = String.format(Locale.ROOT, "%,d bản ghi", e.getTotalCombineOutputRecords());
+                } else if ("inmapper".equalsIgnoreCase(e.getMode())) {
+                    inEntry = e;
+                    optBytes = String.format(Locale.ROOT, "%.2f MB", e.getTotalReduceShuffleBytes() / (1024.0 * 1024.0));
+                }
+            }
+            if (bEntry != null && inEntry != null) {
+                if (bEntry.getTotalMapOutputBytes() > 0) {
+                    mapRedPct = String.format(Locale.ROOT, "%.2f%%",
+                            100.0 * (1.0 - (double) inEntry.getTotalMapOutputBytes() / bEntry.getTotalMapOutputBytes()));
+                }
+                if (bEntry.getTotalReduceShuffleBytes() > 0) {
+                    shufRedPct = String.format(Locale.ROOT, "%.2f%%",
+                            100.0 * (1.0 - (double) inEntry.getTotalReduceShuffleBytes() / bEntry.getTotalReduceShuffleBytes()));
+                }
+            }
+            maxDiffStr = String.format(Locale.ROOT, "%.2e", maxDiff);
+        }
+
+        drawDiagramHeader(g, w,
+                "So sánh Luồng dữ liệu Pha Shuffle giữa 3 Kiến trúc MapReduce K-Means",
+                "Số liệu minh họa tổng hợp trên 20 vòng lặp K* = 12 (tập 49.980 vector chuẩn hóa L2)");
+
+        int[] rowY = new int[]{190, 520, 850};
+        Color[] accents = new Color[]{CORAL, AMBER, EMERALD};
+        String[] titles = new String[]{
+                "1. Chế độ Cơ bản — No-Combiner (basic)",
+                "2. Chế độ Combiner chuẩn — Standard Combiner (combiner)",
+                "3. Chế độ Tối ưu — In-Mapper Combining (inmapper)"
+        };
+
+        // Row 1: Basic
+        drawGroupPanel(g, 70, rowY[0], 2060, 285, new Color(254, 242, 242), accents[0], titles[0]);
+        drawBox(g, 110, rowY[0] + 68, 430, 180, Color.WHITE, accents[0],
+                "KMeansBasicMapper",
+                new String[]{"Mỗi tài liệu phát trực tiếp", "(clusterId, PartialSum(1, v))", "Tổng: " + basicRecs});
+        drawBox(g, 690, rowY[0] + 68, 430, 180, Color.WHITE, accents[0],
+                "Spill & Sort (Đĩa cục bộ)",
+                new String[]{"Tuần tự hóa toàn bộ", basicRecs + " (" + basicMapBytes + ")", "Không gom cục bộ"});
+        drawBox(g, 1270, rowY[0] + 68, 350, 180, Color.WHITE, accents[0],
+                "Mạng Shuffle",
+                new String[]{"Đẩy toàn bộ qua mạng", "Shuffle: " + basicBytes, "(Nút cổ chai I/O)"});
+        drawBox(g, 1730, rowY[0] + 68, 360, 180, Color.WHITE, SLATE_DARK,
+                "KMeansReducer",
+                new String[]{"Cộng " + basicRecs, "Chuẩn hóa L2", "→ Tâm cụm mới"});
+        drawArrow(g, 540, rowY[0] + 158, 690, rowY[0] + 158, accents[0], basicRecs);
+        drawArrow(g, 1120, rowY[0] + 158, 1270, rowY[0] + 158, accents[0], basicBytes);
+        drawArrow(g, 1620, rowY[0] + 158, 1730, rowY[0] + 158, SLATE_DARK, "");
+
+        // Row 2: Standard Combiner
+        drawGroupPanel(g, 70, rowY[1], 2060, 285, new Color(255, 251, 235), accents[1], titles[1]);
+        drawBox(g, 110, rowY[1] + 68, 430, 180, Color.WHITE, accents[1],
+                "KMeansBasicMapper",
+                new String[]{"Vẫn phát từng tài liệu", "Tốn cấp phát & spill buffer", "Map Out: " + basicRecs});
+        drawBox(g, 690, rowY[1] + 68, 430, 180, Color.WHITE, accents[1],
+                "KMeansCombiner",
+                new String[]{"Gom sau khi spill/sort", "Combine In: " + basicRecs, "Combine Out: " + combOutRecs});
+        drawBox(g, 1270, rowY[1] + 68, 350, 180, Color.WHITE, accents[1],
+                "Mạng Shuffle",
+                new String[]{"Chỉ truyền tổng từng cụm", "Shuffle: " + optBytes, "(Giảm " + shufRedPct + ")"});
+        drawBox(g, 1730, rowY[1] + 68, 360, 180, Color.WHITE, SLATE_DARK,
+                "KMeansReducer",
+                new String[]{"Cộng " + combOutRecs, "Chuẩn hóa L2", "→ Tâm cụm mới"});
+        drawArrow(g, 540, rowY[1] + 158, 690, rowY[1] + 158, accents[1], basicRecs);
+        drawArrow(g, 1120, rowY[1] + 158, 1270, rowY[1] + 158, accents[1], optBytes);
+        drawArrow(g, 1620, rowY[1] + 158, 1730, rowY[1] + 158, SLATE_DARK, "");
+
+        // Row 3: In-Mapper Combining
+        drawGroupPanel(g, 70, rowY[2], 2060, 285, new Color(240, 253, 244), accents[2], titles[2]);
+        drawBox(g, 110, rowY[2] + 68, 490, 180, Color.WHITE, accents[2],
+                "KMeansInMapper (Tích lũy RAM)",
+                new String[]{"setup(): double[K][V] + long[K] (~1,8 MB)", "map(): cộng trực tiếp vào RAM (0 emit)", "cleanup(): chỉ phát " + combOutRecs});
+        drawBox(g, 750, rowY[2] + 68, 370, 180, Color.WHITE, accents[2],
+                "Không cần Combiner",
+                new String[]{"Map Out Bytes giảm " + mapRedPct, "Loại bỏ spill/sort thừa", "Map Out: " + combOutRecs});
+        drawBox(g, 1270, rowY[2] + 68, 350, 180, Color.WHITE, accents[2],
+                "Mạng Shuffle",
+                new String[]{"Tối thiểu hóa truyền mạng", "Shuffle: " + optBytes, "(Giảm " + shufRedPct + ")"});
+        drawBox(g, 1730, rowY[2] + 68, 360, 180, Color.WHITE, SLATE_DARK,
+                "KMeansReducer",
+                new String[]{"Cộng " + combOutRecs, "Sai khác tâm ≤ " + maxDiffStr, "→ Tâm cụm đồng nhất"});
+        drawArrow(g, 600, rowY[2] + 158, 750, rowY[2] + 158, accents[2], combOutRecs);
+        drawArrow(g, 1120, rowY[2] + 158, 1270, rowY[2] + 158, accents[2], optBytes);
+        drawArrow(g, 1620, rowY[2] + 158, 1730, rowY[2] + 158, SLATE_DARK, "");
+
+        g.dispose();
+        ImageIO.write(img, "png", outPng.toFile());
+    }
+
+    private static void exportPipelineE2eDiagram(MetricsExporter.SummaryData summary,
+                                                 Path outPng) throws IOException {
+        int w = 2200;
+        int h = 1200;
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = createDiagramGraphics(img, w, h);
+
+        int sampleSize = summary != null ? summary.getSampleSize() : 50000;
+        int kSelected = summary != null ? summary.getKSelected() : 12;
+        int vocabSize = summary != null ? summary.getVocabSize() : 15000;
+
+        drawDiagramHeader(g, w,
+                "Sơ đồ Đường ống Xử lý Dữ liệu End-to-End (6 Giai đoạn — Zero Tag Leakage)",
+                String.format(Locale.ROOT, "Mẫu chuẩn %,d câu hỏi (2013-2016, seed=2026) · Từ điển %,d thuật ngữ · K* = %d",
+                        sampleSize, vocabSize, kSelected));
+
+        // Top lane: Local Prep -> HDFS
+        drawGroupPanel(g, 70, 175, 2060, 290, new Color(239, 246, 255), BLUE,
+                "VÙNG KHÔNG SỬ DỤNG NHÃN TAG (HUẤN LUYỆN HOÀN TOÀN KHÔNG GIÁM SÁT)");
+
+        drawBox(g, 110, 240, 390, 190, Color.WHITE, BLUE,
+                "Stage 1: PrepareDataTool",
+                new String[]{"Questions.csv (ISO-8859-1)", "Lọc 2013-2016, Score>=1", "Stratified Sample (50k)", "→ HDFS questions.tsv"});
+        drawBox(g, 580, 240, 420, 190, Color.WHITE, BLUE,
+                "Stage 2: MR TF-IDF Jobs",
+                new String[]{"CleanAndDfJob + TextPreprocessor", "Giữ c++, c#, .net + Bigram", "TfIdfVectorizeJob (L2 Norm)", "→ SequenceFile (SparseVector)"});
+        drawBox(g, 1080, 240, 410, 190, Color.WHITE, BLUE,
+                "Stage 3: CentroidInitTool",
+                new String[]{"Mẫu hóa 10.000 vector", "Khởi tạo Spherical K-Means++", "(Đối chiếu với Random Init)", "→ iter_0/centroids.tsv"});
+        drawBox(g, 1570, 240, 520, 190, Color.WHITE, NAVY,
+                "Stage 4: KMeansDriver (YARN)",
+                new String[]{"DistributedCache tâm cụm", "Map (In-Mapper) → Reduce (L2)", "Lặp hội tụ (tol=1e-4, max=20)", "→ iter_N + metrics_iter.json"});
+
+        drawArrow(g, 500, 335, 580, 335, BLUE, "");
+        drawArrow(g, 1000, 335, 1080, 335, BLUE, "");
+        drawArrow(g, 1490, 335, 1570, 335, NAVY, "");
+
+        // Zero Tag Leakage red dashed barrier (label left-aligned so right drop-arrow never overlaps)
+        g.setColor(CORAL);
+        g.setStroke(new BasicStroke(5.0f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
+                10.0f, new float[]{18.0f, 12.0f}, 0.0f));
+        g.drawLine(70, 520, 2130, 520);
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 23));
+        g.setColor(Color.WHITE);
+        g.fillRect(110, 496, 1220, 46);
+        g.setColor(CORAL);
+        drawCenteredString(g, "RANH GIỚI ZERO TAG LEAKAGE — Tags.csv CHỈ ĐƯỢC NỐI SAU KHI K-MEANS KẾT THÚC", 720, 528);
+
+        // Bottom lane: Post-hoc Eval -> Web Demo & Report
+        drawGroupPanel(g, 70, 585, 2060, 555, new Color(240, 253, 244), EMERALD,
+                "VÙNG HẬU KIỂM ĐÁNH GIÁ, TRỰC QUAN HÓA & BÁO CÁO (STAGE 5 & STAGE 6)");
+
+        drawBox(g, 110, 675, 420, 195, new Color(255, 247, 237), AMBER,
+                "Tags.csv (Hậu kiểm riêng biệt)",
+                new String[]{"HDFS /duckmeans/raw/tags.csv", "154.379 dòng thẻ khớp mẫu 50k", "Chỉ tham gia Stage 5", "Không bao giờ vào Stage 2-4"});
+        drawBox(g, 640, 675, 630, 195, Color.WHITE, EMERALD,
+                "Stage 5: ClusterAssignJob + TagJoinEvalJob",
+                new String[]{"Map-only gán cụm cuối (docId → clusterId, sim)", "Reduce-side Join (MultipleInputs) với tags.csv", "MetricsExporter: Silhouette, DBI, Purity, NMI, ARI", "Xuất gói JSON + vocab.tsv + centroids_final.tsv"});
+        drawBox(g, 1380, 675, 710, 195, Color.WHITE, NAVY,
+                "Stage 6a: Web Demo Javalin 4.6.8 (:8080 / :18080)",
+                new String[]{"4 Tab trực quan (Chart.js offline + Export PNG 300 DPI)", "Khám phá 12 cụm, Heatmap & Đối chiếu Hadoop Counters", "POST /api/predict dùng lại TextPreprocessor dự đoán trực tiếp"});
+
+        drawBox(g, 640, 930, 1450, 170, Color.WHITE, SLATE_DARK,
+                "Stage 6b: Tự động hóa Biểu đồ & Báo cáo Học thuật (ChartExporter + DocxReportGenerator)",
+                new String[]{
+                        "• JFreeChart & Java2D xuất 9 hình vẽ/biểu đồ PNG 300 DPI + nhúng 4 ảnh chụp Web UI thật",
+                        "• Apache POI tổng hợp tự động Báo cáo Word 5 chương (.docx) khớp 100% số liệu thực nghiệm"
+                });
+
+        drawOrthogonalArrow(g, new int[]{1830, 1830, 1180, 1180}, new int[]{430, 555, 555, 675},
+                NAVY, "Tâm cụm hội tụ iter_N", 1600, 545);
+        drawArrow(g, 530, 772, 640, 772, AMBER, "Join");
+        drawArrow(g, 1270, 772, 1380, 772, EMERALD, "web-data/");
+        drawArrow(g, 955, 870, 955, 930, SLATE_DARK, "JSON");
+
+        g.dispose();
+        ImageIO.write(img, "png", outPng.toFile());
+    }
+
+    private static void exportEdaStacksampleChart(MetricsExporter.SummaryData summary,
+                                                  MetricsExporter.HeatmapData heatmap,
+                                                  Path outPng) throws IOException {
+        // Left: Filtering funnel (log/horizontal steps); Right: Top-12 Tag counts in 50k sample
+        DefaultCategoryDataset funnelDataset = new DefaultCategoryDataset();
+        int sampleSize = summary != null ? summary.getSampleSize() : 50000;
+        int evalDocs = summary != null ? summary.getTotalEvaluatedDocs() : 49980;
+        int proxyDocs = summary != null ? summary.getSingleLabelProxyCount() : 24090;
+        funnelDataset.addValue(1264.2, "Nghìn câu", "1. Gốc\n2008-16");
+        funnelDataset.addValue(335.5, "Nghìn câu", "2. Lọc\n2013-16");
+        funnelDataset.addValue(sampleSize / 1000.0, "Nghìn câu", "3. Mẫu\nphân tầng");
+        funnelDataset.addValue(evalDocs / 1000.0, "Nghìn câu", "4. Hợp lệ\nTF-IDF");
+        funnelDataset.addValue(proxyDocs / 1000.0, "Nghìn câu", "5. Proxy\nđơn nhãn");
+
+        JFreeChart leftChart = ChartFactory.createBarChart(
+                "Phễu lọc & lấy mẫu dữ liệu StackSample (nghìn câu hỏi)",
+                "",
+                "Số lượng (nghìn câu)",
+                funnelDataset,
+                PlotOrientation.VERTICAL,
+                false, false, false
+        );
+        styleMiniBarChart(leftChart, BLUE, "#,##0.0");
+        leftChart.getCategoryPlot().getDomainAxis().setMaximumCategoryLabelLines(2);
+        leftChart.getCategoryPlot().getDomainAxis().setTickLabelFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
+
+        DefaultCategoryDataset tagsDataset = new DefaultCategoryDataset();
+        if (heatmap != null && heatmap.getTags() != null && heatmap.getMatrix() != null) {
+            List<String> tags = heatmap.getTags();
+            int[][] mat = heatmap.getMatrix();
+            int[] totals = new int[tags.size()];
+            for (int[] row : mat) {
+                if (row == null) {
+                    continue;
+                }
+                for (int j = 0; j < Math.min(tags.size(), row.length); j++) {
+                    totals[j] += row[j];
+                }
+            }
+            for (int j = 0; j < tags.size(); j++) {
+                tagsDataset.addValue(totals[j], "Lượt xuất hiện", tags.get(j));
+            }
+        } else {
+            tagsDataset.addValue(1, "Lượt xuất hiện", "N/A");
+        }
+
+        JFreeChart rightChart = ChartFactory.createBarChart(
+                "Tần suất Top-12 Thẻ Tags trong tập mẫu hậu kiểm",
+                "Thẻ Tag (StackSample)",
+                "Số lượt gắn thẻ",
+                tagsDataset,
+                PlotOrientation.HORIZONTAL,
+                false, false, false
+        );
+        styleMiniBarChart(rightChart, EMERALD, "#,##0");
+        BarRenderer rightRenderer = (BarRenderer) rightChart.getCategoryPlot().getRenderer();
+        rightRenderer.setMaximumBarWidth(0.14);
+        rightRenderer.setDefaultPositiveItemLabelPosition(new ItemLabelPosition(
+                ItemLabelAnchor.OUTSIDE3, TextAnchor.CENTER_LEFT));
+        rightRenderer.setItemLabelAnchorOffset(8.0);
+        rightChart.getCategoryPlot().getRangeAxis().setUpperMargin(0.16);
+
+        int w = 2300;
+        int h = 1150;
+        BufferedImage combined = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = createDiagramGraphics(combined, w, h);
+
+        drawDiagramHeader(g, w,
+                "Phân tích Khám phá Dữ liệu (EDA) trên Bộ dữ liệu StackSample",
+                "Quy trình lọc chuẩn hóa mẫu phân tầng 2013-2016 (seed=2026) và phân bố Top-12 công nghệ phổ biến");
+
+        leftChart.draw(g, new Rectangle2D.Double(40, 155, 1080, h - 195));
+        rightChart.draw(g, new Rectangle2D.Double(1160, 155, 1100, h - 195));
+
+        g.dispose();
+        ImageIO.write(combined, "png", outPng.toFile());
+    }
+
+    private static Graphics2D createDiagramGraphics(BufferedImage img, int w, int h) {
+        Graphics2D g = img.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, w, h);
+        return g;
+    }
+
+    private static void drawDiagramHeader(Graphics2D g, int w, String title, String subtitle) {
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 34));
+        g.setColor(SLATE_DARK);
+        drawCenteredString(g, title, w / 2, 66);
+        g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 22));
+        g.setColor(SLATE_MID);
+        drawCenteredString(g, subtitle, w / 2, 110);
+    }
+
+    private static void drawGroupPanel(Graphics2D g, int x, int y, int w, int h,
+                                       Color fill, Color border, String header) {
+        RoundRectangle2D rect = new RoundRectangle2D.Double(x, y, w, h, 24, 24);
+        g.setColor(fill);
+        g.fill(rect);
+        g.setColor(border);
+        g.setStroke(new BasicStroke(3.0f));
+        g.draw(rect);
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 24));
+        g.setColor(border.darker());
+        g.drawString(header, x + 26, y + 40);
+    }
+
+    private static void drawBox(Graphics2D g, int x, int y, int w, int h,
+                                Color fill, Color border, String title, String[] lines) {
+        RoundRectangle2D rect = new RoundRectangle2D.Double(x, y, w, h, 18, 18);
+        g.setColor(fill);
+        g.fill(rect);
+        g.setColor(border);
+        g.setStroke(new BasicStroke(3.0f));
+        g.draw(rect);
+
+        // Title bar accent
+        g.setColor(border);
+        g.fill(new RoundRectangle2D.Double(x, y, w, 46, 18, 18));
+        g.fillRect(x, y + 26, w, 20);
+
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 22));
+        g.setColor(Color.WHITE);
+        drawCenteredString(g, title, x + w / 2, y + 32);
+
+        g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 19));
+        g.setColor(SLATE_DARK);
+        int lineY = y + 80;
+        int step = Math.min(34, (h - 68) / Math.max(1, lines.length));
+        for (String line : lines) {
+            drawCenteredString(g, line, x + w / 2, lineY);
+            lineY += step;
+        }
+    }
+
+    private static void drawArrow(Graphics2D g, int x1, int y1, int x2, int y2, Color color, String label) {
+        g.setColor(color);
+        g.setStroke(new BasicStroke(4.0f));
+        g.drawLine(x1, y1, x2, y2);
+
+        double angle = Math.atan2(y2 - y1, x2 - x1);
+        int arrowSize = 18;
+        int ax1 = (int) Math.round(x2 - arrowSize * Math.cos(angle - Math.PI / 6));
+        int ay1 = (int) Math.round(y2 - arrowSize * Math.sin(angle - Math.PI / 6));
+        int ax2 = (int) Math.round(x2 - arrowSize * Math.cos(angle + Math.PI / 6));
+        int ay2 = (int) Math.round(y2 - arrowSize * Math.sin(angle + Math.PI / 6));
+        Polygon head = new Polygon(new int[]{x2, ax1, ax2}, new int[]{y2, ay1, ay2}, 3);
+        g.fillPolygon(head);
+
+        if (label != null && !label.isEmpty()) {
+            g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
+            int mx = (x1 + x2) / 2;
+            int my = (y1 + y2) / 2;
+            FontMetrics fm = g.getFontMetrics();
+            int tw = fm.stringWidth(label);
+            int lx = mx - tw / 2;
+            int ly = (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) ? (my - 12) : my;
+            g.setColor(Color.WHITE);
+            g.fillRect(lx - 6, ly - 18, tw + 12, 24);
+            g.setColor(color.darker());
+            g.drawString(label, lx, ly);
+        }
+    }
+
+    private static void drawOrthogonalArrow(Graphics2D g, int[] xs, int[] ys,
+                                            Color color, String label, int labelCenterX, int labelY) {
+        g.setColor(color);
+        g.setStroke(new BasicStroke(4.0f));
+        for (int i = 0; i < xs.length - 1; i++) {
+            g.drawLine(xs[i], ys[i], xs[i + 1], ys[i + 1]);
+        }
+        int n = xs.length;
+        int x1 = xs[n - 2];
+        int y1 = ys[n - 2];
+        int x2 = xs[n - 1];
+        int y2 = ys[n - 1];
+        double angle = Math.atan2(y2 - y1, x2 - x1);
+        int arrowSize = 18;
+        int ax1 = (int) Math.round(x2 - arrowSize * Math.cos(angle - Math.PI / 6));
+        int ay1 = (int) Math.round(y2 - arrowSize * Math.sin(angle - Math.PI / 6));
+        int ax2 = (int) Math.round(x2 - arrowSize * Math.cos(angle + Math.PI / 6));
+        int ay2 = (int) Math.round(y2 - arrowSize * Math.sin(angle + Math.PI / 6));
+        g.fill(new Polygon(new int[]{x2, ax1, ax2}, new int[]{y2, ay1, ay2}, 3));
+
+        if (label != null && !label.isEmpty()) {
+            g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 19));
+            FontMetrics fm = g.getFontMetrics();
+            int tw = fm.stringWidth(label);
+            g.setColor(Color.WHITE);
+            g.fillRect(labelCenterX - tw / 2 - 8, labelY - 20, tw + 16, 26);
+            g.setColor(color.darker());
+            drawCenteredString(g, label, labelCenterX, labelY);
         }
     }
 

@@ -62,7 +62,11 @@ class ReportGeneratorTest {
                 "chart_cluster_sizes.png",
                 "chart_heatmap.png",
                 "chart_shuffle_counters.png",
-                "chart_init_convergence.png"
+                "chart_init_convergence.png",
+                "diagram_hdfs_yarn.png",
+                "diagram_shuffle_modes.png",
+                "diagram_pipeline_e2e.png",
+                "chart_eda_stacksample.png"
         );
         for (String name : expectedCharts) {
             Path chartPath = chartsDir.resolve(name);
@@ -80,10 +84,10 @@ class ReportGeneratorTest {
         try (InputStream in = Files.newInputStream(outDocxNoScreens);
              XWPFDocument doc = new XWPFDocument(in)) {
 
-            assertTrue(doc.getAllPictures().size() >= 5,
-                    "Expected at least 5 embedded charts, found " + doc.getAllPictures().size());
-            assertTrue(doc.getTables().size() >= 4,
-                    "Expected at least 4 tables in report, found " + doc.getTables().size());
+            assertTrue(doc.getAllPictures().size() >= 9,
+                    "Expected at least 9 embedded charts & diagrams, found " + doc.getAllPictures().size());
+            assertTrue(doc.getTables().size() >= 12,
+                    "Expected at least 12 tables (cover + front + chapter tables + code boxes), found " + doc.getTables().size());
 
             CTSectPr sectPr = doc.getDocument().getBody().getSectPr();
             assertNotNull(sectPr, "CTSectPr must exist");
@@ -100,11 +104,18 @@ class ReportGeneratorTest {
             assertEquals(BigInteger.valueOf(1440), pgMar.getRight());
 
             String fullText = extractAllText(doc);
+            assertTrue(fullText.contains("LỜI CAM ĐOAN"), "Missing LỜI CAM ĐOAN");
+            assertTrue(fullText.contains("LỜI CẢM ƠN"), "Missing LỜI CẢM ƠN");
+            assertTrue(fullText.contains("MỤC LỤC"), "Missing MỤC LỤC");
+            assertTrue(fullText.contains("DANH MỤC TỪ VIẾT TẮT"), "Missing DANH MỤC TỪ VIẾT TẮT");
             assertTrue(fullText.contains("CHƯƠNG 1"), "Missing CHƯƠNG 1");
             assertTrue(fullText.contains("CHƯƠNG 2"), "Missing CHƯƠNG 2");
             assertTrue(fullText.contains("CHƯƠNG 3"), "Missing CHƯƠNG 3");
             assertTrue(fullText.contains("CHƯƠNG 4"), "Missing CHƯƠNG 4");
             assertTrue(fullText.contains("CHƯƠNG 5"), "Missing CHƯƠNG 5");
+            assertTrue(fullText.contains("Bảng 4.3:"), "Missing numbered table caption Bảng 4.3");
+            assertTrue(fullText.contains("Hình 2.1:"), "Missing diagram caption Hình 2.1");
+            assertTrue(fullText.contains("Hình 3.1:"), "Missing diagram caption Hình 3.1");
             assertTrue(fullText.contains("CC BY-SA 3.0"), "Missing CC BY-SA 3.0 citation");
             assertTrue(fullText.contains("StackSample"), "Missing StackSample citation");
             assertTrue(fullText.contains("0.2145"), "Missing fixture Silhouette value 0.2145");
@@ -125,9 +136,14 @@ class ReportGeneratorTest {
 
         try (InputStream in = Files.newInputStream(outDocxWithScreens);
              XWPFDocument doc = new XWPFDocument(in)) {
-            assertTrue(doc.getAllPictures().size() >= 6,
-                    "Expected at least 6 embedded images (5 charts + 1 screenshot), found "
+            assertTrue(doc.getAllPictures().size() >= 10,
+                    "Expected at least 10 embedded images (9 charts/diagrams + 1 screenshot), found "
                             + doc.getAllPictures().size());
+            String screenText = extractAllText(doc);
+            assertTrue(screenText.contains("Giao diện HDFS NameNode Web UI"),
+                    "Expected friendly Vietnamese caption for namenode screenshot");
+            assertFalse(screenText.contains("(01_namenode_ui.png)"),
+                    "Must not leak raw screenshot filename in caption");
         }
     }
 

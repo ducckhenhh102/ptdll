@@ -826,7 +826,7 @@ public final class PipelineMain {
         }
 
         ChartExporter.exportAllCharts(Paths.get(webDataDir), Paths.get(chartsDir));
-        System.out.println("Exported 5 PNG charts into " + chartsDir);
+        System.out.println("Exported 9 PNG charts & diagrams into " + chartsDir);
     }
 
     private static void runReport(String[] args) throws IOException {
@@ -897,7 +897,7 @@ public final class PipelineMain {
         System.out.println("  eval           Run ClusterAssignJob + TagJoinEvalJob + MetricsExporter");
         System.out.println("  phase1-export  Aggregate Phase 1 K-Sweep runs into ksweep_summary.md & JSON");
         System.out.println("  phase2-export  Aggregate Phase 2 Shuffle & Init benchmarks into benchmarks.json");
-        System.out.println("  charts         Generate 5 high-DPI PNG charts from output/web-data/*.json");
+        System.out.println("  charts         Generate 9 high-DPI PNG charts & diagrams from output/web-data/*.json");
         System.out.println("  report         Generate Bao_cao_BigData_MapReduce_KMeans_Java.docx");
     }
 }

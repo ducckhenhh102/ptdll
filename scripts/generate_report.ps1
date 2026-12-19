@@ -36,7 +36,7 @@ if (-not (Test-Path $MrKmeansJarHost)) {
     }
 }
 
-Write-Host "Exporting 5 high-DPI PNG charts via Docker builder..."
+Write-Host "Exporting 9 high-DPI PNG charts & diagrams via Docker builder..."
 & docker compose -f $ComposeFile --profile build run --rm builder `
     java -cp $MrKmeansJarContainer com.duckmeans.cli.PipelineMain `
     charts --web-data-dir "$cWebData" --charts-dir "$cCharts"
