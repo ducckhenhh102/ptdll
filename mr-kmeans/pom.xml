@@ -73,7 +73,9 @@
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
-                                <!-- ManifestResourceTransformer with Main-Class (com.duckmeans.cli.PipelineMain) added in Task 8 -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>com.duckmeans.cli.PipelineMain</mainClass>
+                                </transformer>
                             </transformers>
                             <filters>
                                 <filter>
