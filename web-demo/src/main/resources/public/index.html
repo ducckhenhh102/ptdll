@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DuckMeans — Phân cụm Chủ đề Câu hỏi Lập trình (MapReduce Spherical K-Means++)</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="app-header">
+    <div class="container header-inner">
+        <div>
+            <div class="brand-row">
+                <span class="brand-badge">Hadoop MapReduce · Java 8</span>
+                <h1>DuckMeans — Phân cụm Chủ đề StackSample</h1>
+            </div>
+            <p class="subtitle">
+                Spherical K-Means++ trên không gian vector TF-IDF (Unigram + Bigram), đánh giá hậu kiểm Zero Tag Leakage
+            </p>
+        </div>
+        <div class="header-meta" id="header-meta">
+            <span class="meta-pill">Đang tải cấu hình...</span>
+        </div>
+    </div>
+    <nav class="tab-bar container" aria-label="Điều hướng chính">
+        <button class="tab-btn active" data-tab="overview">1. Tổng quan &amp; Khảo sát K</button>
+        <button class="tab-btn" data-tab="clusters">2. Khám phá Cụm chủ đề</button>
+        <button class="tab-btn" data-tab="benchmarks">3. Thí nghiệm MapReduce &amp; Khởi tạo</button>
+        <button class="tab-btn" data-tab="predict">4. Dự đoán Trực tiếp</button>
+    </nav>
+</header>
+
+<main class="container main-content">
+    <div id="global-alert" class="alert hidden"></div>
+
+    <!-- TAB 1: OVERVIEW & K-SWEEP -->
+    <section id="tab-overview" class="tab-panel active">
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="info-banner">
+            <strong>Nguyên tắc Zero Tag Leakage:</strong>
+            Thuật toán MapReduce chỉ sử dụng văn bản <em>Title + Body</em> (tiêu đề có trọng số ×2) để trích xuất TF-IDF và phân cụm.
+            Thẻ <em>Tags</em> của StackOverflow hoàn toàn không tham gia huấn luyện mà chỉ dùng hậu kiểm cho Purity, NMI, ARI, V-Measure và Ma trận nhiệt.
+        </div>
+
+        <div class="charts-grid two-col">
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Biểu đồ Elbow — Cosine Inertia theo K</h2>
+                        <p class="card-sub">Tổng khoảng cách Cosine (1 − cosine_sim) càng thấp càng chặt</p>
+                    </div>
+                    <button class="btn-export" data-export-chart="elbowChart" data-export-name="duckmeans_elbow_inertia">
+                        Tải ảnh PNG (300 DPI)
+                    </button>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="elbowChart"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Chỉ số Chất lượng Cụm theo K</h2>
+                        <p class="card-sub">Silhouette, Purity, NMI (cao hơn tốt hơn) &amp; Davies-Bouldin (thấp hơn tốt hơn)</p>
+                    </div>
+                    <button class="btn-export" data-export-chart="qualityChart" data-export-name="duckmeans_k_quality">
+                        Tải ảnh PNG (300 DPI)
+                    </button>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="qualityChart"></canvas>
+                </div>
+            </article>
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Bảng Tổng hợp Khảo sát Tham số K</h2>
+                    <p class="card-sub">Kết quả chạy Spherical K-Means++ qua các giá trị K ứng viên</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table" id="ksweep-table">
+                    <thead>
+                    <tr>
+                        <th>K</th>
+                        <th>Vòng lặp</th>
+                        <th>Hội tụ</th>
+                        <th>Cosine Inertia</th>
+                        <th>Silhouette</th>
+                        <th>Davies-Bouldin</th>
+                        <th>Purity</th>
+                        <th>NMI</th>
+                        <th>ARI</th>
+                        <th>V-Measure</th>
+                        <th>Thời gian (ms)</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+
+    <!-- TAB 2: CLUSTERS & HEATMAP -->
+    <section id="tab-clusters" class="tab-panel">
+        <div class="charts-grid one-col">
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Phân bố Kích thước Các Cụm Chủ đề</h2>
+                        <p class="card-sub">Số lượng câu hỏi và tỷ lệ phần trăm trong từng cụm</p>
+                    </div>
+                    <button class="btn-export" data-export-chart="clusterSizeChart" data-export-name="duckmeans_cluster_sizes">
+                        Tải ảnh PNG (300 DPI)
+                    </button>
+                </div>
+                <div class="chart-wrap chart-wrap-short">
+                    <canvas id="clusterSizeChart"></canvas>
+                </div>
+            </article>
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Ma trận Nhiệt Phân bố Cụm × Top-12 Tags</h2>
+                    <p class="card-sub">Màu sắc thể hiện tỷ lệ chuẩn hóa theo hàng; mỗi ô hiển thị % theo hàng và số lượt tag thực tế</p>
+                </div>
+            </div>
+            <div class="table-wrap" id="heatmap-container"></div>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Hồ sơ Chi tiết Từng Cụm Chủ đề</h2>
+                    <p class="card-sub">Chọn cụm để xem Top từ khóa TF-IDF trọng tâm, Top Tags và Câu hỏi đại diện</p>
+                </div>
+            </div>
+            <div class="cluster-pills" id="cluster-pills"></div>
+            <div id="cluster-detail-container"></div>
+        </article>
+    </section>
+
+    <!-- TAB 3: MAPREDUCE & INIT BENCHMARKS -->
+    <section id="tab-benchmarks" class="tab-panel">
+        <div class="charts-grid two-col">
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>So sánh Shuffle giữa 3 Chế độ MapReduce</h2>
+                        <p class="card-sub">Basic vs Combiner vs In-Mapper Combining (Hadoop Counters)</p>
+                    </div>
+                    <button class="btn-export" data-export-chart="shuffleChart" data-export-name="duckmeans_shuffle_comparison">
+                        Tải ảnh PNG (300 DPI)
+                    </button>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="shuffleChart"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Thời gian Thực thi theo Chế độ Shuffle</h2>
+                        <p class="card-sub">Tổng thời gian chạy (ms) qua các vòng lặp K-Means</p>
+                    </div>
+                    <button class="btn-export" data-export-chart="shuffleDurationChart" data-export-name="duckmeans_shuffle_duration">
+                        Tải ảnh PNG (300 DPI)
+                    </button>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="shuffleDurationChart"></canvas>
+                </div>
+            </article>
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Bảng Đối chiếu Hadoop Counters (Basic / Combiner / In-Mapper)</h2>
+                    <p class="card-sub">Kiểm chứng tính tương đương toán học (Max Centroid Cosine Diff) và hiệu quả giảm tải Shuffle</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table" id="shuffle-table">
+                    <thead>
+                    <tr>
+                        <th>Chế độ</th>
+                        <th>Vòng lặp</th>
+                        <th>Thời gian (ms)</th>
+                        <th>Map Input Records</th>
+                        <th>Map Output Records</th>
+                        <th>Map Output Bytes</th>
+                        <th>Combine In / Out</th>
+                        <th>Reduce Shuffle Bytes</th>
+                        <th>Final Inertia</th>
+                        <th>Max Centroid Diff</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </article>
+
+        <div class="charts-grid two-col">
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Đường Hội tụ Cosine SSE: Random vs K-Means++</h2>
+                        <p class="card-sub">Diễn biến hàm mục tiêu Cosine SSE qua từng vòng lặp</p>
+                    </div>
+                    <button class="btn-export" data-export-chart="initChart" data-export-name="duckmeans_init_convergence">
+                        Tải ảnh PNG (300 DPI)
+                    </button>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="initChart"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>So sánh Chất lượng &amp; Tốc độ Khởi tạo Tâm cụm</h2>
+                        <p class="card-sub">Đo lường trên cùng tập dữ liệu và giá trị K đã chọn</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table" id="init-table">
+                        <thead>
+                        <tr>
+                            <th>Phương pháp</th>
+                            <th>Vòng lặp</th>
+                            <th>Hội tụ</th>
+                            <th>Final Inertia</th>
+                            <th>Purity</th>
+                            <th>NMI</th>
+                            <th>Thời gian (ms)</th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- TAB 4: LIVE PREDICTOR -->
+    <section id="tab-predict" class="tab-panel">
+        <div class="predict-layout">
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Phân loại Câu hỏi Lập trình Trực tiếp</h2>
+                        <p class="card-sub">Nhập tiêu đề và mô tả câu hỏi tiếng Anh (áp dụng chuẩn hóa TF-IDF &amp; Cosine Similarity đồng nhất với MapReduce)</p>
+                    </div>
+                </div>
+
+                <div class="quick-fill-box">
+                    <span class="quick-label">Điền nhanh câu hỏi mẫu:</span>
+                    <div class="quick-buttons" id="quick-fill-buttons">
+                        <button type="button" class="btn-quick" data-sample="0">Java / Spring Boot</button>
+                        <button type="button" class="btn-quick" data-sample="1">Python / Pandas</button>
+                        <button type="button" class="btn-quick" data-sample="2">JavaScript / React</button>
+                        <button type="button" class="btn-quick" data-sample="3">SQL / MySQL</button>
+                        <button type="button" class="btn-quick" data-sample="4">C# / ASP.NET</button>
+                    </div>
+                </div>
+
+                <form id="predict-form" class="predict-form">
+                    <div class="form-group">
+                        <label for="predict-title">Tiêu đề câu hỏi (Title — trọng số ×2)</label>
+                        <input id="predict-title" type="text" placeholder="Ví dụ: Spring Boot NullPointerException when injecting service bean">
+                    </div>
+                    <div class="form-group">
+                        <label for="predict-body">Nội dung chi tiết (Body — hỗ trợ thẻ HTML/inline code)</label>
+                        <textarea id="predict-body" rows="6" placeholder="Mô tả kỹ thuật chi tiết bằng tiếng Anh (tối thiểu 5 từ khóa hợp lệ)..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="predict-submit-btn">Phân loại Câu hỏi</button>
+                        <button type="button" class="btn-secondary" id="predict-clear-btn">Xóa trắng</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Kết quả Dự đoán &amp; Giải thích TF-IDF</h2>
+                        <p class="card-sub">Top-3 cụm tương đồng nhất, từ khóa đóng góp trọng số và câu hỏi tương tự trong tập dữ liệu</p>
+                    </div>
+                </div>
+                <div id="predict-result" class="predict-result">
+                    <div class="empty-state">
+                        Chọn một câu hỏi mẫu hoặc nhập câu hỏi mới rồi nhấn <strong>Phân loại Câu hỏi</strong> để xem kết quả.
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="app-footer">
+    <div class="container">
+        DuckMeans · Đồ án Big Data · Apache Hadoop 3.3.6 MapReduce &amp; Javalin 4.6.8
+    </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
