@@ -1,0 +1,16 @@
+# Raw & staged datasets (too large for Git)
+data/raw/*.csv
+data/staged/
+
+# Build & IDE outputs
+**/target/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Generated experiment & web outputs
+output/
+
+# SDD scratch workspace
+.superpowers/
