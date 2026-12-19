@@ -62,6 +62,10 @@ public final class ChartExporter {
     private static final int CHART_HEIGHT = 1300;
     private static final Gson GSON = new Gson();
 
+    static {
+        System.setProperty("java.awt.headless", "true");
+    }
+
     private static final Color NAVY = new Color(30, 58, 138);
     private static final Color BLUE = new Color(37, 99, 235);
     private static final Color EMERALD = new Color(5, 150, 105);
@@ -70,10 +74,6 @@ public final class ChartExporter {
     private static final Color SLATE_DARK = new Color(30, 41, 59);
     private static final Color SLATE_MID = new Color(100, 116, 139);
     private static final Color GRID_LIGHT = new Color(226, 232, 240);
-
-    static {
-        System.setProperty("java.awt.headless", "true");
-    }
 
     private ChartExporter() {
     }

@@ -25,20 +25,29 @@ $cCharts = To-ContainerPath $ChartsDir
 $cScreens = To-ContainerPath $ScreenshotsDir
 $cOutDocx = To-ContainerPath $OutDocx
 
+$MrKmeansJarHost = Join-Path $RepoRoot 'mr-kmeans\target\mr-kmeans-1.0.0.jar'
+$MrKmeansJarContainer = '/workspace/mr-kmeans/target/mr-kmeans-1.0.0.jar'
+
+if (-not (Test-Path $MrKmeansJarHost)) {
+    Write-Host "mr-kmeans JAR not found; packaging mr-kmeans via Docker builder..."
+    & docker compose -f $ComposeFile --profile build run --rm builder mvn -pl mr-kmeans -q -DskipTests package
+    if ($LASTEXITCODE -ne 0) {
+        throw "mr-kmeans package failed with exit code $LASTEXITCODE"
+    }
+}
+
 Write-Host "Exporting 5 high-DPI PNG charts via Docker builder..."
-& docker compose -f $ComposeFile --profile build run --rm builder mvn -pl mr-kmeans -q -DskipTests compile exec:java `
-    "-Dexec.classpathScope=compile" `
-    "-Dexec.mainClass=com.duckmeans.cli.PipelineMain" `
-    "-Dexec.args=charts --web-data-dir $cWebData --charts-dir $cCharts"
+& docker compose -f $ComposeFile --profile build run --rm builder `
+    java -cp $MrKmeansJarContainer com.duckmeans.cli.PipelineMain `
+    charts --web-data-dir "$cWebData" --charts-dir "$cCharts"
 if ($LASTEXITCODE -ne 0) {
     throw "Chart export failed with exit code $LASTEXITCODE"
 }
 
 Write-Host "Generating 5-chapter Word report (.docx) via Docker builder..."
-& docker compose -f $ComposeFile --profile build run --rm builder mvn -pl mr-kmeans -q -DskipTests compile exec:java `
-    "-Dexec.classpathScope=compile" `
-    "-Dexec.mainClass=com.duckmeans.cli.PipelineMain" `
-    "-Dexec.args=report --web-data-dir $cWebData --charts-dir $cCharts --screenshots-dir $cScreens --out $cOutDocx"
+& docker compose -f $ComposeFile --profile build run --rm builder `
+    java -cp $MrKmeansJarContainer com.duckmeans.cli.PipelineMain `
+    report --web-data-dir "$cWebData" --charts-dir "$cCharts" --screenshots-dir "$cScreens" --out "$cOutDocx"
 if ($LASTEXITCODE -ne 0) {
     throw "Report generation failed with exit code $LASTEXITCODE"
 }

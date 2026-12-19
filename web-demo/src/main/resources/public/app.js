@@ -203,8 +203,9 @@
 
         const labels = candidates.map(function (c) { return "K = " + c.k; });
 
+        const hasChart = typeof Chart !== "undefined";
         const elbowCtx = document.getElementById("elbowChart");
-        if (elbowCtx) {
+        if (hasChart && elbowCtx) {
             if (charts.elbowChart) charts.elbowChart.destroy();
             charts.elbowChart = new Chart(elbowCtx, {
                 type: "line",
@@ -233,7 +234,7 @@
         }
 
         const qualityCtx = document.getElementById("qualityChart");
-        if (qualityCtx) {
+        if (hasChart && qualityCtx) {
             if (charts.qualityChart) charts.qualityChart.destroy();
             charts.qualityChart = new Chart(qualityCtx, {
                 type: "line",
@@ -311,7 +312,7 @@
     function renderClusters(data) {
         loadedClusters = (data && data.clusters) ? data.clusters : [];
         const ctx = document.getElementById("clusterSizeChart");
-        if (ctx) {
+        if (typeof Chart !== "undefined" && ctx) {
             if (charts.clusterSizeChart) charts.clusterSizeChart.destroy();
             charts.clusterSizeChart = new Chart(ctx, {
                 type: "bar",
@@ -450,8 +451,9 @@
         const shuffles = (bench && bench.shuffleComparison) ? bench.shuffleComparison : [];
         const inits = (bench && bench.initComparison) ? bench.initComparison : [];
 
+        const hasChart = typeof Chart !== "undefined";
         const shuffleCtx = document.getElementById("shuffleChart");
-        if (shuffleCtx) {
+        if (hasChart && shuffleCtx) {
             if (charts.shuffleChart) charts.shuffleChart.destroy();
             charts.shuffleChart = new Chart(shuffleCtx, {
                 type: "bar",
@@ -485,7 +487,7 @@
         }
 
         const durCtx = document.getElementById("shuffleDurationChart");
-        if (durCtx) {
+        if (hasChart && durCtx) {
             if (charts.shuffleDurationChart) charts.shuffleDurationChart.destroy();
             charts.shuffleDurationChart = new Chart(durCtx, {
                 type: "bar",
@@ -526,7 +528,7 @@
         }
 
         const initCtx = document.getElementById("initChart");
-        if (initCtx) {
+        if (hasChart && initCtx) {
             if (charts.initChart) charts.initChart.destroy();
             let maxIters = 0;
             inits.forEach(function (entry) {

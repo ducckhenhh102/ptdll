@@ -418,12 +418,14 @@ public final class DocxReportGenerator {
             List<List<String>> rows = new ArrayList<>();
             MetricsExporter.ShuffleBenchmarkEntry basicEntry = null;
             MetricsExporter.ShuffleBenchmarkEntry inmapperEntry = null;
+            double maxDiff = 0.0;
             for (MetricsExporter.ShuffleBenchmarkEntry e : benchmarks.getShuffleComparison()) {
                 if ("basic".equalsIgnoreCase(e.getMode())) {
                     basicEntry = e;
                 } else if ("inmapper".equalsIgnoreCase(e.getMode())) {
                     inmapperEntry = e;
                 }
+                maxDiff = Math.max(maxDiff, Math.abs(e.getMaxCentroidCosineDiff()));
                 rows.add(Arrays.asList(
                         e.getMode(),
                         Integer.toString(e.getIterations()),
@@ -448,7 +450,7 @@ public final class DocxReportGenerator {
                 addBody(doc, String.format(Locale.ROOT,
                         "Phân tích cho thấy In-Mapper Combining (inmapper) cắt giảm %.2f%% số lượng bản ghi Map Output (từ %,d xuống còn %,d bản ghi) và giảm %.2f%% dung lượng Reduce Shuffle Bytes so với chế độ basic. Đồng thời, độ sai khác Cosine lớn nhất giữa bộ tâm cụm cuối của 3 chế độ xấp xỉ 0 (%.2e), khẳng định cơ chế tối ưu không làm sai lệch kết quả hội tụ toán học.",
                         recRed, basicEntry.getTotalMapOutputRecords(), inmapperEntry.getTotalMapOutputRecords(),
-                        shufRed, inmapperEntry.getMaxCentroidCosineDiff()));
+                        shufRed, maxDiff));
             }
         }
         embedChartIfExists(doc, chartsDir.resolve(ChartExporter.CHART_SHUFFLE_COUNTERS),

@@ -31,6 +31,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -111,6 +112,10 @@ class ReportGeneratorTest {
             assertTrue(fullText.contains("inmapper"), "Missing inmapper mode reference");
             assertTrue(fullText.contains("kmeans++"), "Missing kmeans++ reference");
             assertTrue(fullText.contains("Lập trình Java & Spring Boot"), "Missing custom cluster label");
+            assertTrue(fullText.contains("xấp xỉ 0 (5.22e-15)"),
+                    "Section 4.3 prose should report non-zero max centroid cosine diff 5.22e-15");
+            assertFalse(fullText.contains("xấp xỉ 0 (0.00e+00)"),
+                    "Section 4.3 prose must not report misleading 0.00e+00");
         }
 
         // Second generate with a sample screenshot PNG present
@@ -294,9 +299,9 @@ class ReportGeneratorTest {
         MetricsExporter.BenchmarksData benchmarks = new MetricsExporter.BenchmarksData(
                 10,
                 Arrays.asList(
-                        new MetricsExporter.ShuffleBenchmarkEntry("basic", 12, 74200L, 598200L, 598200L, 198450000L, 0L, 0L, 189120000L, 38421.75, 0.0),
-                        new MetricsExporter.ShuffleBenchmarkEntry("combiner", 12, 58100L, 598200L, 598200L, 198450000L, 598200L, 3600L, 14250000L, 38421.75, 0.000001),
-                        new MetricsExporter.ShuffleBenchmarkEntry("inmapper", 12, 45500L, 598200L, 240L, 4820000L, 0L, 0L, 4910000L, 38421.75, 0.000000)
+                        new MetricsExporter.ShuffleBenchmarkEntry("basic", 12, 74200L, 598200L, 598200L, 198450000L, 0L, 0L, 189120000L, 38421.75, 5.22e-15),
+                        new MetricsExporter.ShuffleBenchmarkEntry("combiner", 12, 58100L, 598200L, 598200L, 198450000L, 598200L, 3600L, 14250000L, 38421.75, 3.11e-15),
+                        new MetricsExporter.ShuffleBenchmarkEntry("inmapper", 12, 45500L, 598200L, 240L, 4820000L, 0L, 0L, 4910000L, 38421.75, 0.0)
                 ),
                 Arrays.asList(
                         new MetricsExporter.InitBenchmarkEntry(
