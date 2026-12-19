@@ -1,0 +1,1413 @@
+Id,OwnerUserId,CreationDate,ClosedDate,Score,Title,Body
+100000,1000,2013-01-01T12:00:00Z,NA,1,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>
+<p>Case variation #2013-0 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100010,1001,2013-02-02T12:01:00Z,NA,2,Python asyncio aiohttp client connection pool memory leak,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+100020,1002,2013-03-03T12:02:00Z,NA,3,Webpack TypeScript bundle size optimization and tree shaking,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+100030,1003,2013-04-04T12:03:00Z,NA,4,C++11 std::unordered_map custom hash function for pair struct,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+100040,1004,2013-05-05T12:04:00Z,NA,5,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+100050,1005,2013-06-06T12:05:00Z,NA,6,Java Streams groupingBy collector with custom comparator and Optional,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+100060,1006,2013-07-07T12:06:00Z,NA,7,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+100070,1007,2013-08-08T12:07:00Z,NA,8,Fetch API CORS preflight request fails on Node.js backend server,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>
+<p>Case variation #2013-7 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100080,1008,2013-09-09T12:08:00Z,NA,9,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+100090,1009,2013-10-10T12:09:00Z,NA,10,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+100100,1010,2013-11-11T12:10:00Z,NA,11,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+100110,1011,2013-12-12T12:11:00Z,NA,12,List comprehension vs generator expression performance in Python 3,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+100120,1012,2013-01-13T12:12:00Z,NA,13,Event loop microtask queue ordering with setTimeout and async await,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+100130,1013,2013-02-14T12:13:00Z,NA,14,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+100140,1014,2013-03-15T12:14:00Z,NA,15,GROUP BY HAVING count greater than threshold with inner join,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>
+<p>Case variation #2013-14 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100150,1015,2013-04-16T12:15:00Z,NA,16,How to optimize HashMap lookup in Java collections,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+100160,1016,2013-05-17T12:16:00Z,NA,17,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+100170,1017,2013-06-18T12:17:00Z,NA,18,Node.js Express middleware async error handling with Promise rejection,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+100180,1018,2013-07-19T12:18:00Z,NA,19,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+100190,1019,2013-08-20T12:19:00Z,NA,20,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+100200,1020,2013-09-21T12:20:00Z,NA,21,Spring Boot dependency injection NullPointerException on service bean,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+100210,1021,2013-10-22T12:21:00Z,NA,22,Django REST framework serializer validation error on nested JSON,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>
+<p>Case variation #2013-21 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100220,1022,2013-11-23T12:22:00Z,NA,23,React useEffect hook infinite loop when fetching JSON API data,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+100230,1023,2013-12-24T12:23:00Z,NA,24,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+100240,1024,2013-01-25T12:24:00Z,NA,25,MySQL composite index order for WHERE clause and ORDER BY query,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+100250,1025,2013-02-26T12:25:00Z,NA,1,Maven multi module shade plugin classpath conflict in Java 8,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+100260,1026,2013-03-27T12:26:00Z,NA,2,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+100270,1027,2013-04-28T12:27:00Z,NA,3,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+100280,1028,2013-05-01T12:28:00Z,NA,4,CMake linker undefined reference with static C++ library and templates,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>
+<p>Case variation #2013-28 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100290,1029,2013-06-02T12:29:00Z,NA,5,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+100300,1030,2013-07-03T12:30:00Z,NA,6,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+100310,1031,2013-08-04T12:31:00Z,NA,7,Python asyncio aiohttp client connection pool memory leak,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+100320,1032,2013-09-05T12:32:00Z,NA,8,Webpack TypeScript bundle size optimization and tree shaking,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+100330,1033,2013-10-06T12:33:00Z,NA,9,C++11 std::unordered_map custom hash function for pair struct,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+100340,1034,2013-11-07T12:34:00Z,NA,10,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+100350,1035,2013-12-08T12:35:00Z,NA,11,Java Streams groupingBy collector with custom comparator and Optional,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>
+<p>Case variation #2013-35 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100360,1036,2013-01-09T12:36:00Z,NA,12,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+100370,1037,2013-02-10T12:37:00Z,NA,13,Fetch API CORS preflight request fails on Node.js backend server,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+100380,1038,2013-03-11T12:38:00Z,NA,14,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+100390,1039,2013-04-12T12:39:00Z,NA,15,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+100400,1040,2013-05-13T12:40:00Z,NA,16,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+100410,1041,2013-06-14T12:41:00Z,NA,17,List comprehension vs generator expression performance in Python 3,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+100420,1042,2013-07-15T12:42:00Z,NA,18,Event loop microtask queue ordering with setTimeout and async await,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>
+<p>Case variation #2013-42 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100430,1043,2013-08-16T12:43:00Z,NA,19,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+100440,1044,2013-09-17T12:44:00Z,NA,20,GROUP BY HAVING count greater than threshold with inner join,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+100450,1045,2013-10-18T12:45:00Z,NA,21,How to optimize HashMap lookup in Java collections,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+100460,1046,2013-11-19T12:46:00Z,NA,22,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+100470,1047,2013-12-20T12:47:00Z,NA,23,Node.js Express middleware async error handling with Promise rejection,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+100480,1048,2013-01-21T12:48:00Z,NA,24,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+100490,1049,2013-02-22T12:49:00Z,NA,25,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>
+<p>Case variation #2013-49 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100500,1000,2013-03-23T12:50:00Z,NA,1,Spring Boot dependency injection NullPointerException on service bean,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+100510,1001,2013-04-24T12:51:00Z,NA,2,Django REST framework serializer validation error on nested JSON,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+100520,1002,2013-05-25T12:52:00Z,NA,3,React useEffect hook infinite loop when fetching JSON API data,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+100530,1003,2013-06-26T12:53:00Z,NA,4,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+100540,1004,2013-07-27T12:54:00Z,NA,5,MySQL composite index order for WHERE clause and ORDER BY query,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+100550,1005,2013-08-28T12:55:00Z,NA,6,Maven multi module shade plugin classpath conflict in Java 8,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+100560,1006,2013-09-01T12:56:00Z,NA,7,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>
+<p>Case variation #2013-56 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100570,1007,2013-10-02T12:57:00Z,NA,8,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+100580,1008,2013-11-03T12:58:00Z,NA,9,CMake linker undefined reference with static C++ library and templates,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+100590,1009,2013-12-04T12:59:00Z,NA,10,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+100600,1010,2013-01-05T12:00:00Z,NA,11,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+100610,1011,2013-02-06T12:01:00Z,NA,12,Python asyncio aiohttp client connection pool memory leak,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+100620,1012,2013-03-07T12:02:00Z,NA,13,Webpack TypeScript bundle size optimization and tree shaking,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+100630,1013,2013-04-08T12:03:00Z,NA,14,C++11 std::unordered_map custom hash function for pair struct,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>
+<p>Case variation #2013-63 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100640,1014,2013-05-09T12:04:00Z,NA,15,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+100650,1015,2013-06-10T12:05:00Z,NA,16,Java Streams groupingBy collector with custom comparator and Optional,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+100660,1016,2013-07-11T12:06:00Z,NA,17,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+100670,1017,2013-08-12T12:07:00Z,NA,18,Fetch API CORS preflight request fails on Node.js backend server,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+100680,1018,2013-09-13T12:08:00Z,NA,19,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+100690,1019,2013-10-14T12:09:00Z,NA,20,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+100700,1020,2013-11-15T12:10:00Z,NA,21,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>
+<p>Case variation #2013-70 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100710,1021,2013-12-16T12:11:00Z,NA,22,List comprehension vs generator expression performance in Python 3,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+100720,1022,2013-01-17T12:12:00Z,NA,23,Event loop microtask queue ordering with setTimeout and async await,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+100730,1023,2013-02-18T12:13:00Z,NA,24,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+100740,1024,2013-03-19T12:14:00Z,NA,25,GROUP BY HAVING count greater than threshold with inner join,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+100750,1025,2013-04-20T12:15:00Z,NA,1,How to optimize HashMap lookup in Java collections,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+100760,1026,2013-05-21T12:16:00Z,NA,2,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+100770,1027,2013-06-22T12:17:00Z,NA,3,Node.js Express middleware async error handling with Promise rejection,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>
+<p>Case variation #2013-77 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100780,1028,2013-07-23T12:18:00Z,NA,4,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+100790,1029,2013-08-24T12:19:00Z,NA,5,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+100800,1030,2013-09-25T12:20:00Z,NA,6,Spring Boot dependency injection NullPointerException on service bean,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+100810,1031,2013-10-26T12:21:00Z,NA,7,Django REST framework serializer validation error on nested JSON,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+100820,1032,2013-11-27T12:22:00Z,NA,8,React useEffect hook infinite loop when fetching JSON API data,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+100830,1033,2013-12-28T12:23:00Z,NA,9,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+100840,1034,2013-01-01T12:24:00Z,NA,10,MySQL composite index order for WHERE clause and ORDER BY query,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>
+<p>Case variation #2013-84 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100850,1035,2013-02-02T12:25:00Z,NA,11,Maven multi module shade plugin classpath conflict in Java 8,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+100860,1036,2013-03-03T12:26:00Z,NA,12,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+100870,1037,2013-04-04T12:27:00Z,NA,13,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+100880,1038,2013-05-05T12:28:00Z,NA,14,CMake linker undefined reference with static C++ library and templates,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+100890,1039,2013-06-06T12:29:00Z,NA,15,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+100900,1000,2014-01-01T12:00:00Z,NA,1,Java Streams groupingBy collector with custom comparator and Optional,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>
+<p>Case variation #2014-0 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100910,1001,2014-02-02T12:01:00Z,NA,2,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+100920,1002,2014-03-03T12:02:00Z,NA,3,Fetch API CORS preflight request fails on Node.js backend server,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+100930,1003,2014-04-04T12:03:00Z,NA,4,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+100940,1004,2014-05-05T12:04:00Z,NA,5,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+100950,1005,2014-06-06T12:05:00Z,NA,6,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+100960,1006,2014-07-07T12:06:00Z,NA,7,List comprehension vs generator expression performance in Python 3,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+100970,1007,2014-08-08T12:07:00Z,NA,8,Event loop microtask queue ordering with setTimeout and async await,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>
+<p>Case variation #2014-7 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+100980,1008,2014-09-09T12:08:00Z,NA,9,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+100990,1009,2014-10-10T12:09:00Z,NA,10,GROUP BY HAVING count greater than threshold with inner join,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+101000,1010,2014-11-11T12:10:00Z,NA,11,How to optimize HashMap lookup in Java collections,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+101010,1011,2014-12-12T12:11:00Z,NA,12,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+101020,1012,2014-01-13T12:12:00Z,NA,13,Node.js Express middleware async error handling with Promise rejection,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+101030,1013,2014-02-14T12:13:00Z,NA,14,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+101040,1014,2014-03-15T12:14:00Z,NA,15,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>
+<p>Case variation #2014-14 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101050,1015,2014-04-16T12:15:00Z,NA,16,Spring Boot dependency injection NullPointerException on service bean,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+101060,1016,2014-05-17T12:16:00Z,NA,17,Django REST framework serializer validation error on nested JSON,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+101070,1017,2014-06-18T12:17:00Z,NA,18,React useEffect hook infinite loop when fetching JSON API data,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+101080,1018,2014-07-19T12:18:00Z,NA,19,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+101090,1019,2014-08-20T12:19:00Z,NA,20,MySQL composite index order for WHERE clause and ORDER BY query,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+101100,1020,2014-09-21T12:20:00Z,NA,21,Maven multi module shade plugin classpath conflict in Java 8,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+101110,1021,2014-10-22T12:21:00Z,NA,22,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>
+<p>Case variation #2014-21 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101120,1022,2014-11-23T12:22:00Z,NA,23,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+101130,1023,2014-12-24T12:23:00Z,NA,24,CMake linker undefined reference with static C++ library and templates,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+101140,1024,2014-01-25T12:24:00Z,NA,25,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+101150,1025,2014-02-26T12:25:00Z,NA,1,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+101160,1026,2014-03-27T12:26:00Z,NA,2,Python asyncio aiohttp client connection pool memory leak,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+101170,1027,2014-04-28T12:27:00Z,NA,3,Webpack TypeScript bundle size optimization and tree shaking,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+101180,1028,2014-05-01T12:28:00Z,NA,4,C++11 std::unordered_map custom hash function for pair struct,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>
+<p>Case variation #2014-28 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101190,1029,2014-06-02T12:29:00Z,NA,5,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+101200,1030,2014-07-03T12:30:00Z,NA,6,Java Streams groupingBy collector with custom comparator and Optional,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+101210,1031,2014-08-04T12:31:00Z,NA,7,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+101220,1032,2014-09-05T12:32:00Z,NA,8,Fetch API CORS preflight request fails on Node.js backend server,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+101230,1033,2014-10-06T12:33:00Z,NA,9,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+101240,1034,2014-11-07T12:34:00Z,NA,10,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+101250,1035,2014-12-08T12:35:00Z,NA,11,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>
+<p>Case variation #2014-35 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101260,1036,2014-01-09T12:36:00Z,NA,12,List comprehension vs generator expression performance in Python 3,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+101270,1037,2014-02-10T12:37:00Z,NA,13,Event loop microtask queue ordering with setTimeout and async await,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+101280,1038,2014-03-11T12:38:00Z,NA,14,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+101290,1039,2014-04-12T12:39:00Z,NA,15,GROUP BY HAVING count greater than threshold with inner join,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+101300,1040,2014-05-13T12:40:00Z,NA,16,How to optimize HashMap lookup in Java collections,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+101310,1041,2014-06-14T12:41:00Z,NA,17,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+101320,1042,2014-07-15T12:42:00Z,NA,18,Node.js Express middleware async error handling with Promise rejection,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>
+<p>Case variation #2014-42 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101330,1043,2014-08-16T12:43:00Z,NA,19,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+101340,1044,2014-09-17T12:44:00Z,NA,20,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+101350,1045,2014-10-18T12:45:00Z,NA,21,Spring Boot dependency injection NullPointerException on service bean,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+101360,1046,2014-11-19T12:46:00Z,NA,22,Django REST framework serializer validation error on nested JSON,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+101370,1047,2014-12-20T12:47:00Z,NA,23,React useEffect hook infinite loop when fetching JSON API data,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+101380,1048,2014-01-21T12:48:00Z,NA,24,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+101390,1049,2014-02-22T12:49:00Z,NA,25,MySQL composite index order for WHERE clause and ORDER BY query,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>
+<p>Case variation #2014-49 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101400,1000,2014-03-23T12:50:00Z,NA,1,Maven multi module shade plugin classpath conflict in Java 8,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+101410,1001,2014-04-24T12:51:00Z,NA,2,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+101420,1002,2014-05-25T12:52:00Z,NA,3,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+101430,1003,2014-06-26T12:53:00Z,NA,4,CMake linker undefined reference with static C++ library and templates,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+101440,1004,2014-07-27T12:54:00Z,NA,5,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+101450,1005,2014-08-28T12:55:00Z,NA,6,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+101460,1006,2014-09-01T12:56:00Z,NA,7,Python asyncio aiohttp client connection pool memory leak,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>
+<p>Case variation #2014-56 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101470,1007,2014-10-02T12:57:00Z,NA,8,Webpack TypeScript bundle size optimization and tree shaking,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+101480,1008,2014-11-03T12:58:00Z,NA,9,C++11 std::unordered_map custom hash function for pair struct,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+101490,1009,2014-12-04T12:59:00Z,NA,10,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+101500,1010,2014-01-05T12:00:00Z,NA,11,Java Streams groupingBy collector with custom comparator and Optional,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+101510,1011,2014-02-06T12:01:00Z,NA,12,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+101520,1012,2014-03-07T12:02:00Z,NA,13,Fetch API CORS preflight request fails on Node.js backend server,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+101530,1013,2014-04-08T12:03:00Z,NA,14,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>
+<p>Case variation #2014-63 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101540,1014,2014-05-09T12:04:00Z,NA,15,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+101550,1015,2014-06-10T12:05:00Z,NA,16,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+101560,1016,2014-07-11T12:06:00Z,NA,17,List comprehension vs generator expression performance in Python 3,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+101570,1017,2014-08-12T12:07:00Z,NA,18,Event loop microtask queue ordering with setTimeout and async await,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+101580,1018,2014-09-13T12:08:00Z,NA,19,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+101590,1019,2014-10-14T12:09:00Z,NA,20,GROUP BY HAVING count greater than threshold with inner join,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+101600,1020,2014-11-15T12:10:00Z,NA,21,How to optimize HashMap lookup in Java collections,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>
+<p>Case variation #2014-70 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101610,1021,2014-12-16T12:11:00Z,NA,22,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+101620,1022,2014-01-17T12:12:00Z,NA,23,Node.js Express middleware async error handling with Promise rejection,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+101630,1023,2014-02-18T12:13:00Z,NA,24,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+101640,1024,2014-03-19T12:14:00Z,NA,25,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+101650,1025,2014-04-20T12:15:00Z,NA,1,Spring Boot dependency injection NullPointerException on service bean,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+101660,1026,2014-05-21T12:16:00Z,NA,2,Django REST framework serializer validation error on nested JSON,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+101670,1027,2014-06-22T12:17:00Z,NA,3,React useEffect hook infinite loop when fetching JSON API data,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>
+<p>Case variation #2014-77 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101680,1028,2014-07-23T12:18:00Z,NA,4,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+101690,1029,2014-08-24T12:19:00Z,NA,5,MySQL composite index order for WHERE clause and ORDER BY query,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+101700,1030,2014-09-25T12:20:00Z,NA,6,Maven multi module shade plugin classpath conflict in Java 8,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+101710,1031,2014-10-26T12:21:00Z,NA,7,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+101720,1032,2014-11-27T12:22:00Z,NA,8,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+101730,1033,2014-12-28T12:23:00Z,NA,9,CMake linker undefined reference with static C++ library and templates,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+101740,1034,2014-01-01T12:24:00Z,NA,10,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>
+<p>Case variation #2014-84 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101750,1035,2014-02-02T12:25:00Z,NA,11,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+101760,1036,2014-03-03T12:26:00Z,NA,12,Python asyncio aiohttp client connection pool memory leak,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+101770,1037,2014-04-04T12:27:00Z,NA,13,Webpack TypeScript bundle size optimization and tree shaking,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+101780,1038,2014-05-05T12:28:00Z,NA,14,C++11 std::unordered_map custom hash function for pair struct,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+101790,1039,2014-06-06T12:29:00Z,NA,15,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+101800,1000,2015-01-01T12:00:00Z,NA,1,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>
+<p>Case variation #2015-0 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101810,1001,2015-02-02T12:01:00Z,NA,2,List comprehension vs generator expression performance in Python 3,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+101820,1002,2015-03-03T12:02:00Z,NA,3,Event loop microtask queue ordering with setTimeout and async await,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+101830,1003,2015-04-04T12:03:00Z,NA,4,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+101840,1004,2015-05-05T12:04:00Z,NA,5,GROUP BY HAVING count greater than threshold with inner join,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+101850,1005,2015-06-06T12:05:00Z,NA,6,How to optimize HashMap lookup in Java collections,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+101860,1006,2015-07-07T12:06:00Z,NA,7,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+101870,1007,2015-08-08T12:07:00Z,NA,8,Node.js Express middleware async error handling with Promise rejection,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>
+<p>Case variation #2015-7 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101880,1008,2015-09-09T12:08:00Z,NA,9,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+101890,1009,2015-10-10T12:09:00Z,NA,10,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+101900,1010,2015-11-11T12:10:00Z,NA,11,Spring Boot dependency injection NullPointerException on service bean,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+101910,1011,2015-12-12T12:11:00Z,NA,12,Django REST framework serializer validation error on nested JSON,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+101920,1012,2015-01-13T12:12:00Z,NA,13,React useEffect hook infinite loop when fetching JSON API data,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+101930,1013,2015-02-14T12:13:00Z,NA,14,Segmentation fault iterating std::vector while erasing elements in C++,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+101940,1014,2015-03-15T12:14:00Z,NA,15,MySQL composite index order for WHERE clause and ORDER BY query,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>
+<p>Case variation #2015-14 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+101950,1015,2015-04-16T12:15:00Z,NA,16,Maven multi module shade plugin classpath conflict in Java 8,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+101960,1016,2015-05-17T12:16:00Z,NA,17,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+101970,1017,2015-06-18T12:17:00Z,NA,18,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+101980,1018,2015-07-19T12:18:00Z,NA,19,CMake linker undefined reference with static C++ library and templates,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+101990,1019,2015-08-20T12:19:00Z,NA,20,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+102000,1020,2015-09-21T12:20:00Z,NA,21,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+102010,1021,2015-10-22T12:21:00Z,NA,22,Python asyncio aiohttp client connection pool memory leak,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>
+<p>Case variation #2015-21 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102020,1022,2015-11-23T12:22:00Z,NA,23,Webpack TypeScript bundle size optimization and tree shaking,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+102030,1023,2015-12-24T12:23:00Z,NA,24,C++11 std::unordered_map custom hash function for pair struct,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+102040,1024,2015-01-25T12:24:00Z,NA,25,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+102050,1025,2015-02-26T12:25:00Z,NA,1,Java Streams groupingBy collector with custom comparator and Optional,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+102060,1026,2015-03-27T12:26:00Z,NA,2,Flask sqlalchemy session rollback after IntegrityError exception,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+102070,1027,2015-04-28T12:27:00Z,NA,3,Fetch API CORS preflight request fails on Node.js backend server,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+102080,1028,2015-05-01T12:28:00Z,NA,4,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>
+<p>Case variation #2015-28 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102090,1029,2015-06-02T12:29:00Z,NA,5,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+102100,1030,2015-07-03T12:30:00Z,NA,6,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+102110,1031,2015-08-04T12:31:00Z,NA,7,List comprehension vs generator expression performance in Python 3,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+102120,1032,2015-09-05T12:32:00Z,NA,8,Event loop microtask queue ordering with setTimeout and async await,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+102130,1033,2015-10-06T12:33:00Z,NA,9,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+102140,1034,2015-11-07T12:34:00Z,NA,10,GROUP BY HAVING count greater than threshold with inner join,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+102150,1035,2015-12-08T12:35:00Z,NA,11,How to optimize HashMap lookup in Java collections,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>
+<p>Case variation #2015-35 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102160,1036,2015-01-09T12:36:00Z,NA,12,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+102170,1037,2015-02-10T12:37:00Z,NA,13,Node.js Express middleware async error handling with Promise rejection,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+102180,1038,2015-03-11T12:38:00Z,NA,14,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+102190,1039,2015-04-12T12:39:00Z,NA,15,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+102200,1040,2015-05-13T12:40:00Z,NA,16,Spring Boot dependency injection NullPointerException on service bean,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+102210,1041,2015-06-14T12:41:00Z,NA,17,Django REST framework serializer validation error on nested JSON,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+102220,1042,2015-07-15T12:42:00Z,NA,18,React useEffect hook infinite loop when fetching JSON API data,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>
+<p>Case variation #2015-42 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102230,1043,2015-08-16T12:43:00Z,NA,19,Segmentation fault iterating std::vector while erasing elements in C++,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+102240,1044,2015-09-17T12:44:00Z,NA,20,MySQL composite index order for WHERE clause and ORDER BY query,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+102250,1045,2015-10-18T12:45:00Z,NA,21,Maven multi module shade plugin classpath conflict in Java 8,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+102260,1046,2015-11-19T12:46:00Z,NA,22,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+102270,1047,2015-12-20T12:47:00Z,NA,23,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+102280,1048,2015-01-21T12:48:00Z,NA,24,CMake linker undefined reference with static C++ library and templates,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+102290,1049,2015-02-22T12:49:00Z,NA,25,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>
+<p>Case variation #2015-49 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102300,1000,2015-03-23T12:50:00Z,NA,1,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+102310,1001,2015-04-24T12:51:00Z,NA,2,Python asyncio aiohttp client connection pool memory leak,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+102320,1002,2015-05-25T12:52:00Z,NA,3,Webpack TypeScript bundle size optimization and tree shaking,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+102330,1003,2015-06-26T12:53:00Z,NA,4,C++11 std::unordered_map custom hash function for pair struct,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+102340,1004,2015-07-27T12:54:00Z,NA,5,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+102350,1005,2015-08-28T12:55:00Z,NA,6,Java Streams groupingBy collector with custom comparator and Optional,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+102360,1006,2015-09-01T12:56:00Z,NA,7,Flask sqlalchemy session rollback after IntegrityError exception,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>
+<p>Case variation #2015-56 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102370,1007,2015-10-02T12:57:00Z,NA,8,Fetch API CORS preflight request fails on Node.js backend server,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+102380,1008,2015-11-03T12:58:00Z,NA,9,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+102390,1009,2015-12-04T12:59:00Z,NA,10,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+102400,1010,2015-01-05T12:00:00Z,NA,11,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+102410,1011,2015-02-06T12:01:00Z,NA,12,List comprehension vs generator expression performance in Python 3,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+102420,1012,2015-03-07T12:02:00Z,NA,13,Event loop microtask queue ordering with setTimeout and async await,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+102430,1013,2015-04-08T12:03:00Z,NA,14,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>
+<p>Case variation #2015-63 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102440,1014,2015-05-09T12:04:00Z,NA,15,GROUP BY HAVING count greater than threshold with inner join,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+102450,1015,2015-06-10T12:05:00Z,NA,16,How to optimize HashMap lookup in Java collections,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+102460,1016,2015-07-11T12:06:00Z,NA,17,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+102470,1017,2015-08-12T12:07:00Z,NA,18,Node.js Express middleware async error handling with Promise rejection,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+102480,1018,2015-09-13T12:08:00Z,NA,19,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+102490,1019,2015-10-14T12:09:00Z,NA,20,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+102500,1020,2015-11-15T12:10:00Z,NA,21,Spring Boot dependency injection NullPointerException on service bean,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>
+<p>Case variation #2015-70 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102510,1021,2015-12-16T12:11:00Z,NA,22,Django REST framework serializer validation error on nested JSON,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+102520,1022,2015-01-17T12:12:00Z,NA,23,React useEffect hook infinite loop when fetching JSON API data,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+102530,1023,2015-02-18T12:13:00Z,NA,24,Segmentation fault iterating std::vector while erasing elements in C++,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+102540,1024,2015-03-19T12:14:00Z,NA,25,MySQL composite index order for WHERE clause and ORDER BY query,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+102550,1025,2015-04-20T12:15:00Z,NA,1,Maven multi module shade plugin classpath conflict in Java 8,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+102560,1026,2015-05-21T12:16:00Z,NA,2,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+102570,1027,2015-06-22T12:17:00Z,NA,3,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>
+<p>Case variation #2015-77 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102580,1028,2015-07-23T12:18:00Z,NA,4,CMake linker undefined reference with static C++ library and templates,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+102590,1029,2015-08-24T12:19:00Z,NA,5,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+102600,1030,2015-09-25T12:20:00Z,NA,6,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+102610,1031,2015-10-26T12:21:00Z,NA,7,Python asyncio aiohttp client connection pool memory leak,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+102620,1032,2015-11-27T12:22:00Z,NA,8,Webpack TypeScript bundle size optimization and tree shaking,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+102630,1033,2015-12-28T12:23:00Z,NA,9,C++11 std::unordered_map custom hash function for pair struct,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+102640,1034,2015-01-01T12:24:00Z,NA,10,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>
+<p>Case variation #2015-84 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102650,1035,2015-02-02T12:25:00Z,NA,11,Java Streams groupingBy collector with custom comparator and Optional,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+102660,1036,2015-03-03T12:26:00Z,NA,12,Flask sqlalchemy session rollback after IntegrityError exception,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+102670,1037,2015-04-04T12:27:00Z,NA,13,Fetch API CORS preflight request fails on Node.js backend server,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+102680,1038,2015-05-05T12:28:00Z,NA,14,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+102690,1039,2015-06-06T12:29:00Z,NA,15,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+102700,1000,2016-01-01T12:00:00Z,NA,1,How to optimize HashMap lookup in Java collections,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>
+<p>Case variation #2016-0 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102710,1001,2016-02-02T12:01:00Z,NA,2,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+102720,1002,2016-03-03T12:02:00Z,NA,3,Node.js Express middleware async error handling with Promise rejection,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+102730,1003,2016-04-04T12:03:00Z,NA,4,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+102740,1004,2016-05-05T12:04:00Z,NA,5,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+102750,1005,2016-06-06T12:05:00Z,NA,6,Spring Boot dependency injection NullPointerException on service bean,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+102760,1006,2016-07-07T12:06:00Z,NA,7,Django REST framework serializer validation error on nested JSON,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+102770,1007,2016-08-08T12:07:00Z,NA,8,React useEffect hook infinite loop when fetching JSON API data,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>
+<p>Case variation #2016-7 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102780,1008,2016-09-09T12:08:00Z,NA,9,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+102790,1009,2016-10-10T12:09:00Z,NA,10,MySQL composite index order for WHERE clause and ORDER BY query,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+102800,1010,2016-11-11T12:10:00Z,NA,11,Maven multi module shade plugin classpath conflict in Java 8,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+102810,1011,2016-12-12T12:11:00Z,NA,12,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+102820,1012,2016-01-13T12:12:00Z,NA,13,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+102830,1013,2016-02-14T12:13:00Z,NA,14,CMake linker undefined reference with static C++ library and templates,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+102840,1014,2016-03-15T12:14:00Z,NA,15,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>
+<p>Case variation #2016-14 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102850,1015,2016-04-16T12:15:00Z,NA,16,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+102860,1016,2016-05-17T12:16:00Z,NA,17,Python asyncio aiohttp client connection pool memory leak,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+102870,1017,2016-06-18T12:17:00Z,NA,18,Webpack TypeScript bundle size optimization and tree shaking,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+102880,1018,2016-07-19T12:18:00Z,NA,19,C++11 std::unordered_map custom hash function for pair struct,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+102890,1019,2016-08-20T12:19:00Z,NA,20,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+102900,1020,2016-09-21T12:20:00Z,NA,21,Java Streams groupingBy collector with custom comparator and Optional,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+102910,1021,2016-10-22T12:21:00Z,NA,22,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>
+<p>Case variation #2016-21 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102920,1022,2016-11-23T12:22:00Z,NA,23,Fetch API CORS preflight request fails on Node.js backend server,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+102930,1023,2016-12-24T12:23:00Z,NA,24,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+102940,1024,2016-01-25T12:24:00Z,NA,25,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+102950,1025,2016-02-26T12:25:00Z,NA,1,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+102960,1026,2016-03-27T12:26:00Z,NA,2,List comprehension vs generator expression performance in Python 3,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+102970,1027,2016-04-28T12:27:00Z,NA,3,Event loop microtask queue ordering with setTimeout and async await,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+102980,1028,2016-05-01T12:28:00Z,NA,4,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>
+<p>Case variation #2016-28 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+102990,1029,2016-06-02T12:29:00Z,NA,5,GROUP BY HAVING count greater than threshold with inner join,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+103000,1030,2016-07-03T12:30:00Z,NA,6,How to optimize HashMap lookup in Java collections,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+103010,1031,2016-08-04T12:31:00Z,NA,7,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+103020,1032,2016-09-05T12:32:00Z,NA,8,Node.js Express middleware async error handling with Promise rejection,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+103030,1033,2016-10-06T12:33:00Z,NA,9,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+103040,1034,2016-11-07T12:34:00Z,NA,10,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+103050,1035,2016-12-08T12:35:00Z,NA,11,Spring Boot dependency injection NullPointerException on service bean,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>
+<p>Case variation #2016-35 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103060,1036,2016-01-09T12:36:00Z,NA,12,Django REST framework serializer validation error on nested JSON,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+103070,1037,2016-02-10T12:37:00Z,NA,13,React useEffect hook infinite loop when fetching JSON API data,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+103080,1038,2016-03-11T12:38:00Z,NA,14,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+103090,1039,2016-04-12T12:39:00Z,NA,15,MySQL composite index order for WHERE clause and ORDER BY query,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+103100,1040,2016-05-13T12:40:00Z,NA,16,Maven multi module shade plugin classpath conflict in Java 8,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+103110,1041,2016-06-14T12:41:00Z,NA,17,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+103120,1042,2016-07-15T12:42:00Z,NA,18,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>
+<p>Case variation #2016-42 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103130,1043,2016-08-16T12:43:00Z,NA,19,CMake linker undefined reference with static C++ library and templates,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+103140,1044,2016-09-17T12:44:00Z,NA,20,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+103150,1045,2016-10-18T12:45:00Z,NA,21,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+103160,1046,2016-11-19T12:46:00Z,NA,22,Python asyncio aiohttp client connection pool memory leak,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+103170,1047,2016-12-20T12:47:00Z,NA,23,Webpack TypeScript bundle size optimization and tree shaking,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+103180,1048,2016-01-21T12:48:00Z,NA,24,C++11 std::unordered_map custom hash function for pair struct,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+103190,1049,2016-02-22T12:49:00Z,NA,25,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>
+<p>Case variation #2016-49 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103200,1000,2016-03-23T12:50:00Z,NA,1,Java Streams groupingBy collector with custom comparator and Optional,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+103210,1001,2016-04-24T12:51:00Z,NA,2,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+103220,1002,2016-05-25T12:52:00Z,NA,3,Fetch API CORS preflight request fails on Node.js backend server,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+103230,1003,2016-06-26T12:53:00Z,NA,4,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+103240,1004,2016-07-27T12:54:00Z,NA,5,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+103250,1005,2016-08-28T12:55:00Z,NA,6,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+103260,1006,2016-09-01T12:56:00Z,NA,7,List comprehension vs generator expression performance in Python 3,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>
+<p>Case variation #2016-56 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103270,1007,2016-10-02T12:57:00Z,NA,8,Event loop microtask queue ordering with setTimeout and async await,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+103280,1008,2016-11-03T12:58:00Z,NA,9,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+103290,1009,2016-12-04T12:59:00Z,NA,10,GROUP BY HAVING count greater than threshold with inner join,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+103300,1010,2016-01-05T12:00:00Z,NA,11,How to optimize HashMap lookup in Java collections,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+103310,1011,2016-02-06T12:01:00Z,NA,12,Pandas DataFrame groupby aggregation with missing NaN values in Python,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+103320,1012,2016-03-07T12:02:00Z,NA,13,Node.js Express middleware async error handling with Promise rejection,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>"
+103330,1013,2016-04-08T12:03:00Z,NA,14,C++ smart pointers std::unique_ptr vs std::shared_ptr move semantics,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>
+<p>Case variation #2016-63 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103340,1014,2016-05-09T12:04:00Z,NA,15,PostgreSQL window function ROW_NUMBER partition by date and user,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+103350,1015,2016-06-10T12:05:00Z,NA,16,Spring Boot dependency injection NullPointerException on service bean,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+103360,1016,2016-07-11T12:06:00Z,NA,17,Django REST framework serializer validation error on nested JSON,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+103370,1017,2016-08-12T12:07:00Z,NA,18,React useEffect hook infinite loop when fetching JSON API data,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+103380,1018,2016-09-13T12:08:00Z,NA,19,Segmentation fault iterating std::vector while erasing elements in C++,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+103390,1019,2016-10-14T12:09:00Z,NA,20,MySQL composite index order for WHERE clause and ORDER BY query,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>"
+103400,1020,2016-11-15T12:10:00Z,NA,21,Maven multi module shade plugin classpath conflict in Java 8,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>
+<p>Case variation #2016-70 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103410,1021,2016-12-16T12:11:00Z,NA,22,NumPy matrix cosine similarity normalization for sparse TF-IDF vectors,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+103420,1022,2016-01-17T12:12:00Z,NA,23,JavaScript Array reduce vs map filter chaining on large object arrays,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+103430,1023,2016-02-18T12:13:00Z,NA,24,CMake linker undefined reference with static C++ library and templates,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+103440,1024,2016-03-19T12:14:00Z,NA,25,SQL LEFT JOIN returning duplicate rows when aggregating child counts,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+103450,1025,2016-04-20T12:15:00Z,NA,1,ConcurrentHashMap vs synchronizedMap performance under high thread contention,"<p>I am building a backend service in Java 8 using <code>HashMap</code> and <code>ArrayList</code> for caching user sessions.</p>
+<pre><code>Map<String, Integer> cache = new HashMap<>();
+cache.put(""alpha"", 1);</code></pre>
+<p>See docs at https://example.com/java/hashmap for details. Note: café price £12.</p>"
+103460,1026,2016-05-21T12:16:00Z,NA,2,Python asyncio aiohttp client connection pool memory leak,"<p>In my <code>Django</code> view, the queryset returns duplicate rows when joining many-to-many relations across tables.</p>
+<p>Adding <code>distinct()</code> helped, but pagination counts remain inconsistent	across requests.</p>"
+103470,1027,2016-06-22T12:17:00Z,NA,3,Webpack TypeScript bundle size optimization and tree shaking,"<p>I am parsing API responses in vanilla JavaScript using <code>JSON.parse</code> and rendering charts on HTML5 Canvas.</p>
+<pre><code>const totals = items.reduce((acc, item) => acc + item.count, 0);</code></pre>
+<p>Why does the browser freeze when processing ten thousand records?</p>
+<p>Case variation #2016-77 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103480,1028,2016-07-23T12:18:00Z,NA,4,C++11 std::unordered_map custom hash function for pair struct,"<p>In modern C++, when should I pass <code>std::unique_ptr</code> by value versus rvalue reference to transfer ownership?</p>
+<pre><code>std::unique_ptr<Node> createNode(int val) {
+    return std::make_unique<Node>(val);
+}</code></pre>
+<p>See https://example.com/cpp/smart-pointers and note GCC compiler flag <code>-O2</code> (über fast).</p>"
+103490,1029,2016-08-24T12:19:00Z,NA,5,Optimizing slow subquery with CTE Common Table Expression in SQL Server,"<p>My MySQL query uses <code>INNER JOIN</code> across three indexed tables but still performs a full table scan in EXPLAIN.</p>
+<p>The composite index covers <code>(tenant_id, created_at)</code>	with strict equality filters.</p>"
+103500,1030,2016-09-25T12:20:00Z,NA,6,Java Streams groupingBy collector with custom comparator and Optional,"<p>Using <code>ExecutorService</code> and <code>CompletableFuture</code> in Java threads causes occasional deadlock when updating shared state.</p>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -> processQueue());</code></pre>
+<p>How should I synchronize the immutable DTO objects properly?</p>"
+103510,1031,2016-10-26T12:21:00Z,NA,7,Flask sqlalchemy session rollback after IntegrityError exception,"<p>I have a large CSV dataset loaded with <code>pandas.read_csv</code> and ISO-8859-1 encoding (handling naïve café £ symbols).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv('input.csv', encoding='latin-1')
+result = df.groupby('category')['score'].mean()</code></pre>
+<p>Reference: https://example.com/python/pandas-groupby for expected behavior.</p>"
+103520,1032,2016-11-27T12:22:00Z,NA,8,Fetch API CORS preflight request fails on Node.js backend server,"<p>In <code>React</code>, calling <code>setState</code> inside <code>useEffect</code> triggers continuous re-renders when passing an object dependency.</p>
+<p>Should I memoize the callback with <code>useCallback</code>	or flatten the dependency array?</p>"
+103530,1033,2016-12-28T12:23:00Z,NA,9,Memory leak detected by Valgrind in C++ destructor virtual inheritance,"<p>Defining template specializations in a separate <code>.cpp</code> file leads to linker errors when compiling C++ modules.</p>
+<pre><code>template <typename T>
+class Matrix { public: void normalize(); };</code></pre>
+<p>Is moving implementations to header files the only portable solution?</p>"
+103540,1034,2016-01-01T12:24:00Z,NA,10,Foreign key constraint violation during bulk DELETE cascade in PostgreSQL,"<p>I need to select the latest order per customer in PostgreSQL using a <code>LEFT JOIN</code> or window function.</p>
+<pre><code>SELECT customer_id, order_date, total
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+  FROM orders
+) t WHERE rn = 1;</code></pre>
+<p>Docs: https://example.com/sql/window-functions -- currency £50 résumé report.</p>
+<p>Case variation #2016-84 testing <code>very long inline code snippet exceeding forty chars limit here</code>.</p>"
+103550,1035,2016-02-02T12:25:00Z,NA,11,JDBC PreparedStatement batch insert throws SQLException timeout,"<p>When running <code>mvn package</code> with Maven Shade, my Spring Boot application fails with a bean initialization exception.</p>
+<p>I tried configuring <code>@Autowired</code> and checking the JVM classpath	with verbose flags, résumé configuration attached.</p>"
+103560,1036,2016-03-03T12:26:00Z,NA,12,List comprehension vs generator expression performance in Python 3,"<p>I am computing L2 row norms with <code>numpy.linalg.norm</code> on a SciPy sparse matrix before clustering documents.</p>
+<pre><code>import numpy as np
+norms = np.linalg.norm(matrix, axis=1)</code></pre>
+<p>How do I avoid division by zero when an entire document row is zero?</p>"
+103570,1037,2016-04-04T12:27:00Z,NA,13,Event loop microtask queue ordering with setTimeout and async await,"<p>My <code>Node.js</code> REST endpoint built with Express throws an unhandled promise rejection when database queries fail.</p>
+<pre><code>app.get('/api/items', async (req, res, next) => {
+  const rows = await db.query();
+  res.json(rows);
+});</code></pre>
+<p>Check https://example.com/nodejs/express-async for middleware patterns. Testing jalapeño UTF/Latin-1 text.</p>"
+103580,1038,2016-05-05T12:28:00Z,NA,14,Multithreaded std::mutex deadlock with lock_guard in C++,"<p>Removing items from a <code>std::vector</code> inside a range-based loop causes undefined behavior and segfaults in C++.</p>
+<p>I switched to the erase-remove idiom using <code>std::remove_if</code>	and iterators.</p>"
+103590,1039,2016-06-06T12:29:00Z,NA,15,GROUP BY HAVING count greater than threshold with inner join,"<p>When calculating monthly revenue totals in SQL Server / ASP.NET .NET backend, <code>GROUP BY</code> fails on nullable columns.</p>
+<pre><code>SELECT COALESCE(region, 'unknown'), SUM(amount) FROM invoices GROUP BY COALESCE(region, 'unknown');</code></pre>
+<p>How can I index this expression cleanly?</p>"
+103600,2000,2013-06-15T08:00:00Z,2013-06-16T09:30:00Z,5,Closed duplicate question about java #0,<p>This java question was closed as duplicate.</p>
+103610,2001,2014-06-15T08:00:00Z,2014-06-16T09:30:00Z,6,Closed duplicate question about python #1,<p>This python question was closed as duplicate.</p>
+103620,2002,2015-06-15T08:00:00Z,2015-06-16T09:30:00Z,7,Closed duplicate question about javascript #2,<p>This javascript question was closed as duplicate.</p>
+103630,2003,2016-06-15T08:00:00Z,2016-06-16T09:30:00Z,8,Closed duplicate question about c++ #3,<p>This c++ question was closed as duplicate.</p>
+103640,2004,2013-06-15T08:00:00Z,2013-06-16T09:30:00Z,9,Closed duplicate question about sql #4,<p>This sql question was closed as duplicate.</p>
+103650,2005,2014-06-15T08:00:00Z,2014-06-16T09:30:00Z,10,Closed duplicate question about java #5,<p>This java question was closed as duplicate.</p>
+103660,2006,2015-06-15T08:00:00Z,2015-06-16T09:30:00Z,11,Closed duplicate question about python #6,<p>This python question was closed as duplicate.</p>
+103670,2007,2016-06-15T08:00:00Z,2016-06-16T09:30:00Z,12,Closed duplicate question about javascript #7,<p>This javascript question was closed as duplicate.</p>
+103680,2008,2013-06-15T08:00:00Z,2013-06-16T09:30:00Z,13,Closed duplicate question about c++ #8,<p>This c++ question was closed as duplicate.</p>
+103690,2009,2014-06-15T08:00:00Z,2014-06-16T09:30:00Z,14,Closed duplicate question about sql #9,<p>This sql question was closed as duplicate.</p>
+103700,2010,2015-06-15T08:00:00Z,2015-06-16T09:30:00Z,15,Closed duplicate question about java #10,<p>This java question was closed as duplicate.</p>
+103710,2011,2016-06-15T08:00:00Z,2016-06-16T09:30:00Z,16,Closed duplicate question about python #11,<p>This python question was closed as duplicate.</p>
+103720,2012,2013-06-15T08:00:00Z,2013-06-16T09:30:00Z,17,Closed duplicate question about javascript #12,<p>This javascript question was closed as duplicate.</p>
+103730,2013,2014-06-15T08:00:00Z,2014-06-16T09:30:00Z,18,Closed duplicate question about c++ #13,<p>This c++ question was closed as duplicate.</p>
+103740,2014,2015-06-15T08:00:00Z,2015-06-16T09:30:00Z,19,Closed duplicate question about sql #14,<p>This sql question was closed as duplicate.</p>
+103750,3000,2013-09-10T14:00:00Z,NA,0,Low score java debugging question #0,<p>My java code fails with error without details.</p>
+103760,3001,2014-09-10T14:00:00Z,NA,-2,Low score python debugging question #1,<p>My python code fails with error without details.</p>
+103770,3002,2015-09-10T14:00:00Z,NA,0,Low score javascript debugging question #2,<p>My javascript code fails with error without details.</p>
+103780,3003,2016-09-10T14:00:00Z,NA,-4,Low score c++ debugging question #3,<p>My c++ code fails with error without details.</p>
+103790,3004,2013-09-10T14:00:00Z,NA,0,Low score sql debugging question #4,<p>My sql code fails with error without details.</p>
+103800,3005,2014-09-10T14:00:00Z,NA,-2,Low score java debugging question #5,<p>My java code fails with error without details.</p>
+103810,3006,2015-09-10T14:00:00Z,NA,0,Low score python debugging question #6,<p>My python code fails with error without details.</p>
+103820,3007,2016-09-10T14:00:00Z,NA,-4,Low score javascript debugging question #7,<p>My javascript code fails with error without details.</p>
+103830,3008,2013-09-10T14:00:00Z,NA,0,Low score c++ debugging question #8,<p>My c++ code fails with error without details.</p>
+103840,3009,2014-09-10T14:00:00Z,NA,-2,Low score sql debugging question #9,<p>My sql code fails with error without details.</p>
+103850,3010,2015-09-10T14:00:00Z,NA,0,Low score java debugging question #10,<p>My java code fails with error without details.</p>
+103860,3011,2016-09-10T14:00:00Z,NA,-4,Low score python debugging question #11,<p>My python code fails with error without details.</p>
+103870,3012,2013-09-10T14:00:00Z,NA,0,Low score javascript debugging question #12,<p>My javascript code fails with error without details.</p>
+103880,3013,2014-09-10T14:00:00Z,NA,-2,Low score c++ debugging question #13,<p>My c++ code fails with error without details.</p>
+103890,3014,2015-09-10T14:00:00Z,NA,0,Low score sql debugging question #14,<p>My sql code fails with error without details.</p>
+103900,4000,2011-03-20T16:45:00Z,NA,10,Out of window year 2011 java question #0,<p>Question from year 2011 outside 2013-2016 window for java.</p>
+103910,4001,2012-03-20T16:45:00Z,NA,10,Out of window year 2012 python question #1,<p>Question from year 2012 outside 2013-2016 window for python.</p>
+103920,4002,2017-03-20T16:45:00Z,NA,10,Out of window year 2017 javascript question #2,<p>Question from year 2017 outside 2013-2016 window for javascript.</p>
+103930,4003,2011-03-20T16:45:00Z,NA,10,Out of window year 2011 c++ question #3,<p>Question from year 2011 outside 2013-2016 window for c++.</p>
+103940,4004,2012-03-20T16:45:00Z,NA,10,Out of window year 2012 sql question #4,<p>Question from year 2012 outside 2013-2016 window for sql.</p>
+103950,4005,2017-03-20T16:45:00Z,NA,10,Out of window year 2017 java question #5,<p>Question from year 2017 outside 2013-2016 window for java.</p>
+103960,4006,2011-03-20T16:45:00Z,NA,10,Out of window year 2011 python question #6,<p>Question from year 2011 outside 2013-2016 window for python.</p>
+103970,4007,2012-03-20T16:45:00Z,NA,10,Out of window year 2012 javascript question #7,<p>Question from year 2012 outside 2013-2016 window for javascript.</p>
+103980,4008,2017-03-20T16:45:00Z,NA,10,Out of window year 2017 c++ question #8,<p>Question from year 2017 outside 2013-2016 window for c++.</p>
+103990,4009,2011-03-20T16:45:00Z,NA,10,Out of window year 2011 sql question #9,<p>Question from year 2011 outside 2013-2016 window for sql.</p>

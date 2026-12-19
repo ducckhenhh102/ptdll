@@ -1,0 +1,125 @@
+services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    container_name: duckmeans-namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    environment:
+      ENSURE_NAMENODE_DIR: /data/namenode
+      CLUSTER_NAME: duckmeans
+    ports:
+      - "${NAMENODE_UI_PORT:-9870}:9870"
+    volumes:
+      - namenode_data:/data
+      - ./hadoop-config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop-config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop-config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop-config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ..:/workspace
+      - ../output:/output
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9870/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - duckmeans
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    container_name: duckmeans-datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+    environment:
+      WAITFOR: namenode:9870
+    volumes:
+      - datanode_data:/data
+      - ./hadoop-config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop-config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop-config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop-config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    networks:
+      - duckmeans
+
+  resourcemanager:
+    image: apache/hadoop:3.3.6
+    container_name: duckmeans-resourcemanager
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode:
+        condition: service_started
+    environment:
+      WAITFOR: namenode:9000
+    ports:
+      - "${YARN_UI_PORT:-18088}:8088"
+    volumes:
+      - ./hadoop-config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop-config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop-config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop-config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ..:/workspace
+      - ../output:/output
+    networks:
+      - duckmeans
+
+  nodemanager:
+    image: apache/hadoop:3.3.6
+    container_name: duckmeans-nodemanager
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+    depends_on:
+      - resourcemanager
+    environment:
+      WAITFOR: resourcemanager:8031
+    volumes:
+      - nodemanager_data:/data
+      - ./hadoop-config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop-config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop-config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop-config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ..:/workspace
+      - ../output:/output
+    networks:
+      - duckmeans
+
+  web-demo:
+    image: eclipse-temurin:8-jre
+    container_name: duckmeans-web-demo
+    working_dir: /app
+    command: ["java", "-Xmx256m", "-jar", "/app/web-demo-1.0.0.jar"]
+    environment:
+      PORT: "8080"
+      WEB_DATA_DIR: /output/web-data
+    ports:
+      - "${WEB_DEMO_PORT:-18080}:8080"
+    volumes:
+      - ../web-demo/target/web-demo-1.0.0.jar:/app/web-demo-1.0.0.jar:ro
+      - ../output:/output
+    networks:
+      - duckmeans
+
+  builder:
+    image: maven:3.9-eclipse-temurin-8
+    profiles: ["build"]
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+      - m2_cache:/root/.m2
+    networks:
+      - duckmeans
+
+volumes:
+  namenode_data:
+  datanode_data:
+  nodemanager_data:
+  m2_cache:
+
+networks:
+  duckmeans:
+    driver: bridge
