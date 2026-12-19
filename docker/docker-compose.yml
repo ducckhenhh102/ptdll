@@ -91,8 +91,9 @@ services:
   web-demo:
     image: eclipse-temurin:8-jre
     container_name: duckmeans-web-demo
+    restart: unless-stopped
     working_dir: /app
-    command: ["java", "-Xmx256m", "-jar", "/app/web-demo-1.0.0.jar"]
+    command: ["sh", "-c", "cp /app/web-demo-1.0.0.jar /tmp/web-demo-1.0.0.jar && exec java -Xmx256m -Dsun.zip.disableMemoryMapping=true -jar /tmp/web-demo-1.0.0.jar"]
     environment:
       PORT: "8080"
       WEB_DATA_DIR: /output/web-data
