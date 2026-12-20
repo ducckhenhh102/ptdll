@@ -8,6 +8,7 @@ import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.model.XWPFHeaderFooterPolicy;
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
 import org.apache.poi.xwpf.usermodel.TableRowAlign;
+import org.apache.poi.xwpf.usermodel.VerticalAlign;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFFooter;
 import org.apache.poi.xwpf.usermodel.XWPFHeader;
@@ -124,6 +125,7 @@ public final class DocxReportGenerator {
     private static final String STYLE_TOC1 = "TOC1";
     private static final String STYLE_TOC2 = "TOC2";
     private static final String STYLE_TOC3 = "TOC3";
+    private static final String STYLE_TOC4 = "TOC4";
     private static final String STYLE_CAPTION_TABLE = "CaptionTable";
     private static final String STYLE_CAPTION_FIGURE = "CaptionFigure";
 
@@ -321,9 +323,10 @@ public final class DocxReportGenerator {
         addParagraphStyle(styles, STYLE_CAPTION_TABLE, STYLE_CAPTION_TABLE, -1, SZ_CAPTION, true, true, "1E293B");
         addParagraphStyle(styles, STYLE_CAPTION_FIGURE, STYLE_CAPTION_FIGURE, -1, SZ_CAPTION, false, true, "334155");
 
-        addTocStyle(styles, STYLE_TOC1, "toc 1", 0, SZ_BODY, true, false, "0F172A", 90, 40);
-        addTocStyle(styles, STYLE_TOC2, "toc 2", 320, 24, false, false, "1E293B", 30, 30);
-        addTocStyle(styles, STYLE_TOC3, "toc 3", 640, 22, false, true, "334155", 20, 20);
+        addTocStyle(styles, STYLE_TOC1, "toc 1", 0, SZ_BODY, true, false, "0F172A", 90, 40, 276);
+        addTocStyle(styles, STYLE_TOC2, "toc 2", 320, 24, false, false, "1E293B", 30, 30, 276);
+        addTocStyle(styles, STYLE_TOC3, "toc 3", 640, 22, false, true, "334155", 20, 20, 276);
+        addTocStyle(styles, STYLE_TOC4, "toc 4", 0, 22, false, false, "1E293B", 16, 16, 252);
     }
 
     private static void addParagraphStyle(XWPFStyles styles,
@@ -376,7 +379,8 @@ public final class DocxReportGenerator {
                                     boolean italic,
                                     String colorHex,
                                     int spacingBefore,
-                                    int spacingAfter) {
+                                    int spacingAfter,
+                                    int lineSpacingTwips) {
         CTStyle ctStyle = CTStyle.Factory.newInstance();
         ctStyle.setType(STStyleType.PARAGRAPH);
         ctStyle.setStyleId(styleId);
@@ -392,7 +396,7 @@ public final class DocxReportGenerator {
         CTSpacing sp = pPr.addNewSpacing();
         sp.setBefore(BigInteger.valueOf(spacingBefore));
         sp.setAfter(BigInteger.valueOf(spacingAfter));
-        sp.setLine(BigInteger.valueOf(276));
+        sp.setLine(BigInteger.valueOf(lineSpacingTwips));
 
         CTTabs tabs = pPr.addNewTabs();
         CTTabStop tab = tabs.addNewTab();
@@ -482,7 +486,7 @@ public final class DocxReportGenerator {
 
         addCellCentered(cell, false, "ĐỀ TÀI:", 24, true, true, "475569", 100);
         addCellCentered(cell, false,
-                "ÁP DỤNG MÔ HÌNH MAPREDUCE VÀO THUẬT TOÁN K-MEANS\nĐỂ PHÂN CỤM CHỦ ĐỀ CÁC CÂU HỎI LẬP TRÌNH",
+                "ÁP DỤNG MÔ HÌNH MAPREDUCE VÀO\nTHUẬT TOÁN K\u2011MEANS ĐỂ PHÂN CỤM CHỦ ĐỀ\nCÁC CÂU HỎI LẬP TRÌNH",
                 30, true, false, "0F172A", 200);
         addCellCentered(cell, false,
                 "(Hướng triển khai cá nhân: Hadoop MapReduce thuần Java, In-Mapper Combining,\nSpherical K-Means, SequenceFile & Web Demo Javalin)",
@@ -573,15 +577,15 @@ public final class DocxReportGenerator {
                 ),
                 new int[]{1600, 3400, 4029});
 
-        // 5. Danh mục Bảng biểu
+        // 5. Danh mục Bảng biểu (sử dụng TOC4 gọn để gom 19 bảng trọn trên 1 trang)
         addFrontHeadingIncludedInToc(doc, "DANH MỤC BẢNG BIỂU");
         List<TocEntry> tableEntries = buildCanonicalTableEntries(sampleSize, kSelected, kSweep, clusters, benchmarks);
-        addComplexTocField(doc, " TOC \\h \\z \\t \"" + STYLE_CAPTION_TABLE + ",1\" ", tableEntries);
+        addComplexTocField(doc, " TOC \\h \\z \\t \"" + STYLE_CAPTION_TABLE + ",4\" ", tableEntries);
 
         // 6. Danh mục Hình vẽ
         addFrontHeadingIncludedInToc(doc, "DANH MỤC HÌNH VẼ");
         List<TocEntry> figureEntries = buildCanonicalFigureEntries(kSelected, sampleSize, screenshotsDir);
-        addComplexTocField(doc, " TOC \\h \\z \\t \"" + STYLE_CAPTION_FIGURE + ",1\" ", figureEntries);
+        addComplexTocField(doc, " TOC \\h \\z \\t \"" + STYLE_CAPTION_FIGURE + ",4\" ", figureEntries);
     }
 
     private static List<TocEntry> buildCanonicalTocEntries(int sampleSize,
@@ -916,19 +920,21 @@ public final class DocxReportGenerator {
         addH3(doc, "2.2.4. Tích lũy ngay trong Mapper (In-Mapper Combining / inmapper)");
         addBody(doc, "Mẫu thiết kế In-Mapper Combining [6] loại bỏ bước phát và sắp xếp N bản ghi trung gian bằng cách tích lũy ngay trong RAM của từng MapTask. Vì K (8–15) và V (15.000) đều nhỏ và biết trước, mảng tích lũy double[K][V] cùng mảng đếm long[K] chỉ tốn khoảng "
                 + kSelected + " × 15.000 × 8 byte ≈ " + fmtDec((kSelected * 15000.0 * 8.0) / (1024.0 * 1024.0), 2)
-                + " MiB RAM — nằm gọn trong giới hạn heap -Xmx768m của container Map. Trong hàm map(), mỗi vector tài liệu được cộng trực tiếp vào dòng sums[bestK] mà không gọi context.write(). Khi đọc xong toàn bộ InputSplit tại phương thức cleanup(), Mapper mới nén các dòng có counts[k] > 0 thành vector thưa và phát tối đa K bản ghi. Nhờ đó, cả Map Output Records, Map Output Bytes và Reduce Shuffle Bytes đều giảm về cận dưới O(S · K).");
+                + " MiB RAM — nằm gọn trong giới hạn heap -Xmx768m của container Map. Trong hàm map(), mỗi vector tài liệu được cộng trực tiếp vào dòng sums[bestK] mà không gọi context.write(). Khi đọc xong toàn bộ InputSplit tại phương thức cleanup(), Mapper mới nén các dòng có counts[k] > 0 thành vector thưa và phát tối đa K bản ghi.");
+        addBodyRich(doc, "Với In-Mapper Combining, mỗi tác vụ Map phát tối đa một bản ghi cho mỗi cụm có dữ liệu. Do đó, trong một vòng lặp với S phân mảnh đầu vào và K cụm, số bản ghi Map Output không vượt quá S × K. Dung lượng dữ liệu trung gian còn phụ thuộc vào số phần tử khác 0 trung bình của mỗi vector tổng, ký hiệu là V_{nz}. Với cách lưu vector thưa, dung lượng này có độ phức tạp O(S × K × V_{nz}). Trong thí nghiệm với 4 phân mảnh, 15 cụm và 20 vòng lặp, số bản ghi tối đa là 4 × 15 × 20 = 1.200, trùng với số bản ghi đo được ở Bảng 4.4.");
 
         addTableCaption(doc, "Bảng 2.1: So sánh lý thuyết độ phức tạp và chi phí truyền thông của 3 cơ chế MapReduce K-Means.");
         addStyledTable(doc,
                 Arrays.asList("Tiêu chí phân tích (mỗi vòng lặp)", "basic (No-Combiner)", "combiner (Standard)", "inmapper (In-Mapper Combining)"),
                 Arrays.asList(
                         Arrays.asList("Số bản ghi Map Output", "N (mọi vector đầu vào)", "N (trước khi Combine)", "≤ S × K (tối đa K / InputSplit)"),
-                        Arrays.asList("Chi phí tuần tự hóa & sắp xếp Map", "O(N · L̄)", "O(N · L̄) + bước Combiner", "O(S · K · V_nz)"),
-                        Arrays.asList("Lưu lượng Reduce Shuffle", "O(N · L̄)", "O(S · K · V_nz)", "O(S · K · V_nz)"),
+                        Arrays.asList("Chi phí tuần tự hóa & sắp xếp Map", "O(N · L̄)", "O(N · L̄) + bước Combiner", "O(S × K × V_{nz})"),
+                        Arrays.asList("Lưu lượng Reduce Shuffle", "O(N · L̄)", "O(S × K × V_{nz})", "O(S × K × V_{nz})"),
                         Arrays.asList("Bộ nhớ RAM phụ thêm trong Mapper", "O(K · V) cho centroids", "O(K · V) cho centroids", "O(2 · K · V) (~3,43 MiB với K=15)"),
                         Arrays.asList("Độ sai lệch tổng vector lý thuyết", "Chuẩn đối chiếu", "Tương đương trong sai số dấu phẩy động", "Tương đương trong sai số dấu phẩy động")
                 ),
-                new int[]{2300, 2100, 2250, 2379});
+                new int[]{2300, 2100, 2250, 2379},
+                TableKeepMode.KEEP_ALL);
 
         embedChartIfExists(doc, chartsDir.resolve(ChartExporter.DIAGRAM_SHUFFLE_MODES),
                 "Hình 2.2: So sánh luồng dữ liệu pha Shuffle giữa 3 kiến trúc MapReduce K-Means (basic, combiner, inmapper).");
@@ -980,10 +986,10 @@ public final class DocxReportGenerator {
                         ommlSub(ommlRun("w"), ommlRun("d")),
                         ommlSqrt(ommlNary("∑", ommlRun("t"), "", ommlSup(ommlRun("w(t, d)"), ommlRun("2"))))));
 
-        addBody(doc, "Trong đó tf_{t,d} là tần suất có trọng số của thuật ngữ t trong câu hỏi d (thuật ngữ trong Tiêu đề Title được nhân hệ số ×2 so với tối đa 200 token đầu của Thân bài Body), df_t là số tài liệu chứa thuật ngữ t (lọc giữ minDf ≤ df_t ≤ 0,5 × N), còn N là tổng số câu hỏi hợp lệ. Phép chuẩn hóa đơn vị L2 (||v_d||₂ = 1) loại bỏ chênh lệch độ dài văn bản, đưa mọi tài liệu về siêu cầu đơn vị V chiều.");
+        addBodyRich(doc, "Trong đó tf_{t,d} là tần suất có trọng số của thuật ngữ t trong câu hỏi d (thuật ngữ trong Tiêu đề Title được nhân hệ số ×2 so với tối đa 200 token đầu của Thân bài Body), df_{t} là số tài liệu chứa thuật ngữ t (lọc giữ minDf ≤ df_{t} ≤ 0,5 × N), còn N là tổng số câu hỏi hợp lệ. Phép chuẩn hóa đơn vị L2 (‖v_{d}‖_{2} = 1) loại bỏ chênh lệch độ dài văn bản, đưa mọi tài liệu về siêu cầu đơn vị V chiều.");
 
         addH2(doc, "2.4. Thuật toán Spherical K-Means và Biến thể Khởi tạo K-Means++");
-        addBody(doc, "Với văn bản thưa chiều cao (V = 15.000), khoảng cách cosine đo sự khác biệt theo góc giữa hai vector từ vựng. Khi cả vector tài liệu x và vector tâm cụm c_k đều chuẩn hóa đơn vị L2 (||x||₂ = ||c_k||₂ = 1), bình phương khoảng cách Euclid bằng đúng hai lần khoảng cách cosine [10]:");
+        addBodyRich(doc, "Với văn bản thưa chiều cao (V = 15.000), khoảng cách cosine đo sự khác biệt theo góc giữa hai vector từ vựng. Khi cả vector tài liệu x và vector tâm cụm c_{k} đều chuẩn hóa đơn vị L2 (‖x‖_{2} = ‖c_{k}‖_{2} = 1), bình phương khoảng cách Euclid bằng đúng hai lần khoảng cách cosine [10]:");
 
         // OMML Equation 2.3: Euclidean squared = 2 * Cosine distance
         addOmmlEquation(doc,
@@ -1009,7 +1015,7 @@ public final class DocxReportGenerator {
                         ommlNary("∑", ommlRun("a(i) = k"), "", ommlSub(ommlRun("x"), ommlRun("i"))),
                         ommlSub(ommlRun("‖") + ommlNary("∑", ommlRun("a(i) = k"), "", ommlSub(ommlRun("x"), ommlRun("i"))) + ommlRun("‖"), ommlRun("2"))));
 
-        addBody(doc, "Chu trình dừng khi độ dịch chuyển cực đại của tâm cụm Δ_max^(t) = max_k (1 − c_k^(t) · c_k^(t−1)) < tol (10⁻⁴) hoặc khi đạt giới hạn maxIter = 20 vòng lặp.");
+        addBodyRich(doc, "Chu trình dừng khi độ dịch chuyển cực đại của tâm cụm Δ_{max}^{(t)} = max_{k} (1 − c_{k}^{(t)} · c_{k}^{(t−1)}) < tol (10^{-4}) hoặc khi đạt giới hạn maxIter = 20 vòng lặp.");
         addBody(doc, "Về khởi tạo tâm cụm, bên cạnh lấy mẫu ngẫu nhiên đều (Random Init), đồ án cài đặt một biến thể khởi tạo K-Means++ trong lớp CentroidInitTool (dòng 157): chọn tập mẫu đại diện tối đa 10.000 vector bằng Reservoir Sampling (seed = 2026), chọn tâm đầu tiên ngẫu nhiên, sau đó chọn tuần tự các tâm tiếp theo theo phân phối tỷ lệ với bình phương khoảng cách cosine gần nhất tới tập tâm C đã chọn:");
 
         // OMML Equation 2.5: Squared-cosine-distance sampling variant
@@ -1021,13 +1027,13 @@ public final class DocxReportGenerator {
                         ommlSubSup(ommlRun("d"), ommlRun("cos"), ommlRun("2")) + ommlRun("(x, C)"),
                         ommlNary("∑", ommlRun("x' ∈ S"), "", ommlSubSup(ommlRun("d"), ommlRun("cos"), ommlRun("2")) + ommlRun("(x', C)"))));
 
-        addBody(doc, "Cần phân biệt rõ điểm khác biệt toán học của biến thể này so với thuật toán K-Means++ kinh điển của Arthur và Vassilvitskii [8]: trên siêu cầu đơn vị, bình phương khoảng cách Euclid ||x − c||₂² bằng 2 · d_cos(x, c) (tuyến tính theo d_cos), trong khi CentroidInitTool dùng trọng số d_cos(x, C)² (tương đương bậc bốn của khoảng cách Euclid) trên tập mẫu tối đa 10.000 vector. Vì vậy, cận xấp xỉ kỳ vọng O(log K) của Arthur và Vassilvitskii [8] không tự động áp dụng cho biến thể lấy mẫu theo bình phương khoảng cách cosine cài đặt trong đồ án.");
+        addBodyRich(doc, "Cần phân biệt rõ điểm khác biệt toán học của biến thể này so với thuật toán K-Means++ kinh điển của Arthur và Vassilvitskii [8]: trên siêu cầu đơn vị, bình phương khoảng cách Euclid ‖x − c‖_{2}^{2} bằng 2 · d_{cos}(x, c) (tuyến tính theo d_{cos}), trong khi CentroidInitTool dùng trọng số d_{cos}(x, C)^{2} (tương đương bậc bốn của khoảng cách Euclid) trên tập mẫu tối đa 10.000 vector. Vì vậy, cận xấp xỉ kỳ vọng O(log K) của Arthur và Vassilvitskii [8] không tự động áp dụng cho biến thể lấy mẫu theo bình phương khoảng cách cosine cài đặt trong đồ án.");
 
         addH2(doc, "2.5. Các phương pháp và độ đo đánh giá chất lượng phân cụm");
         addH3(doc, "2.5.1. Nhóm chỉ số nội bộ (Không sử dụng nhãn)");
-        addBullet(doc, "Cosine Inertia (Tổng khoảng cách cosine): J = Σ_{i=1}^N (1 − x_i · c_{a(i)}). Giá trị J giảm đơn điệu khi K tăng; biểu đồ J theo K (Elbow) hỗ trợ quan sát tốc độ giảm độ phân tán nội cụm.");
-        addBullet(doc, "Silhouette Score (khoảng cách cosine): Với mỗi điểm i, gọi a(i) là khoảng cách cosine trung bình từ i tới các điểm cùng cụm và b(i) là khoảng cách trung bình nhỏ nhất từ i tới một cụm khác. Do độ phức tạp O(N²), hệ thống tính Silhouette trên mẫu phân tầng 5.000 điểm (seed = 2026).");
-        addBullet(doc, "Davies-Bouldin Index (DBI): Tỷ lệ trung bình giữa tổng độ phân tán nội cụm S_i và khoảng cách liên tâm M_{i,j} = 1 − c_i · c_j của cặp cụm gần nhau nhất; giá trị DBI càng nhỏ thể hiện các cụm càng gọn và tách xa nhau.");
+        addBulletRich(doc, "Cosine Inertia (Tổng khoảng cách cosine): Giá trị tối ưu toàn cục của hàm mục tiêu J không tăng khi số cụm K tăng. Trong thực nghiệm, giá trị J thu được còn phụ thuộc vào cách khởi tạo tâm cụm và điều kiện dừng. Biểu đồ J theo K (Elbow) giúp quan sát mức giảm độ phân tán nội cụm khi tăng K và hỗ trợ lựa chọn số cụm.");
+        addBulletRich(doc, "Silhouette Score (khoảng cách cosine): Với mỗi điểm i, gọi a(i) là khoảng cách cosine trung bình từ i tới các điểm cùng cụm và b(i) là khoảng cách trung bình nhỏ nhất từ i tới một cụm khác. Do độ phức tạp O(N^{2}), hệ thống tính Silhouette trên mẫu phân tầng 5.000 điểm (seed = 2026).");
+        addBulletRich(doc, "Davies–Bouldin Index (DBI): Với mỗi cụm i, hệ thống lần lượt xét các cụm j khác i và tính tỷ số giữa tổng độ phân tán nội cụm của hai cụm (S_{i} + S_{j}) và khoảng cách giữa hai tâm (M_{i,j} = 1 − c_{i} · c_{j}). Chỉ số Davies–Bouldin là trung bình của các tỷ số lớn nhất tìm được cho từng cụm i. Giá trị DBI càng nhỏ cho thấy các cụm có xu hướng tập trung hơn và tách biệt tốt hơn.");
 
         // OMML Equation 2.6: Silhouette & Davies-Bouldin
         addOmmlEquation(doc,
@@ -1193,18 +1199,24 @@ public final class DocxReportGenerator {
                                         : "id \\t year \\t score \\t title_clean_ws \\t body_clean_ws (" + fmtInt(sampleSize) + " dòng)"),
                         Arrays.asList("/duckmeans/raw/tags.csv", "UTF-8 CSV (có tiêu đề)",
                                 "Id,Tag (" + fmtInt(writtenTags) + " dòng thẻ hậu kiểm; 17,59 MiB; cô lập tới Stage 5)"),
-                        Arrays.asList("/duckmeans/cleaned/docs/", "UTF-8 Text (MultipleOutputs)", "docId \\t term1:tf1,term2:tf2,... (bỏ qua câu hỏi < 5 token; 414,4 MiB)"),
+                        Arrays.asList("/duckmeans/cleaned/docs/", "UTF-8 Text (MultipleOutputs)",
+                                "Văn bản đã làm sạch: docId \\t term1:tf1,term2:tf2,... (loại câu < 5 token; 315,8 MiB)."),
+                        Arrays.asList("/duckmeans/cleaned/df_tmp/", "UTF-8 Text (MapReduce)",
+                                "Dữ liệu trung gian dùng để tính tần suất tài liệu (DF) cho bộ lọc từ điển (98,6 MiB; cùng docs/ tạo tổng 414,4 MiB của /duckmeans/cleaned/)."),
                         Arrays.asList("/duckmeans/vocab/vocab.tsv", "UTF-8 TSV (15.000 dòng)", "term \\t termId (0..14999) \\t df \\t idf (533,8 KiB)"),
                         Arrays.asList("/duckmeans/vectors/", "Binary SequenceFile",
                                 full ? "Key: IntWritable (docId), Value: SparseVectorWritable (62,62 MiB, 4 tệp part-m / 4 InputSplit)"
                                         : "Key: IntWritable (docId), Value: SparseVectorWritable (L2-normalized)"),
-                        Arrays.asList("/duckmeans/runs/<runId>/", "TSV + JSON + Text", "centroids/iter_{0..N}/centroids.tsv, metrics_iter.json, eval/assign, eval/tags (1,1 GiB)"),
-                        Arrays.asList("/duckmeans/live/", "HDFS riêng cho Demo rút gọn", "Vùng chạy riêng demo 5.000 câu (25,1 MiB), tách biệt khỏi kết quả chính")
+                        Arrays.asList("/duckmeans/runs/", "Thư mục cha các lượt chạy",
+                                "Tổng dung lượng 1,1 GiB của tất cả các lượt chạy khảo sát K và đối chiếu Shuffle/khởi tạo."),
+                        Arrays.asList("/duckmeans/runs/<runId>/", "TSV + JSON + Text",
+                                "Kết quả một lượt chạy: centroids/, assign/, tag_counts/, eval/ (clusters.json, heatmap.json, summary.json) và metrics_iter.json (ví dụ phase2_k15_inmapper/ chiếm 122,5 MiB: assign/ 7,2 MiB, centroids/ 101,6 MiB, tag_counts/ 13,7 MiB, eval/ 65,8 KiB, metrics_iter.json 6,4 KiB)."),
+                        Arrays.asList("/duckmeans/live/", "HDFS riêng cho Demo rút gọn", "Vùng chạy riêng demo 5.000 câu (25,1 MiB), tách biệt khỏi kết quả chính.")
                 ),
-                new int[]{2700, 2100, 4229});
+                new int[]{2700, 2000, 4329});
 
         addH2(doc, "3.4. Thiết kế Custom Writable, chống cụm rỗng và bảo đảm Zero Tag Leakage");
-        addBody(doc, "Hai lớp tuần tự hóa nhị phân tự định nghĩa trong package com.duckmeans.model là SparseVectorWritable và ClusterPartialSumWritable. Thay vì lưu mảng đặc 15.000 float (60.000 byte/tài liệu), SparseVectorWritable chỉ lưu hai mảng song song cho các chiều khác 0 (int[] indices tăng dần và float[] values) cùng mã hóa VInt delta-encoding (delta_i = indices[i] − indices[i−1]). Với toàn bộ "
+        addBodyRich(doc, "Hai lớp tuần tự hóa nhị phân tự định nghĩa trong package com.duckmeans.model là SparseVectorWritable và ClusterPartialSumWritable. Thay vì lưu mảng đặc 15.000 float (60.000 byte/tài liệu), SparseVectorWritable chỉ lưu hai mảng song song cho các chiều khác 0 (int[] indices tăng dần và float[] values) cùng mã hóa VInt delta-encoding (delta_{i} = indices[i] − indices[i−1]). Với toàn bộ "
                 + fmtInt(evalDocs) + " vector hợp lệ, dung lượng lưu trữ trên HDFS chỉ chiếm 62,62 MiB SequenceFile (trung bình ~196 byte/tài liệu thay vì 60.000 byte mảng đặc).");
 
         addCodeBox(doc, "Minh họa 3.1: Cấu trúc tuần tự hóa nhị phân của SparseVectorWritable & ClusterPartialSumWritable",
@@ -1218,7 +1230,7 @@ public final class DocxReportGenerator {
                         "  -> Ghi VLong(count) + sumVector.write(out)  (dùng chung cho Basic, Combiner và In-Mapper)"
                 ));
 
-        addBody(doc, "Cơ chế chống cụm rỗng và kỷ luật Zero Tag Leakage: Nếu tại vòng t một cụm k không nhận được điểm nào từ Reducer, KMeansDriver giữ lại tâm cụm c_k^(t−1) của vòng trước (chuẩn hóa L2) để duy trì đủ K cụm đầu ra. Về tách biệt nhãn, các package com.duckmeans.text, com.duckmeans.tfidf và com.duckmeans.kmeans không nhận tham số đường dẫn hay đọc Tags.csv; chỉ sau khi KMeansDriver kết thúc, ClusterAssignJob xuất (docId, clusterId, cosineSim) và TagJoinEvalJob mới dùng MultipleInputs nối Reduce-side với /duckmeans/raw/tags.csv.");
+        addBodyRich(doc, "Cơ chế chống cụm rỗng và kỷ luật Zero Tag Leakage: Nếu tại vòng t một cụm k không nhận được điểm nào từ Reducer, KMeansDriver giữ lại tâm cụm c_{k}^{(t−1)} của vòng trước (chuẩn hóa L2) để duy trì đủ K cụm đầu ra. Về tách biệt nhãn, các package com.duckmeans.text, com.duckmeans.tfidf và com.duckmeans.kmeans không nhận tham số đường dẫn hay đọc Tags.csv; chỉ sau khi KMeansDriver kết thúc, ClusterAssignJob xuất (docId, clusterId, cosineSim) và TagJoinEvalJob mới dùng MultipleInputs nối Reduce-side với /duckmeans/raw/tags.csv.");
 
         addH2(doc, "3.5. Tổ chức mã nguồn đa module Maven và chiến lược kiểm thử tự động");
         addBody(doc, "Dự án quản lý bằng Maven đa module (parent pom.xml thống nhất Java 8 và UTF-8) gồm 2 module mr-kmeans và web-demo. Đối chiếu báo cáo Maven Surefire trên cả hai module, hệ thống có 9 lớp kiểm thử với tổng cộng 27 bài kiểm thử JUnit 5 (24 bài trong mr-kmeans và 3 bài trong web-demo); cả 9 lớp ghi nhận 0 lỗi, 0 thất bại và 0 bài bị bỏ qua (Bảng 3.6):");
@@ -1344,7 +1356,8 @@ public final class DocxReportGenerator {
             addStyledTable(doc,
                     Arrays.asList("K", "Vòng", "Trạng thái", "Inertia ↓", "Silhouette ↑", "DBI ↓", "Purity ↑", "NMI ↑", "ARI ↑", "V-Meas. ↑", "T.gian"),
                     rows,
-                    new int[]{560, 560, 780, 980, 960, 820, 860, 820, 820, 920, 949});
+                    new int[]{560, 560, 780, 980, 960, 820, 860, 820, 820, 920, 949},
+                    TableKeepMode.KEEP_ALL);
 
             if (summary != null) {
                 addBody(doc, "Nhận xét lựa chọn số cụm: Trong bốn giá trị K được khảo sát (8, 10, 12 và 15), K = " + kSelected
@@ -1400,7 +1413,8 @@ public final class DocxReportGenerator {
             addStyledTable(doc,
                     Arrays.asList("Chế độ", "Vòng", "Map Out Recs", "Map Out (MiB)", "Reduce Shuffle", "Combine In / Out", "T.gian", "Sai khác tâm"),
                     rows,
-                    new int[]{940, 520, 1220, 1220, 1240, 1580, 880, 1429});
+                    new int[]{940, 520, 1220, 1220, 1240, 1580, 880, 1429},
+                    TableKeepMode.KEEP_ALL);
 
             if (basicEntry != null && inmapperEntry != null && basicEntry.getTotalMapOutputRecords() > 0) {
                 double recRed = 100.0 * (1.0 - (double) inmapperEntry.getTotalMapOutputRecords() / basicEntry.getTotalMapOutputRecords());
@@ -1479,7 +1493,8 @@ public final class DocxReportGenerator {
             addStyledTable(doc,
                     Arrays.asList("Khởi tạo", "Vòng", "Trạng thái", "Cosine Inertia ↓", "MaxShift cuối ↓", "Purity ↑", "NMI ↑", "T.gian"),
                     rows,
-                    new int[]{1420, 620, 880, 1380, 1340, 1060, 1060, 1269});
+                    new int[]{1420, 620, 880, 1380, 1340, 1060, 1060, 1269},
+                    TableKeepMode.KEEP_ALL);
 
             if (randEntry != null && kppEntry != null) {
                 writeInitMilestoneTable(doc, randEntry, kppEntry);
@@ -1519,8 +1534,11 @@ public final class DocxReportGenerator {
                             + ") so với biến thể K-Means++. Cả hai cấu hình đều dừng sau 20 vòng trước khi đạt ngưỡng tol = 10⁻⁴ với thời gian chạy gần tương đương ("
                             + fmtDec(randEntry.getDurationMs() / 1000.0, 1) + " giây so với "
                             + fmtDec(kppEntry.getDurationMs() / 1000.0, 1) + " giây).");
-                    addBody(doc, "Giới hạn diễn giải: Một lần chạy duy nhất tại seed = " + seed
-                            + " chưa đủ để kết luận phương pháp nào ổn định hơn hoặc xác định chắc chắn nguyên nhân chênh lệch. Ngoài ra, như đã nêu ở Mục 2.4, CentroidInitTool dùng trọng số bình phương khoảng cách cosine trên tập mẫu tối đa 10.000 vector — một biến thể có thể tăng xác suất chọn các điểm xa trung tâm so với trọng số tuyến tính theo d_cos. Để kiểm chứng giả thuyết về ảnh hưởng của điểm ngoại lai, cần phân tích trực tiếp các tâm khởi tạo và lặp lại thí nghiệm với nhiều hạt giống độc lập.");
+                    addBodyRich(doc, "Giới hạn diễn giải: Một lần chạy duy nhất tại seed = " + seed
+                            + " chưa đủ để kết luận phương pháp nào ổn định hơn hoặc xác định chắc chắn nguyên nhân chênh lệch. Ngoài ra, như đã nêu ở Mục 2.4, CentroidInitTool dùng trọng số bình phương khoảng cách cosine trên tập mẫu tối đa 10.000 vector — một biến thể có thể tăng xác suất chọn các điểm xa trung tâm so với trọng số tuyến tính theo d_{cos}. Để kiểm chứng giả thuyết về ảnh hưởng của điểm ngoại lai, cần phân tích trực tiếp các tâm khởi tạo.");
+                    addBody(doc, "Lý do giữ cấu hình chính cho phần phân tích cụm và Web Demo: Dù với seed = " + seed
+                            + " Random Init đạt Cosine Inertia thấp hơn đồng thời có Purity và NMI cao hơn biến thể K-Means++, nghiên cứu vẫn sử dụng biến thể K-Means++ cho phần phân tích "
+                            + kSelected + " cụm và Web Demo để giữ cùng cấu hình với thí nghiệm khảo sát K và so sánh các chiến lược Shuffle. Để đánh giá độ ổn định của hai phương pháp khởi tạo, cần lặp lại thí nghiệm với nhiều seed độc lập và so sánh giá trị trung bình cùng độ lệch chuẩn của các chỉ số.");
                 }
             }
         }
@@ -1577,7 +1595,8 @@ public final class DocxReportGenerator {
                 addStyledTable(doc,
                         Arrays.asList("Cụm", "ID", "Năm", "Cosine", "Tiêu đề câu hỏi tiêu biểu", "Tags thực tế (Tags.csv)"),
                         repRows,
-                        new int[]{640, 940, 680, 920, 3889, 1960});
+                        new int[]{640, 940, 680, 920, 3889, 1960},
+                        TableKeepMode.KEEP_PAIRS);
             }
         }
 
@@ -1612,7 +1631,7 @@ public final class DocxReportGenerator {
                                 "",
                                 "$ docker exec duckmeans-namenode hdfs dfs -du -h /duckmeans",
                                 "  538.7 M  /duckmeans/raw     (questions.tsv: 521.12 MiB, tags.csv: 17.59 MiB)",
-                                "  414.4 M  /duckmeans/cleaned | 533.8 K  /duckmeans/vocab",
+                                "  414.4 M  /duckmeans/cleaned (docs: 315.8 M, df_tmp: 98.6 M) | 533.8 K  /duckmeans/vocab",
                                 "   62.6 M  /duckmeans/vectors (4 SequenceFile parts: part-m-00000..00003)",
                                 "    1.1 G  /duckmeans/runs    |  25.1 M  /duckmeans/live",
                                 "",
@@ -1683,7 +1702,8 @@ public final class DocxReportGenerator {
         addStyledTable(doc,
                 Arrays.asList("Mốc vòng", "Random (đầu vòng)", "Random MaxShift", "K-Means++ (đầu vòng)", "K-Means++ MaxShift", "Chênh lệch (K++ − Rand)"),
                 rows,
-                new int[]{1100, 1550, 1550, 1550, 1550, 1729});
+                new int[]{1100, 1550, 1550, 1550, 1550, 1729},
+                TableKeepMode.KEEP_ALL);
     }
 
     private static void writeDynamicQualitativeAnalysis(XWPFDocument doc,
@@ -1870,7 +1890,7 @@ public final class DocxReportGenerator {
 
         addH2(doc, "5.3. Hướng phát triển trong tương lai");
         addBullet(doc, "Mở rộng thí nghiệm trên cụm Hadoop nhiều máy chủ vật lý và toàn bộ 1,26 triệu câu hỏi (2008–2016): Đo lặp lại trên nhiều quy mô cụm để đánh giá đường cong tăng tốc (Speedup) và độ co giãn (Scalability).");
-        addBullet(doc, "Đánh giá đa hạt giống và thử nghiệm K-Means|| [9] cùng các giá trị K lớn hơn: Lặp lại khởi tạo với nhiều seed, so sánh trực tiếp trọng số tuyến tính d_cos với d_cos² và phân tích tâm ban đầu để kiểm định độ ổn định nghiệm.");
+        addBulletRich(doc, "Đánh giá đa hạt giống và thử nghiệm K-Means|| [9] cùng các giá trị K lớn hơn: Lặp lại khởi tạo với nhiều seed, so sánh trực tiếp trọng số tuyến tính d_{cos} với d_{cos}^{2} và phân tích tâm ban đầu để kiểm định độ ổn định nghiệm.");
         addBullet(doc, "Áp dụng mô hình phân cụm mềm hoặc mô hình chủ đề (LDA / Fuzzy C-Means): Cho phép mỗi câu hỏi mang phân phối xác suất trên nhiều chủ đề, phù hợp hơn với dữ liệu đa nhãn 1–5 thẻ của Stack Overflow.");
         addBullet(doc, "Kết hợp biểu diễn vector nhúng ngữ nghĩa (CodeBERT / Sentence Embeddings) và tính năng gợi ý thẻ: Nén không gian đặc trưng dày đặc hơn nhằm cải thiện độ tách biệt cụm và hỗ trợ gợi ý tự động Top-5 thẻ Stack Overflow trên Web Demo.");
     }
@@ -2121,6 +2141,17 @@ public final class DocxReportGenerator {
         r.setText(text);
     }
 
+    private static void addBodyRich(XWPFDocument doc, String markup) {
+        XWPFParagraph p = doc.createParagraph();
+        p.setStyle("Normal");
+        p.setAlignment(ParagraphAlignment.BOTH);
+        p.setFirstLineIndent(FIRST_LINE_INDENT);
+        p.setSpacingBefore(0);
+        p.setSpacingAfter(120);
+        p.setSpacingBetween(1.3);
+        appendFormattedRuns(p, markup, SZ_BODY, false, false, "111827");
+    }
+
     private static void addBullet(XWPFDocument doc, String text) {
         XWPFParagraph p = doc.createParagraph();
         p.setStyle("Normal");
@@ -2133,6 +2164,64 @@ public final class DocxReportGenerator {
         XWPFRun r = p.createRun();
         applyFont(r, SZ_BODY, false, false, "111827");
         r.setText("•  " + text);
+    }
+
+    private static void addBulletRich(XWPFDocument doc, String markup) {
+        XWPFParagraph p = doc.createParagraph();
+        p.setStyle("Normal");
+        p.setAlignment(ParagraphAlignment.BOTH);
+        p.setIndentationLeft(450);
+        p.setIndentationHanging(220);
+        p.setSpacingBefore(0);
+        p.setSpacingAfter(90);
+        p.setSpacingBetween(1.25);
+        appendFormattedRuns(p, "•  " + markup, SZ_BODY, false, false, "111827");
+    }
+
+    /**
+     * Renders inline {@code _{sub}} and {@code ^{sup}} tokens as real Word
+     * {@link VerticalAlign#SUBSCRIPT} and {@link VerticalAlign#SUPERSCRIPT} runs.
+     */
+    private static void appendFormattedRuns(XWPFParagraph p,
+                                            String markup,
+                                            int szHalfPts,
+                                            boolean bold,
+                                            boolean italic,
+                                            String hexColor) {
+        if (markup == null || markup.isEmpty()) {
+            return;
+        }
+        StringBuilder plain = new StringBuilder();
+        int i = 0;
+        int len = markup.length();
+        while (i < len) {
+            char ch = markup.charAt(i);
+            if ((ch == '_' || ch == '^') && i + 1 < len && markup.charAt(i + 1) == '{') {
+                int close = markup.indexOf('}', i + 2);
+                if (close > i + 2) {
+                    if (plain.length() > 0) {
+                        XWPFRun r = p.createRun();
+                        applyFont(r, szHalfPts, bold, italic, hexColor);
+                        r.setText(plain.toString());
+                        plain.setLength(0);
+                    }
+                    String scriptText = markup.substring(i + 2, close);
+                    XWPFRun sr = p.createRun();
+                    applyFont(sr, szHalfPts, bold, italic, hexColor);
+                    sr.setSubscript(ch == '_' ? VerticalAlign.SUBSCRIPT : VerticalAlign.SUPERSCRIPT);
+                    sr.setText(scriptText);
+                    i = close + 1;
+                    continue;
+                }
+            }
+            plain.append(ch);
+            i++;
+        }
+        if (plain.length() > 0) {
+            XWPFRun r = p.createRun();
+            applyFont(r, szHalfPts, bold, italic, hexColor);
+            r.setText(plain.toString());
+        }
     }
 
     private static void addRef(XWPFDocument doc, String text) {
@@ -2293,10 +2382,24 @@ public final class DocxReportGenerator {
         lvl.setVal(BigInteger.valueOf(level));
     }
 
+    private enum TableKeepMode {
+        DEFAULT,
+        KEEP_ALL,
+        KEEP_PAIRS
+    }
+
     private static void addStyledTable(XWPFDocument doc,
                                        List<String> headers,
                                        List<List<String>> rows,
                                        int[] colWidthsTwips) {
+        addStyledTable(doc, headers, rows, colWidthsTwips, TableKeepMode.DEFAULT);
+    }
+
+    private static void addStyledTable(XWPFDocument doc,
+                                       List<String> headers,
+                                       List<List<String>> rows,
+                                       int[] colWidthsTwips,
+                                       TableKeepMode keepMode) {
         XWPFTable table = doc.createTable(1 + rows.size(), headers.size());
         table.setTableAlignment(TableRowAlign.CENTER);
 
@@ -2322,9 +2425,10 @@ public final class DocxReportGenerator {
         setBorder(borders.isSetInsideH() ? borders.getInsideH() : borders.addNewInsideH());
         setBorder(borders.isSetInsideV() ? borders.getInsideV() : borders.addNewInsideV());
 
+        int vPad = (keepMode == TableKeepMode.KEEP_ALL || keepMode == TableKeepMode.KEEP_PAIRS) ? 55 : 70;
         CTTblCellMar cellMar = tblPr.isSetTblCellMar() ? tblPr.getTblCellMar() : tblPr.addNewTblCellMar();
-        setMargin(cellMar.isSetTop() ? cellMar.getTop() : cellMar.addNewTop(), 70);
-        setMargin(cellMar.isSetBottom() ? cellMar.getBottom() : cellMar.addNewBottom(), 70);
+        setMargin(cellMar.isSetTop() ? cellMar.getTop() : cellMar.addNewTop(), vPad);
+        setMargin(cellMar.isSetBottom() ? cellMar.getBottom() : cellMar.addNewBottom(), vPad);
         setMargin(cellMar.isSetLeft() ? cellMar.getLeft() : cellMar.addNewLeft(), 95);
         setMargin(cellMar.isSetRight() ? cellMar.getRight() : cellMar.addNewRight(), 95);
 
@@ -2340,6 +2444,9 @@ public final class DocxReportGenerator {
             p.setAlignment(ParagraphAlignment.CENTER);
             p.setSpacingBefore(0);
             p.setSpacingAfter(0);
+            if (!rows.isEmpty()) {
+                p.setKeepNext(true);
+            }
             XWPFRun r = p.createRun();
             applyFont(r, SZ_TABLE, true, false, "FFFFFF");
             r.setText(headers.get(c));
@@ -2352,6 +2459,13 @@ public final class DocxReportGenerator {
             trPr.addNewCantSplit();
             String bg = (rIdx % 2 == 1) ? ZEBRA_BG : "FFFFFF";
 
+            boolean keepWithNextRow = false;
+            if (keepMode == TableKeepMode.KEEP_ALL && rIdx < rows.size() - 1) {
+                keepWithNextRow = true;
+            } else if (keepMode == TableKeepMode.KEEP_PAIRS && (rIdx % 2 == 0) && rIdx < rows.size() - 1) {
+                keepWithNextRow = true;
+            }
+
             for (int c = 0; c < headers.size(); c++) {
                 XWPFTableCell cell = row.getCell(c);
                 styleCell(cell, colWidthsTwips[c], bg);
@@ -2359,9 +2473,17 @@ public final class DocxReportGenerator {
                 p.setAlignment(ParagraphAlignment.LEFT);
                 p.setSpacingBefore(0);
                 p.setSpacingAfter(0);
-                XWPFRun r = p.createRun();
-                applyFont(r, SZ_TABLE, false, false, "0F172A");
-                r.setText(c < rowData.size() ? rowData.get(c) : "");
+                if (keepWithNextRow) {
+                    p.setKeepNext(true);
+                }
+                String cellVal = c < rowData.size() ? rowData.get(c) : "";
+                if (cellVal.contains("_{") || cellVal.contains("^{")) {
+                    appendFormattedRuns(p, cellVal, SZ_TABLE, false, false, "0F172A");
+                } else {
+                    XWPFRun r = p.createRun();
+                    applyFont(r, SZ_TABLE, false, false, "0F172A");
+                    r.setText(cellVal);
+                }
             }
         }
 

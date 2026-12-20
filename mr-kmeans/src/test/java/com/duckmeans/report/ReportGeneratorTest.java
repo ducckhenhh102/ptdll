@@ -117,9 +117,9 @@ class ReportGeneratorTest {
             String bodyXml = doc.getDocument().getBody().xmlText();
             assertTrue(bodyXml.contains("TOC \\o \"1-3\" \\h \\z \\u"),
                     "Missing standard OOXML TOC complex field instruction");
-            assertTrue(bodyXml.contains("CaptionTable,1"),
+            assertTrue(bodyXml.contains("CaptionTable,4"),
                     "Missing List of Tables OOXML TOC instruction");
-            assertTrue(bodyXml.contains("CaptionFigure,1"),
+            assertTrue(bodyXml.contains("CaptionFigure,4"),
                     "Missing List of Figures OOXML TOC instruction");
             assertTrue(fullText.contains("CHƯƠNG 1"), "Missing CHƯƠNG 1");
             assertTrue(fullText.contains("CHƯƠNG 2"), "Missing CHƯƠNG 2");
@@ -149,6 +149,13 @@ class ReportGeneratorTest {
                     "Must avoid exaggerated phrasing");
             assertFalse(fullText.contains("ô ngoài đường chéo"),
                     "Must not refer to off-diagonal cells for unordered cluster/tag matrix");
+            assertTrue(fullText.contains("315,8 MiB"), "Missing exact /duckmeans/cleaned/docs/ size");
+            assertTrue(fullText.contains("/duckmeans/cleaned/df_tmp/"), "Missing /duckmeans/cleaned/df_tmp/ row");
+            assertTrue(fullText.contains("tag_counts/"), "Missing tag_counts/ directory in Bảng 3.5");
+            assertFalse(fullText.contains("eval/assign"), "Must not reference obsolete eval/assign path");
+            assertFalse(fullText.contains("cận dưới O(S · K)"), "Must not use O(...) as lower bound");
+            assertFalse(fullText.contains("tf_{t,d}"), "Inline math subscripts must be rendered via Word subscript runs");
+            assertFalse(fullText.contains("Δ_max^(t)"), "Inline math superscripts must be rendered via Word superscript runs");
             assertTrue(bodyXml.contains("oMathPara"),
                     "Missing native Word OMML equations in Chapter 2");
         }
