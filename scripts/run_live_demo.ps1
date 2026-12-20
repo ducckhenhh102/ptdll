@@ -78,7 +78,11 @@ function Wait-HadoopReady {
 }
 
 if (-not (Test-Path $MrJarHost)) {
-    & (Join-Path $PSScriptRoot 'build.ps1') -DskipTests package
+    Write-Host "mr-kmeans JAR chua co; dang bien dich nhanh bang Docker Maven..."
+    & docker compose -f $ComposeFile --profile build run --rm builder mvn -B -DskipTests package
+    if ($LASTEXITCODE -ne 0) {
+        throw "Docker Maven build failed with exit code $LASTEXITCODE"
+    }
 }
 
 $namenodePort = Resolve-HostPort -ContainerName 'duckmeans-namenode' -ContainerPort 9870 -PreferredHostPort 9870 -FallbackHostPort 9870
@@ -102,18 +106,29 @@ Write-Host "  Web Demo    : http://localhost:$webPort"
 
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 
-Write-Host "=== Live Demo Step 1/5: Sampling $SampleSize real StackSample questions ==="
-Invoke-HadoopCli @(
-    'prepare',
-    '--questions', '/workspace/data/raw/Questions.csv',
-    '--tags', '/workspace/data/raw/Tags.csv',
-    '--out-dir', '/workspace/data/staged/live_demo',
-    '--sample-size', "$SampleSize",
-    '--seed', "$Seed",
-    '--min-year', '2013',
-    '--max-year', '2016',
-    '--min-score', '1'
-)
+$rawQuestions = Join-Path $RepoRoot 'data\raw\Questions.csv'
+$rawTags = Join-Path $RepoRoot 'data\raw\Tags.csv'
+$stagedQuestions = Join-Path $RepoRoot 'data\staged\live_demo\questions.tsv'
+$stagedTags = Join-Path $RepoRoot 'data\staged\live_demo\tags.csv'
+
+if ((Test-Path $rawQuestions) -and (Test-Path $rawTags)) {
+    Write-Host "=== Live Demo Step 1/5: Sampling $SampleSize real StackSample questions ==="
+    Invoke-HadoopCli @(
+        'prepare',
+        '--questions', '/workspace/data/raw/Questions.csv',
+        '--tags', '/workspace/data/raw/Tags.csv',
+        '--out-dir', '/workspace/data/staged/live_demo',
+        '--sample-size', "$SampleSize",
+        '--seed', "$Seed",
+        '--min-year', '2013',
+        '--max-year', '2016',
+        '--min-score', '1'
+    )
+} elseif ((Test-Path $stagedQuestions) -and (Test-Path $stagedTags)) {
+    Write-Host "=== Live Demo Step 1/5: Using pre-staged 5,000 real StackSample subset (data/staged/live_demo/) ==="
+} else {
+    throw "Khong tim thay data\raw\Questions.csv hoac data\staged\live_demo\questions.tsv."
+}
 
 & docker exec duckmeans-namenode hdfs dfs -mkdir -p /duckmeans/live/raw
 if ($LASTEXITCODE -ne 0) { throw "hdfs dfs -mkdir failed" }

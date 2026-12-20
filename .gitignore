@@ -1,6 +1,11 @@
-# Raw & staged datasets (too large for Git)
+# Raw & staged datasets (keep 5k live_demo subset for zero-USB laptop demo)
 data/raw/*.csv
-data/staged/
+data/staged/*
+!data/staged/.gitkeep
+!data/staged/live_demo/
+data/staged/live_demo/*
+!data/staged/live_demo/questions.tsv
+!data/staged/live_demo/tags.csv
 
 # Build & IDE outputs
 **/target/
