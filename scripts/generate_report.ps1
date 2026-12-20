@@ -52,4 +52,38 @@ if ($LASTEXITCODE -ne 0) {
     throw "Report generation failed with exit code $LASTEXITCODE"
 }
 
+$OutDocxFull = if ([System.IO.Path]::IsPathRooted($OutDocx)) { $OutDocx } else { Join-Path $RepoRoot $OutDocx }
+$OutDocxFull = [System.IO.Path]::GetFullPath($OutDocxFull)
+
+Write-Host "Attempting to update Word TOC & page numbers via Microsoft Word COM..."
+$word = $null
+$doc = $null
+try {
+    $word = New-Object -ComObject Word.Application
+    $word.Visible = $false
+    $word.DisplayAlerts = 0
+    $doc = $word.Documents.Open($OutDocxFull, $false, $false)
+    $doc.Repaginate()
+    for ($i = 1; $i -le $doc.TablesOfContents.Count; $i++) {
+        $doc.TablesOfContents.Item($i).Update()
+    }
+    $doc.Fields.Update() | Out-Null
+    $doc.Repaginate()
+    for ($i = 1; $i -le $doc.TablesOfContents.Count; $i++) {
+        $doc.TablesOfContents.Item($i).UpdatePageNumbers()
+    }
+    $doc.Save()
+    Write-Host "Updated $($doc.TablesOfContents.Count) Word TOC(s) with exact live page numbers."
+} catch {
+    Write-Warning "Word COM TOC auto-update skipped ($($_.Exception.Message)). Word will prompt to update fields on open."
+} finally {
+    if ($null -ne $doc) {
+        try { $doc.Close($false) } catch {}
+    }
+    if ($null -ne $word) {
+        try { $word.Quit() } catch {}
+        [System.Runtime.Interopservices.Marshal]::ReleaseComObject($word) | Out-Null
+    }
+}
+
 Write-Host "Report generated successfully at: $OutDocx"

@@ -216,7 +216,11 @@ public final class PrepareDataTool {
             }
         }
 
-        List<QuestionRecord> sampled = new ArrayList<>(sampleSize);
+        int totalSampled = 0;
+        for (int i = 0; i < numYears; i++) {
+            totalSampled += reservoirs.get(i).size();
+        }
+        List<QuestionRecord> sampled = new ArrayList<>(totalSampled);
         Map<Integer, Integer> sampledPerYear = new LinkedHashMap<>();
         for (int i = 0; i < numYears; i++) {
             List<QuestionRecord> bucketRecords = reservoirs.get(i);

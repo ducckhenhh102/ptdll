@@ -740,7 +740,8 @@ public final class ChartExporter {
 
         drawDiagramHeader(g, w,
                 "So sánh Luồng dữ liệu Pha Shuffle giữa 3 Kiến trúc MapReduce K-Means",
-                "Số liệu minh họa tổng hợp trên 20 vòng lặp K* = 12 (tập 49.980 vector chuẩn hóa L2)");
+                String.format(Locale.ROOT, "Số liệu thực nghiệm tổng hợp trên 20 vòng lặp K* = %d (tập full 335.443 vector L2, 4 Map splits/vòng)",
+                        benchmarks != null ? benchmarks.getK() : 15));
 
         int[] rowY = new int[]{190, 520, 850};
         Color[] accents = new Color[]{CORAL, AMBER, EMERALD};
@@ -819,9 +820,16 @@ public final class ChartExporter {
         int kSelected = summary != null ? summary.getKSelected() : 12;
         int vocabSize = summary != null ? summary.getVocabSize() : 15000;
 
+        String prepLine = sampleSize >= 335000
+                ? String.format(Locale.ROOT, "Full 2013-2016 (%,d câu)", sampleSize)
+                : String.format(Locale.ROOT, "Stratified Sample (%,d câu)", sampleSize);
+        String tagsLine = sampleSize >= 335000
+                ? "1.035.128 dòng thẻ khớp full 335k"
+                : "Thẻ hậu kiểm khớp tập mẫu";
+
         drawDiagramHeader(g, w,
-                "Sơ đồ Đường ống Xử lý Dữ liệu End-to-End (6 Giai đoạn — Zero Tag Leakage)",
-                String.format(Locale.ROOT, "Mẫu chuẩn %,d câu hỏi (2013-2016, seed=2026) · Từ điển %,d thuật ngữ · K* = %d",
+                "Sơ đồ Đường ống Xử lý Dữ liệu End-to-End 6 Giai đoạn — Zero Tag Leakage",
+                String.format(Locale.ROOT, "Tập dữ liệu %,d câu hỏi (2013-2016, seed=2026) · Từ điển %,d thuật ngữ · K* = %d",
                         sampleSize, vocabSize, kSelected));
 
         // Top lane: Local Prep -> HDFS
@@ -830,7 +838,7 @@ public final class ChartExporter {
 
         drawBox(g, 110, 240, 390, 190, Color.WHITE, BLUE,
                 "Stage 1: PrepareDataTool",
-                new String[]{"Questions.csv (ISO-8859-1)", "Lọc 2013-2016, Score>=1", "Stratified Sample (50k)", "→ HDFS questions.tsv"});
+                new String[]{"Questions.csv (ISO-8859-1)", "Lọc 2013-2016, Score>=1", prepLine, "→ HDFS questions.tsv"});
         drawBox(g, 580, 240, 420, 190, Color.WHITE, BLUE,
                 "Stage 2: MR TF-IDF Jobs",
                 new String[]{"CleanAndDfJob + TextPreprocessor", "Giữ c++, c#, .net + Bigram", "TfIdfVectorizeJob (L2 Norm)", "→ SequenceFile (SparseVector)"});
@@ -862,13 +870,13 @@ public final class ChartExporter {
 
         drawBox(g, 110, 675, 420, 195, new Color(255, 247, 237), AMBER,
                 "Tags.csv (Hậu kiểm riêng biệt)",
-                new String[]{"HDFS /duckmeans/raw/tags.csv", "154.379 dòng thẻ khớp mẫu 50k", "Chỉ tham gia Stage 5", "Không bao giờ vào Stage 2-4"});
+                new String[]{"HDFS /duckmeans/raw/tags.csv", tagsLine, "Chỉ tham gia Stage 5", "Không bao giờ vào Stage 2-4"});
         drawBox(g, 640, 675, 630, 195, Color.WHITE, EMERALD,
                 "Stage 5: ClusterAssignJob + TagJoinEvalJob",
                 new String[]{"Map-only gán cụm cuối (docId → clusterId, sim)", "Reduce-side Join (MultipleInputs) với tags.csv", "MetricsExporter: Silhouette, DBI, Purity, NMI, ARI", "Xuất gói JSON + vocab.tsv + centroids_final.tsv"});
         drawBox(g, 1380, 675, 710, 195, Color.WHITE, NAVY,
                 "Stage 6a: Web Demo Javalin 4.6.8 (:8080 / :18080)",
-                new String[]{"4 Tab trực quan (Chart.js offline + Export PNG 300 DPI)", "Khám phá 12 cụm, Heatmap & Đối chiếu Hadoop Counters", "POST /api/predict dùng lại TextPreprocessor dự đoán trực tiếp"});
+                new String[]{"4 Tab trực quan (Chart.js offline + Export PNG 300 DPI)", String.format(Locale.ROOT, "Khám phá %d cụm, Heatmap & Đối chiếu Hadoop Counters", kSelected), "POST /api/predict dùng lại TextPreprocessor dự đoán trực tiếp"});
 
         drawBox(g, 640, 930, 1450, 170, Color.WHITE, SLATE_DARK,
                 "Stage 6b: Tự động hóa Biểu đồ & Báo cáo Học thuật (ChartExporter + DocxReportGenerator)",
@@ -896,10 +904,16 @@ public final class ChartExporter {
         int evalDocs = summary != null ? summary.getTotalEvaluatedDocs() : 49980;
         int proxyDocs = summary != null ? summary.getSingleLabelProxyCount() : 24090;
         funnelDataset.addValue(1264.2, "Nghìn câu", "1. Gốc\n2008-16");
-        funnelDataset.addValue(335.5, "Nghìn câu", "2. Lọc\n2013-16");
-        funnelDataset.addValue(sampleSize / 1000.0, "Nghìn câu", "3. Mẫu\nphân tầng");
-        funnelDataset.addValue(evalDocs / 1000.0, "Nghìn câu", "4. Hợp lệ\nTF-IDF");
-        funnelDataset.addValue(proxyDocs / 1000.0, "Nghìn câu", "5. Proxy\nđơn nhãn");
+        if (sampleSize >= 335000) {
+            funnelDataset.addValue(sampleSize / 1000.0, "Nghìn câu", "2. Full lọc\n2013-16");
+            funnelDataset.addValue(evalDocs / 1000.0, "Nghìn câu", "3. Hợp lệ\nTF-IDF");
+            funnelDataset.addValue(proxyDocs / 1000.0, "Nghìn câu", "4. Proxy\nđơn nhãn");
+        } else {
+            funnelDataset.addValue(335.5, "Nghìn câu", "2. Lọc\n2013-16");
+            funnelDataset.addValue(sampleSize / 1000.0, "Nghìn câu", "3. Mẫu\nphân tầng");
+            funnelDataset.addValue(evalDocs / 1000.0, "Nghìn câu", "4. Hợp lệ\nTF-IDF");
+            funnelDataset.addValue(proxyDocs / 1000.0, "Nghìn câu", "5. Proxy\nđơn nhãn");
+        }
 
         JFreeChart leftChart = ChartFactory.createBarChart(
                 "Phễu lọc & lấy mẫu dữ liệu StackSample (nghìn câu hỏi)",
@@ -954,9 +968,12 @@ public final class ChartExporter {
         BufferedImage combined = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = createDiagramGraphics(combined, w, h);
 
+        String edaSubtitle = sampleSize >= 335000
+                ? String.format(Locale.ROOT, "Toàn bộ %,d câu hỏi hợp lệ 2013-2016 (Score>=1, ClosedDate=NA) và phân bố Top-12 công nghệ", sampleSize)
+                : String.format(Locale.ROOT, "Quy trình lọc chuẩn hóa mẫu phân tầng %,d câu 2013-2016 (seed=2026) và phân bố Top-12 công nghệ", sampleSize);
         drawDiagramHeader(g, w,
                 "Phân tích Khám phá Dữ liệu (EDA) trên Bộ dữ liệu StackSample",
-                "Quy trình lọc chuẩn hóa mẫu phân tầng 2013-2016 (seed=2026) và phân bố Top-12 công nghệ phổ biến");
+                edaSubtitle);
 
         leftChart.draw(g, new Rectangle2D.Double(40, 155, 1080, h - 195));
         rightChart.draw(g, new Rectangle2D.Double(1160, 155, 1100, h - 195));

@@ -108,12 +108,28 @@ class ReportGeneratorTest {
             assertTrue(fullText.contains("LỜI CẢM ƠN"), "Missing LỜI CẢM ƠN");
             assertTrue(fullText.contains("MỤC LỤC"), "Missing MỤC LỤC");
             assertTrue(fullText.contains("DANH MỤC TỪ VIẾT TẮT"), "Missing DANH MỤC TỪ VIẾT TẮT");
+            assertTrue(fullText.contains("DANH MỤC BẢNG BIỂU"), "Missing DANH MỤC BẢNG BIỂU");
+            assertTrue(fullText.contains("DANH MỤC HÌNH VẼ"), "Missing DANH MỤC HÌNH VẼ");
+            assertFalse(fullText.contains("Lưu ý khi mở bằng Microsoft Word"),
+                    "TOC must not contain informal grey instruction hint");
+            assertFalse(fullText.contains("Tóm lược nhanh cấu trúc 5 chương chính"),
+                    "TOC must not contain informal 6-bullet summary");
+            String bodyXml = doc.getDocument().getBody().xmlText();
+            assertTrue(bodyXml.contains("TOC \\o \"1-3\" \\h \\z \\u"),
+                    "Missing standard OOXML TOC complex field instruction");
+            assertTrue(bodyXml.contains("CaptionTable,1"),
+                    "Missing List of Tables OOXML TOC instruction");
+            assertTrue(bodyXml.contains("CaptionFigure,1"),
+                    "Missing List of Figures OOXML TOC instruction");
             assertTrue(fullText.contains("CHƯƠNG 1"), "Missing CHƯƠNG 1");
             assertTrue(fullText.contains("CHƯƠNG 2"), "Missing CHƯƠNG 2");
             assertTrue(fullText.contains("CHƯƠNG 3"), "Missing CHƯƠNG 3");
             assertTrue(fullText.contains("CHƯƠNG 4"), "Missing CHƯƠNG 4");
             assertTrue(fullText.contains("CHƯƠNG 5"), "Missing CHƯƠNG 5");
+            assertTrue(fullText.contains("Bảng 2.1:"), "Missing Bảng 2.1");
+            assertTrue(fullText.contains("Bảng 2.2:"), "Missing Bảng 2.2");
             assertTrue(fullText.contains("Bảng 4.3:"), "Missing numbered table caption Bảng 4.3");
+            assertTrue(fullText.contains("Bảng 4.6:"), "Missing iteration milestone table Bảng 4.6");
             assertTrue(fullText.contains("Hình 2.1:"), "Missing diagram caption Hình 2.1");
             assertTrue(fullText.contains("Hình 3.1:"), "Missing diagram caption Hình 3.1");
             assertTrue(fullText.contains("CC BY-SA 3.0"), "Missing CC BY-SA 3.0 citation");

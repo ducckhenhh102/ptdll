@@ -50,7 +50,7 @@ function Resolve-HostPort {
 
 function Invoke-HadoopCli {
     param([string[]]$CliArgs)
-    & docker exec duckmeans-namenode hadoop jar $MrJarContainer @CliArgs
+    & docker exec -e HADOOP_CLIENT_OPTS="-Xmx2560m" duckmeans-namenode hadoop jar $MrJarContainer @CliArgs
     if ($LASTEXITCODE -ne 0) {
         throw "hadoop jar failed (exit=$LASTEXITCODE): $($CliArgs -join ' ')"
     }

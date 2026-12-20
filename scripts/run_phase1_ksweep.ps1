@@ -51,7 +51,7 @@ function Resolve-HostPort {
 
 function Invoke-HadoopCli {
     param([string[]]$CliArgs)
-    & docker exec duckmeans-namenode hadoop jar $MrJarContainer @CliArgs
+    & docker exec -e HADOOP_CLIENT_OPTS="-Xmx2560m" duckmeans-namenode hadoop jar $MrJarContainer @CliArgs
     if ($LASTEXITCODE -ne 0) {
         throw "hadoop jar failed (exit=$LASTEXITCODE): $($CliArgs -join ' ')"
     }
@@ -139,6 +139,22 @@ if (-not $SkipPrepare) {
     if ($LASTEXITCODE -ne 0) { throw "hdfs dfs -put tags.csv failed" }
 }
 
+$stagedTsvHost = Join-Path $RepoRoot 'data\staged\phase1\questions.tsv'
+$effectiveSampleSize = $SampleSize
+if (Test-Path $stagedTsvHost) {
+    $lineCount = 0
+    $sr = [System.IO.StreamReader]::new($stagedTsvHost)
+    try {
+        while ($null -ne $sr.ReadLine()) { $lineCount++ }
+    } finally {
+        $sr.Close()
+    }
+    if ($lineCount -gt 0) {
+        $effectiveSampleSize = $lineCount
+        Write-Host "Detected actual staged question count: $effectiveSampleSize"
+    }
+}
+
 if (-not $SkipTfIdf) {
     Write-Host "=== Stage 2: CleanAndDfJob + TfIdfVectorizeJob (VocabLimit=$VocabLimit, MinDf=$MinDf) ==="
     Invoke-HadoopCli @(
@@ -187,7 +203,7 @@ foreach ($k in $KValues) {
         '--run-dir', $runDir,
         '--eval-out-dir', "$runDir/eval",
         '--k', "$k",
-        '--sample-size', "$SampleSize",
+        '--sample-size', "$effectiveSampleSize",
         '--year-range', '2013-2016',
         '--seed', "$Seed",
         '--init', 'kmeans++',
