@@ -1,0 +1,56 @@
+{
+  "candidates": [
+    {
+      "k": 8,
+      "iterations": 20,
+      "converged": false,
+      "cosineInertia": 290916.663609818,
+      "silhouette": 0.0056961184192056,
+      "daviesBouldin": 3.9059239936897643,
+      "purity": 0.33833602995418843,
+      "nmi": 0.2128971608035045,
+      "ari": 0.12482735835807554,
+      "vMeasure": 0.2128971608035045,
+      "durationMs": 388272
+    },
+    {
+      "k": 10,
+      "iterations": 20,
+      "converged": false,
+      "cosineInertia": 289373.6517954126,
+      "silhouette": 0.005919382332733949,
+      "daviesBouldin": 3.56249020482392,
+      "purity": 0.3223794734460335,
+      "nmi": 0.21445109232467816,
+      "ari": 0.11693186141790896,
+      "vMeasure": 0.21445109232467818,
+      "durationMs": 392173
+    },
+    {
+      "k": 12,
+      "iterations": 20,
+      "converged": false,
+      "cosineInertia": 287456.92491459264,
+      "silhouette": 0.006424219661079729,
+      "daviesBouldin": 3.5245816232442255,
+      "purity": 0.3777066944387619,
+      "nmi": 0.2369834485583261,
+      "ari": 0.14350792297854806,
+      "vMeasure": 0.23698344855832607,
+      "durationMs": 392636
+    },
+    {
+      "k": 15,
+      "iterations": 20,
+      "converged": false,
+      "cosineInertia": 285461.628797439,
+      "silhouette": 0.007427594852044808,
+      "daviesBouldin": 3.276578159920853,
+      "purity": 0.39973839678141254,
+      "nmi": 0.25021453544212213,
+      "ari": 0.14665775680961546,
+      "vMeasure": 0.25021453544212213,
+      "durationMs": 390886
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "k": 15,
+  "shuffleComparison": [
+    {
+      "mode": "basic",
+      "iterations": 20,
+      "totalDurationMs": 420001,
+      "totalMapInputRecords": 6708860,
+      "totalMapOutputRecords": 6708860,
+      "totalMapOutputBytes": 1266082400,
+      "totalCombineInputRecords": 0,
+      "totalCombineOutputRecords": 0,
+      "totalReduceShuffleBytes": 1285265560,
+      "finalInertia": 285487.763725,
+      "maxCentroidCosineDiff": 9.658940314238862E-15
+    },
+    {
+      "mode": "combiner",
+      "iterations": 20,
+      "totalDurationMs": 407566,
+      "totalMapInputRecords": 6708860,
+      "totalMapOutputRecords": 6708860,
+      "totalMapOutputBytes": 1266082400,
+      "totalCombineInputRecords": 6708860,
+      "totalCombineOutputRecords": 1200,
+      "totalReduceShuffleBytes": 63314988,
+      "finalInertia": 285487.763729,
+      "maxCentroidCosineDiff": 1.0103029524088925E-14
+    },
+    {
+      "mode": "inmapper",
+      "iterations": 20,
+      "totalDurationMs": 390418,
+      "totalMapInputRecords": 6708860,
+      "totalMapOutputRecords": 1200,
+      "totalMapOutputBytes": 63309680,
+      "totalCombineInputRecords": 0,
+      "totalCombineOutputRecords": 0,
+      "totalReduceShuffleBytes": 63314988,
+      "finalInertia": 285487.763729,
+      "maxCentroidCosineDiff": 0.0
+    }
+  ],
+  "initComparison": [
+    {
+      "initMethod": "random",
+      "iterations": 20,
+      "converged": false,
+      "finalInertia": 284985.93238751875,
+      "purity": 0.42173290435364785,
+      "nmi": 0.2729187198324318,
+      "durationMs": 390816,
+      "sseHistory": [
+        {
+          "iteration": 1,
+          "sse": 318234.634006,
+          "maxShift": 0.6756101579177649
+        },
+        {
+          "iteration": 2,
+          "sse": 291600.045022,
+          "maxShift": 0.08573943951263652
+        },
+        {
+          "iteration": 3,
+          "sse": 287931.0466,
+          "maxShift": 0.03226652524057061
+        },
+        {
+          "iteration": 4,
+          "sse": 286813.911808,
+          "maxShift": 0.02320791506411679
+        },
+        {
+          "iteration": 5,
+          "sse": 286320.30088,
+          "maxShift": 0.021984218222076968
+        },
+        {
+          "iteration": 6,
+          "sse": 286020.426456,
+          "maxShift": 0.02016140403116573
+        },
+        {
+          "iteration": 7,
+          "sse": 285794.58813,
+          "maxShift": 0.017086926673693603
+        },
+        {
+          "iteration": 8,
+          "sse": 285617.873846,
+          "maxShift": 0.008845189270540343
+        },
+        {
+          "iteration": 9,
+          "sse": 285486.817516,
+          "maxShift": 0.009780506416401602
+        },
+        {
+          "iteration": 10,
+          "sse": 285365.699516,
+          "maxShift": 0.006658567028251849
+        },
+        {
+          "iteration": 11,
+          "sse": 285268.75657,
+          "maxShift": 0.00341130177835014
+        },
+        {
+          "iteration": 12,
+          "sse": 285195.444002,
+          "maxShift": 0.0026765443440480707
+        },
+        {
+          "iteration": 13,
+          "sse": 285140.936755,
+          "maxShift": 0.001811131296940438
+        },
+        {
+          "iteration": 14,
+          "sse": 285101.998824,
+          "maxShift": 9.9064104762836E-4
+        },
+        {
+          "iteration": 15,
+          "sse": 285073.686447,
+          "maxShift": 8.17520430778762E-4
+        },
+        {
+          "iteration": 16,
+          "sse": 285052.763263,
+          "maxShift": 7.21774402255293E-4
+        },
+        {
+          "iteration": 17,
+          "sse": 285035.675444,
+          "maxShift": 7.081657839230759E-4
+        },
+        {
+          "iteration": 18,
+          "sse": 285020.265946,
+          "maxShift": 5.873466379900938E-4
+        },
+        {
+          "iteration": 19,
+          "sse": 285006.973048,
+          "maxShift": 5.945295833819086E-4
+        },
+        {
+          "iteration": 20,
+          "sse": 284995.335328,
+          "maxShift": 5.108229971595435E-4
+        }
+      ]
+    },
+    {
+      "initMethod": "kmeans++",
+      "iterations": 20,
+      "converged": false,
+      "finalInertia": 285461.628797439,
+      "purity": 0.39973839678141254,
+      "nmi": 0.25021453544212213,
+      "durationMs": 390418,
+      "sseHistory": [
+        {
+          "iteration": 1,
+          "sse": 318419.282539,
+          "maxShift": 0.6484840884864166
+        },
+        {
+          "iteration": 2,
+          "sse": 292854.457506,
+          "maxShift": 0.07950221690451442
+        },
+        {
+          "iteration": 3,
+          "sse": 289589.242948,
+          "maxShift": 0.0422963924411075
+        },
+        {
+          "iteration": 4,
+          "sse": 288155.784364,
+          "maxShift": 0.024396530293245178
+        },
+        {
+          "iteration": 5,
+          "sse": 287387.630118,
+          "maxShift": 0.010800718756868277
+        },
+        {
+          "iteration": 6,
+          "sse": 286926.668104,
+          "maxShift": 0.014490334141904926
+        },
+        {
+          "iteration": 7,
+          "sse": 286541.381936,
+          "maxShift": 0.019236769328603298
+        },
+        {
+          "iteration": 8,
+          "sse": 286241.01621,
+          "maxShift": 0.010354138156372317
+        },
+        {
+          "iteration": 9,
+          "sse": 286053.096103,
+          "maxShift": 0.005806545301310306
+        },
+        {
+          "iteration": 10,
+          "sse": 285924.231313,
+          "maxShift": 0.0046156926347478144
+        },
+        {
+          "iteration": 11,
+          "sse": 285836.076228,
+          "maxShift": 0.004756529587088165
+        },
+        {
+          "iteration": 12,
+          "sse": 285772.563556,
+          "maxShift": 0.005683880343070102
+        },
+        {
+          "iteration": 13,
+          "sse": 285720.042485,
+          "maxShift": 0.008498212299659413
+        },
+        {
+          "iteration": 14,
+          "sse": 285668.521839,
+          "maxShift": 0.005316139503971251
+        },
+        {
+          "iteration": 15,
+          "sse": 285628.494067,
+          "maxShift": 0.0028816825266022583
+        },
+        {
+          "iteration": 16,
+          "sse": 285588.364083,
+          "maxShift": 0.004544471968800923
+        },
+        {
+          "iteration": 17,
+          "sse": 285550.009096,
+          "maxShift": 7.37949531586013E-4
+        },
+        {
+          "iteration": 18,
+          "sse": 285532.211584,
+          "maxShift": 0.001098050694477326
+        },
+        {
+          "iteration": 19,
+          "sse": 285512.121152,
+          "maxShift": 0.0014299181460050159
+        },
+        {
+          "iteration": 20,
+          "sse": 285487.763729,
+          "maxShift": 0.001735413863703128
+        }
+      ]
+    }
+  ]
+}

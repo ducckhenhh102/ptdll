@@ -9,8 +9,12 @@ data/staged/
 .vscode/
 .DS_Store
 
-# Generated experiment & web outputs
-output/
+# Generated experiment & web outputs (keep lightweight web-data snapshot for laptop demo)
+output/*
+!output/web-data/
+output/web-data/*
+!output/web-data/*.json
+!output/web-data/*.tsv
 
 # SDD scratch workspace
 .superpowers/

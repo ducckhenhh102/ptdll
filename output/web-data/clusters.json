@@ -1,0 +1,2600 @@
+{
+  "k": 15,
+  "clusters": [
+    {
+      "clusterId": 0,
+      "label": "Cấu trúc Dữ liệu, Giải thuật \u0026 Lập trình Tổng quát (C++/OOP)",
+      "size": 57137,
+      "percentage": 17.03329626792033,
+      "topKeywords": [
+        {
+          "term": "function",
+          "weight": 0.24227474061042634
+        },
+        {
+          "term": "array",
+          "weight": 0.22167949711494395
+        },
+        {
+          "term": "class",
+          "weight": 0.17759826294144004
+        },
+        {
+          "term": "object",
+          "weight": 0.16895193378458032
+        },
+        {
+          "term": "value",
+          "weight": 0.1487667462947709
+        },
+        {
+          "term": "type",
+          "weight": 0.1414823470440551
+        },
+        {
+          "term": "method",
+          "weight": 0.1402511203942695
+        },
+        {
+          "term": "list",
+          "weight": 0.1372305724340647
+        },
+        {
+          "term": "cpp_lang",
+          "weight": 0.11169806090737266
+        },
+        {
+          "term": "variable",
+          "weight": 0.10718993871738786
+        },
+        {
+          "term": "values",
+          "weight": 0.10423798832335723
+        },
+        {
+          "term": "call",
+          "weight": 0.09825127076285001
+        },
+        {
+          "term": "loop",
+          "weight": 0.09718481651416573
+        },
+        {
+          "term": "following",
+          "weight": 0.09676132436897464
+        },
+        {
+          "term": "return",
+          "weight": 0.09266168286562171
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "c++",
+          "count": 8019
+        },
+        {
+          "tag": "python",
+          "count": 6047
+        },
+        {
+          "tag": "c#",
+          "count": 5768
+        },
+        {
+          "tag": "java",
+          "count": 5047
+        },
+        {
+          "tag": "javascript",
+          "count": 4831
+        },
+        {
+          "tag": "arrays",
+          "count": 3510
+        },
+        {
+          "tag": "c",
+          "count": 3452
+        },
+        {
+          "tag": "php",
+          "count": 1822
+        },
+        {
+          "tag": "r",
+          "count": 1626
+        },
+        {
+          "tag": "algorithm",
+          "count": 1573
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 30277770,
+          "title": "Parse Javascript To JSON Using Python 3",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.27568528,
+          "tags": [
+            "javascript",
+            "python",
+            "class",
+            "parsing",
+            "python-3.x"
+          ]
+        },
+        {
+          "id": 38755830,
+          "title": "returning arrays and structs from a c++ function in c#",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.27564399,
+          "tags": [
+            "c++",
+            "c#",
+            "arrays",
+            "struct",
+            "dllimport"
+          ]
+        },
+        {
+          "id": 28815770,
+          "title": "Lucee array.each return value",
+          "score": 2,
+          "year": 2015,
+          "cosineSim": 0.27366627,
+          "tags": [
+            "cfml",
+            "lucee"
+          ]
+        },
+        {
+          "id": 27295560,
+          "title": "Search elements in an array of arrays",
+          "score": 2,
+          "year": 2014,
+          "cosineSim": 0.27089283,
+          "tags": [
+            "arrays",
+            "python"
+          ]
+        },
+        {
+          "id": 27137960,
+          "title": "Rather Strange clang issue",
+          "score": 3,
+          "year": 2014,
+          "cosineSim": 0.26992086,
+          "tags": [
+            "vector",
+            "c++",
+            "g++",
+            "clang",
+            "clang++"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 1,
+      "label": "Xử lý Chuỗi, Ngày giờ \u0026 Định dạng JSON",
+      "size": 14272,
+      "percentage": 4.254672179774209,
+      "topKeywords": [
+        {
+          "term": "string",
+          "weight": 0.7345831915810276
+        },
+        {
+          "term": "convert",
+          "weight": 0.16885817449735027
+        },
+        {
+          "term": "strings",
+          "weight": 0.1580639359575509
+        },
+        {
+          "term": "date",
+          "weight": 0.13106937555862191
+        },
+        {
+          "term": "format",
+          "weight": 0.11498638418942057
+        },
+        {
+          "term": "array",
+          "weight": 0.10285648563111421
+        },
+        {
+          "term": "value",
+          "weight": 0.09551401018484446
+        },
+        {
+          "term": "character",
+          "weight": 0.09201977194001901
+        },
+        {
+          "term": "characters",
+          "weight": 0.09038693574268002
+        },
+        {
+          "term": "json",
+          "weight": 0.08321336926971094
+        },
+        {
+          "term": "regex",
+          "weight": 0.08319016659759945
+        },
+        {
+          "term": "output",
+          "weight": 0.07181108174073286
+        },
+        {
+          "term": "function",
+          "weight": 0.067399541614114
+        },
+        {
+          "term": "python",
+          "weight": 0.06631821776316812
+        },
+        {
+          "term": "number",
+          "weight": 0.06611972182516204
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "java",
+          "count": 1977
+        },
+        {
+          "tag": "string",
+          "count": 1944
+        },
+        {
+          "tag": "c#",
+          "count": 1771
+        },
+        {
+          "tag": "regex",
+          "count": 1430
+        },
+        {
+          "tag": "python",
+          "count": 1424
+        },
+        {
+          "tag": "javascript",
+          "count": 1243
+        },
+        {
+          "tag": "php",
+          "count": 1054
+        },
+        {
+          "tag": "c++",
+          "count": 762
+        },
+        {
+          "tag": "json",
+          "count": 728
+        },
+        {
+          "tag": "arrays",
+          "count": 575
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 37815910,
+          "title": "Why is string to date and back to string resulting in two different strings?",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.45883422,
+          "tags": [
+            "java",
+            "date-format",
+            "simpledateformat",
+            "datetime-format"
+          ]
+        },
+        {
+          "id": 19262500,
+          "title": "ksoap2 Set String[] to request.addProperty",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.45489118,
+          "tags": [
+            "java",
+            "android",
+            "web-services",
+            "ksoap2",
+            "ksoap"
+          ]
+        },
+        {
+          "id": 36458790,
+          "title": "Java String output",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.42486286,
+          "tags": [
+            "java",
+            "string",
+            "replace",
+            "digit"
+          ]
+        },
+        {
+          "id": 38051160,
+          "title": "How to convert String to CFMutableString?",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.40189455,
+          "tags": [
+            "ios",
+            "swift",
+            "string"
+          ]
+        },
+        {
+          "id": 20871560,
+          "title": "How to convert a C string to a D string?",
+          "score": 4,
+          "year": 2014,
+          "cosineSim": 0.39797734,
+          "tags": [
+            "casting",
+            "string",
+            "d",
+            "c-strings"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 2,
+      "label": "Xử lý Ảnh, Đồ họa \u0026 Trực quan hóa Biểu đồ",
+      "size": 14060,
+      "percentage": 4.191472172619491,
+      "topKeywords": [
+        {
+          "term": "image",
+          "weight": 0.7166078885116146
+        },
+        {
+          "term": "images",
+          "weight": 0.2967536205312548
+        },
+        {
+          "term": "background",
+          "weight": 0.12131113104944839
+        },
+        {
+          "term": "plot",
+          "weight": 0.10178677088767689
+        },
+        {
+          "term": "color",
+          "weight": 0.10102803395137894
+        },
+        {
+          "term": "background_image",
+          "weight": 0.07538516964017554
+        },
+        {
+          "term": "size",
+          "weight": 0.07360834088288669
+        },
+        {
+          "term": "draw",
+          "weight": 0.07275676078008442
+        },
+        {
+          "term": "axis",
+          "weight": 0.07271112538053635
+        },
+        {
+          "term": "upload",
+          "weight": 0.0689107608168636
+        },
+        {
+          "term": "png",
+          "weight": 0.06799523726245182
+        },
+        {
+          "term": "display",
+          "weight": 0.06704115625837323
+        },
+        {
+          "term": "chart",
+          "weight": 0.06674823048744918
+        },
+        {
+          "term": "canvas",
+          "weight": 0.06456265510036381
+        },
+        {
+          "term": "file",
+          "weight": 0.06264594688493058
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "javascript",
+          "count": 1859
+        },
+        {
+          "tag": "android",
+          "count": 1561
+        },
+        {
+          "tag": "css",
+          "count": 1399
+        },
+        {
+          "tag": "image",
+          "count": 1377
+        },
+        {
+          "tag": "html",
+          "count": 1358
+        },
+        {
+          "tag": "ios",
+          "count": 1245
+        },
+        {
+          "tag": "python",
+          "count": 983
+        },
+        {
+          "tag": "jquery",
+          "count": 932
+        },
+        {
+          "tag": "java",
+          "count": 815
+        },
+        {
+          "tag": "php",
+          "count": 809
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 20759020,
+          "title": "Get the image id using jquery",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.40902828,
+          "tags": [
+            "jquery"
+          ]
+        },
+        {
+          "id": 20954400,
+          "title": "Javascript: image object -\u003e HTML image element",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.39507673,
+          "tags": [
+            "javascript",
+            "html"
+          ]
+        },
+        {
+          "id": 22800770,
+          "title": "How to insert image in placehold.it",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.3928002,
+          "tags": [
+            "html"
+          ]
+        },
+        {
+          "id": 23386460,
+          "title": "Print html with images (every image on separate page)",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.39231747,
+          "tags": [
+            "javascript",
+            "html",
+            "asp.net",
+            "image",
+            "printing"
+          ]
+        },
+        {
+          "id": 29038480,
+          "title": "Get Location of ToolStripButton image?",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.38780442,
+          "tags": [
+            "c#",
+            "winforms",
+            "location",
+            "toolstrip",
+            "toolstripbutton"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 3,
+      "label": "Biểu thức Chính quy (Regex) \u0026 Xử lý Văn bản",
+      "size": 13375,
+      "percentage": 3.987264602331842,
+      "topKeywords": [
+        {
+          "term": "text",
+          "weight": 0.6585511040466401
+        },
+        {
+          "term": "regex",
+          "weight": 0.2189183675118624
+        },
+        {
+          "term": "text_file",
+          "weight": 0.15008993329178263
+        },
+        {
+          "term": "line",
+          "weight": 0.1439563300739866
+        },
+        {
+          "term": "file",
+          "weight": 0.1317500802698392
+        },
+        {
+          "term": "word",
+          "weight": 0.11751369204659008
+        },
+        {
+          "term": "characters",
+          "weight": 0.10956058461745381
+        },
+        {
+          "term": "input",
+          "weight": 0.10907386712725398
+        },
+        {
+          "term": "match",
+          "weight": 0.09670985544742756
+        },
+        {
+          "term": "lines",
+          "weight": 0.09434871017366833
+        },
+        {
+          "term": "expression",
+          "weight": 0.0914351762485045
+        },
+        {
+          "term": "regular",
+          "weight": 0.08735763436863904
+        },
+        {
+          "term": "character",
+          "weight": 0.0843414579958511
+        },
+        {
+          "term": "regular_expression",
+          "weight": 0.07959430250075927
+        },
+        {
+          "term": "html",
+          "weight": 0.07485636097351075
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "regex",
+          "count": 2151
+        },
+        {
+          "tag": "javascript",
+          "count": 1728
+        },
+        {
+          "tag": "html",
+          "count": 1222
+        },
+        {
+          "tag": "python",
+          "count": 1165
+        },
+        {
+          "tag": "java",
+          "count": 1078
+        },
+        {
+          "tag": "c#",
+          "count": 1028
+        },
+        {
+          "tag": "jquery",
+          "count": 798
+        },
+        {
+          "tag": "css",
+          "count": 713
+        },
+        {
+          "tag": "php",
+          "count": 676
+        },
+        {
+          "tag": "android",
+          "count": 614
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 17364390,
+          "title": "How to get the Text of the Radiobuttonlist?",
+          "score": 2,
+          "year": 2013,
+          "cosineSim": 0.63588525,
+          "tags": [
+            "asp.net",
+            "c#",
+            "javascript",
+            "jquery"
+          ]
+        },
+        {
+          "id": 20515040,
+          "title": "How to match ^(d+) in a particular text using regex",
+          "score": 2,
+          "year": 2013,
+          "cosineSim": 0.45458644,
+          "tags": [
+            "java",
+            "regex"
+          ]
+        },
+        {
+          "id": 37425430,
+          "title": "Python Search text file \u0026 replace",
+          "score": 4,
+          "year": 2016,
+          "cosineSim": 0.42667888,
+          "tags": [
+            "python",
+            "replace",
+            "text-files"
+          ]
+        },
+        {
+          "id": 27923860,
+          "title": "How to parse the text to get all mentionees?",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.41034988,
+          "tags": [
+            "ruby-on-rails",
+            "ruby",
+            "regex"
+          ]
+        },
+        {
+          "id": 21861620,
+          "title": "Python RegEX that gets each name of a function in a file",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.39666759,
+          "tags": [
+            "python-2.7",
+            "regex"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 4,
+      "label": "Môi trường Visual Studio \u0026 Hệ sinh thái Windows/.NET",
+      "size": 4982,
+      "percentage": 1.4852001681358682,
+      "topKeywords": [
+        {
+          "term": "visual",
+          "weight": 0.5312701197252679
+        },
+        {
+          "term": "visual_studio",
+          "weight": 0.502842060070636
+        },
+        {
+          "term": "studio",
+          "weight": 0.48065172421528796
+        },
+        {
+          "term": "project",
+          "weight": 0.12609388821237755
+        },
+        {
+          "term": "windows",
+          "weight": 0.09732972361644347
+        },
+        {
+          "term": "vs",
+          "weight": 0.08567150959652899
+        },
+        {
+          "term": "file",
+          "weight": 0.06774696786083043
+        },
+        {
+          "term": "build",
+          "weight": 0.06621192120761722
+        },
+        {
+          "term": "microsoft",
+          "weight": 0.06610110608259777
+        },
+        {
+          "term": "dll",
+          "weight": 0.06545874101967612
+        },
+        {
+          "term": "csharp_lang",
+          "weight": 0.06250330771638211
+        },
+        {
+          "term": "cpp_lang",
+          "weight": 0.06248373878300901
+        },
+        {
+          "term": "application",
+          "weight": 0.05419583153348684
+        },
+        {
+          "term": "dotnet_fw",
+          "weight": 0.05250304329928526
+        },
+        {
+          "term": "files",
+          "weight": 0.050034998056474836
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "c#",
+          "count": 1381
+        },
+        {
+          "tag": "visual-studio",
+          "count": 1004
+        },
+        {
+          "tag": "c++",
+          "count": 748
+        },
+        {
+          "tag": "visual-studio-2013",
+          "count": 552
+        },
+        {
+          "tag": "visual-studio-2012",
+          "count": 534
+        },
+        {
+          "tag": "visual-studio-2015",
+          "count": 446
+        },
+        {
+          "tag": "visual-studio-2010",
+          "count": 359
+        },
+        {
+          "tag": ".net",
+          "count": 352
+        },
+        {
+          "tag": "asp.net",
+          "count": 302
+        },
+        {
+          "tag": "vb.net",
+          "count": 173
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 19891170,
+          "title": "Doing char32_t c \u003d U\u0027\\x00000010\u0027; with Visual Studio 2013",
+          "score": 2,
+          "year": 2013,
+          "cosineSim": 0.82217727,
+          "tags": [
+            "c++",
+            "visual-studio",
+            "c++11"
+          ]
+        },
+        {
+          "id": 35914400,
+          "title": "AllMargins for Visual Studio 2015",
+          "score": 2,
+          "year": 2016,
+          "cosineSim": 0.78403309,
+          "tags": [
+            "visual-studio-2015",
+            "c#"
+          ]
+        },
+        {
+          "id": 38056810,
+          "title": "Please tell me the way to use CRF++ on Visual Studio 2013",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.7057637,
+          "tags": [
+            "nlp",
+            "visual-studio-2013",
+            "crf++"
+          ]
+        },
+        {
+          "id": 29084960,
+          "title": "Can I use .net core on visual studio 2013",
+          "score": 11,
+          "year": 2015,
+          "cosineSim": 0.68637221,
+          "tags": [
+            "visual-studio-2013",
+            ".net-core"
+          ]
+        },
+        {
+          "id": 21182290,
+          "title": "How to selet Visual Studio C/C++ runtime",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.6672866,
+          "tags": [
+            "visual-studio-2010",
+            "visual-studio",
+            "visual-c++"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 5,
+      "label": "Hệ thống Tập tin, Git, Linux \u0026 Kịch bản Dòng lệnh",
+      "size": 39574,
+      "percentage": 11.797533411041519,
+      "topKeywords": [
+        {
+          "term": "file",
+          "weight": 0.2918270501726147
+        },
+        {
+          "term": "files",
+          "weight": 0.22327569563922228
+        },
+        {
+          "term": "command",
+          "weight": 0.20006429178353793
+        },
+        {
+          "term": "run",
+          "weight": 0.1718922482396754
+        },
+        {
+          "term": "python",
+          "weight": 0.16504271530893214
+        },
+        {
+          "term": "script",
+          "weight": 0.14946313860510055
+        },
+        {
+          "term": "install",
+          "weight": 0.14136191842460502
+        },
+        {
+          "term": "git",
+          "weight": 0.13880688707826405
+        },
+        {
+          "term": "directory",
+          "weight": 0.13755884421752868
+        },
+        {
+          "term": "folder",
+          "weight": 0.11677994936561192
+        },
+        {
+          "term": "running",
+          "weight": 0.11469909182646482
+        },
+        {
+          "term": "windows",
+          "weight": 0.11351793709809677
+        },
+        {
+          "term": "project",
+          "weight": 0.11267678278681313
+        },
+        {
+          "term": "build",
+          "weight": 0.10049252722921322
+        },
+        {
+          "term": "installed",
+          "weight": 0.09922597985341505
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "python",
+          "count": 5421
+        },
+        {
+          "tag": "git",
+          "count": 2726
+        },
+        {
+          "tag": "linux",
+          "count": 2203
+        },
+        {
+          "tag": "c#",
+          "count": 1853
+        },
+        {
+          "tag": "c++",
+          "count": 1726
+        },
+        {
+          "tag": "bash",
+          "count": 1565
+        },
+        {
+          "tag": "javascript",
+          "count": 1469
+        },
+        {
+          "tag": "node.js",
+          "count": 1452
+        },
+        {
+          "tag": "java",
+          "count": 1428
+        },
+        {
+          "tag": "php",
+          "count": 1286
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 27673000,
+          "title": "Rscript: There is no package called ...?",
+          "score": 5,
+          "year": 2014,
+          "cosineSim": 0.33154711,
+          "tags": [
+            "r",
+            "packages",
+            "rscript"
+          ]
+        },
+        {
+          "id": 28726970,
+          "title": "Why does running my globally npm linked package simply open the bin file?",
+          "score": 4,
+          "year": 2015,
+          "cosineSim": 0.30782331,
+          "tags": [
+            "node.js",
+            "npm"
+          ]
+        },
+        {
+          "id": 25242860,
+          "title": "cxfreeze command not found in windows",
+          "score": 3,
+          "year": 2014,
+          "cosineSim": 0.30702456,
+          "tags": [
+            "configuration",
+            "python",
+            "compilation",
+            "cx-freeze"
+          ]
+        },
+        {
+          "id": 30945740,
+          "title": "how to run make for a local subdirectory",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.30688272,
+          "tags": [
+            "gnu-make",
+            "linux-kernel",
+            "linux-device-driver"
+          ]
+        },
+        {
+          "id": 31892000,
+          "title": "Running bash commands from python script in certain directory",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.3061636,
+          "tags": [
+            "bash",
+            "python",
+            "subprocess"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 6,
+      "label": "Phát triển Ứng dụng Di động (Android \u0026 iOS)",
+      "size": 21077,
+      "percentage": 6.283332786792391,
+      "topKeywords": [
+        {
+          "term": "android",
+          "weight": 0.5881933263370628
+        },
+        {
+          "term": "app",
+          "weight": 0.3339987255772245
+        },
+        {
+          "term": "ios",
+          "weight": 0.20456720159349961
+        },
+        {
+          "term": "device",
+          "weight": 0.16627805886815453
+        },
+        {
+          "term": "android_studio",
+          "weight": 0.11322056562650244
+        },
+        {
+          "term": "application",
+          "weight": 0.1099225847822039
+        },
+        {
+          "term": "google",
+          "weight": 0.10772708361834198
+        },
+        {
+          "term": "activity",
+          "weight": 0.09778058335238222
+        },
+        {
+          "term": "phone",
+          "weight": 0.09405859991674781
+        },
+        {
+          "term": "android_app",
+          "weight": 0.09368251242731297
+        },
+        {
+          "term": "studio",
+          "weight": 0.0872037849354732
+        },
+        {
+          "term": "sdk",
+          "weight": 0.08550470719657953
+        },
+        {
+          "term": "devices",
+          "weight": 0.07837901220211924
+        },
+        {
+          "term": "play",
+          "weight": 0.07717468507768162
+        },
+        {
+          "term": "project",
+          "weight": 0.07589886941493351
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "android",
+          "count": 13067
+        },
+        {
+          "tag": "ios",
+          "count": 3972
+        },
+        {
+          "tag": "java",
+          "count": 2121
+        },
+        {
+          "tag": "android-studio",
+          "count": 1113
+        },
+        {
+          "tag": "objective-c",
+          "count": 1054
+        },
+        {
+          "tag": "cordova",
+          "count": 979
+        },
+        {
+          "tag": "iphone",
+          "count": 829
+        },
+        {
+          "tag": "xcode",
+          "count": 688
+        },
+        {
+          "tag": "javascript",
+          "count": 553
+        },
+        {
+          "tag": "c#",
+          "count": 542
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 38593950,
+          "title": "android:layout_marginStart and android:layout_marginEnd",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.44955553,
+          "tags": [
+            "android-layout"
+          ]
+        },
+        {
+          "id": 32684530,
+          "title": "Android Studio does not install latest application on device",
+          "score": 21,
+          "year": 2015,
+          "cosineSim": 0.37694689,
+          "tags": [
+            "android",
+            "android-studio"
+          ]
+        },
+        {
+          "id": 20722240,
+          "title": "Android Studio can\u0027t run my APP (\u003cno module\u003e)",
+          "score": 2,
+          "year": 2013,
+          "cosineSim": 0.37377875,
+          "tags": [
+            "android-studio",
+            "module"
+          ]
+        },
+        {
+          "id": 14741680,
+          "title": "Specific Device Detection for Android?",
+          "score": 2,
+          "year": 2013,
+          "cosineSim": 0.37104292,
+          "tags": [
+            "android",
+            "java"
+          ]
+        },
+        {
+          "id": 21071960,
+          "title": "Android Studio - Where can I see callstack while debugging an android app?",
+          "score": 47,
+          "year": 2014,
+          "cosineSim": 0.36998473,
+          "tags": [
+            "debugging",
+            "android",
+            "android-studio",
+            "callstack"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 7,
+      "label": "Giao diện Web Frontend (HTML, CSS, jQuery \u0026 Bootstrap)",
+      "size": 18534,
+      "percentage": 5.525230814177073,
+      "topKeywords": [
+        {
+          "term": "jquery",
+          "weight": 0.43337984100812604
+        },
+        {
+          "term": "css",
+          "weight": 0.3341653083566587
+        },
+        {
+          "term": "div",
+          "weight": 0.3064806814204665
+        },
+        {
+          "term": "html",
+          "weight": 0.22163259651244768
+        },
+        {
+          "term": "element",
+          "weight": 0.21268040614277478
+        },
+        {
+          "term": "bootstrap",
+          "weight": 0.1339355782057894
+        },
+        {
+          "term": "elements",
+          "weight": 0.12019585212492064
+        },
+        {
+          "term": "javascript",
+          "weight": 0.10794973098557546
+        },
+        {
+          "term": "page",
+          "weight": 0.1007878738358605
+        },
+        {
+          "term": "js",
+          "weight": 0.10013279922211119
+        },
+        {
+          "term": "click",
+          "weight": 0.09866802064867262
+        },
+        {
+          "term": "width",
+          "weight": 0.09653667711231105
+        },
+        {
+          "term": "content",
+          "weight": 0.08674799416593441
+        },
+        {
+          "term": "height",
+          "weight": 0.08570574805957004
+        },
+        {
+          "term": "divs",
+          "weight": 0.08286376698811249
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "jquery",
+          "count": 8514
+        },
+        {
+          "tag": "javascript",
+          "count": 7228
+        },
+        {
+          "tag": "css",
+          "count": 7215
+        },
+        {
+          "tag": "html",
+          "count": 6675
+        },
+        {
+          "tag": "twitter-bootstrap",
+          "count": 1409
+        },
+        {
+          "tag": "css3",
+          "count": 1275
+        },
+        {
+          "tag": "html5",
+          "count": 801
+        },
+        {
+          "tag": "jquery-ui",
+          "count": 508
+        },
+        {
+          "tag": "php",
+          "count": 497
+        },
+        {
+          "tag": "ajax",
+          "count": 392
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 39851100,
+          "title": "How to remove a div after a second and make other one change in width in jquery",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.44545559,
+          "tags": [
+            "jquery",
+            "javascript",
+            "dom",
+            "jquery-animate",
+            "settimeout"
+          ]
+        },
+        {
+          "id": 19908230,
+          "title": "jQuery - getting an element by class via parent",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.43722054,
+          "tags": [
+            "css",
+            "javascript",
+            "jquery",
+            "html"
+          ]
+        },
+        {
+          "id": 33075340,
+          "title": "Jquery - Show the div after the element hover",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.43627813,
+          "tags": [
+            "jquery",
+            "html"
+          ]
+        },
+        {
+          "id": 21283510,
+          "title": "jquery hover effect not working in all div",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.42201528,
+          "tags": [
+            "jquery",
+            "html",
+            "css"
+          ]
+        },
+        {
+          "id": 24719760,
+          "title": "How to set two divs with same heights in JQuery",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.41687568,
+          "tags": [
+            "css",
+            "html",
+            "jquery"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 8,
+      "label": "Khoa học Dữ liệu Dạng bảng (Pandas, R \u0026 Excel)",
+      "size": 15261,
+      "percentage": 4.549506175415793,
+      "topKeywords": [
+        {
+          "term": "column",
+          "weight": 0.45882804870886085
+        },
+        {
+          "term": "row",
+          "weight": 0.2870285055001976
+        },
+        {
+          "term": "columns",
+          "weight": 0.2714411161406741
+        },
+        {
+          "term": "rows",
+          "weight": 0.22327935715484976
+        },
+        {
+          "term": "data",
+          "weight": 0.21684816072804686
+        },
+        {
+          "term": "table",
+          "weight": 0.19736649246647178
+        },
+        {
+          "term": "excel",
+          "weight": 0.16031776375848425
+        },
+        {
+          "term": "pandas",
+          "weight": 0.1473167168040373
+        },
+        {
+          "term": "values",
+          "weight": 0.14708268241071212
+        },
+        {
+          "term": "dataframe",
+          "weight": 0.1455274653717185
+        },
+        {
+          "term": "value",
+          "weight": 0.12165248921686597
+        },
+        {
+          "term": "cell",
+          "weight": 0.10773147309836484
+        },
+        {
+          "term": "data_frame",
+          "weight": 0.10376342573959615
+        },
+        {
+          "term": "frame",
+          "weight": 0.09290446452964118
+        },
+        {
+          "term": "csv",
+          "weight": 0.08710096107475955
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "r",
+          "count": 2549
+        },
+        {
+          "tag": "python",
+          "count": 2328
+        },
+        {
+          "tag": "excel",
+          "count": 1702
+        },
+        {
+          "tag": "pandas",
+          "count": 1607
+        },
+        {
+          "tag": "sql",
+          "count": 1156
+        },
+        {
+          "tag": "c#",
+          "count": 959
+        },
+        {
+          "tag": "excel-vba",
+          "count": 885
+        },
+        {
+          "tag": "vba",
+          "count": 881
+        },
+        {
+          "tag": "javascript",
+          "count": 783
+        },
+        {
+          "tag": "mysql",
+          "count": 741
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 25457920,
+          "title": "Convert row names into a column in Pandas",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.4538698,
+          "tags": [
+            "python",
+            "pandas"
+          ]
+        },
+        {
+          "id": 32060040,
+          "title": "Pandas dataframe column average per row",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.42949042,
+          "tags": [
+            "python",
+            "pandas"
+          ]
+        },
+        {
+          "id": 21961970,
+          "title": "Speed up vlookup like operation using pandas in python",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.42549506,
+          "tags": [
+            "python",
+            "performance",
+            "pandas",
+            "vlookup"
+          ]
+        },
+        {
+          "id": 29763620,
+          "title": "How to select all columns, except one column in pandas using .ix",
+          "score": 7,
+          "year": 2015,
+          "cosineSim": 0.42439483,
+          "tags": [
+            "python",
+            "pandas"
+          ]
+        },
+        {
+          "id": 29979810,
+          "title": "Find last cell in a column with a value and move values to new columns/cells",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.41914976,
+          "tags": [
+            "excel",
+            "vba",
+            "excel-vba"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 9,
+      "label": "Hệ sinh thái Java Enterprise (Spring, Maven \u0026 XML)",
+      "size": 18582,
+      "percentage": 5.539540249759273,
+      "topKeywords": [
+        {
+          "term": "java",
+          "weight": 0.5574453397722605
+        },
+        {
+          "term": "xml",
+          "weight": 0.28054143350247734
+        },
+        {
+          "term": "spring",
+          "weight": 0.23045915336888706
+        },
+        {
+          "term": "class",
+          "weight": 0.15304891958599887
+        },
+        {
+          "term": "file",
+          "weight": 0.12940672214228524
+        },
+        {
+          "term": "eclipse",
+          "weight": 0.1259227432156405
+        },
+        {
+          "term": "maven",
+          "weight": 0.12509115353905975
+        },
+        {
+          "term": "jar",
+          "weight": 0.12282605241148829
+        },
+        {
+          "term": "exception",
+          "weight": 0.11646313592295689
+        },
+        {
+          "term": "project",
+          "weight": 0.09823714948936495
+        },
+        {
+          "term": "application",
+          "weight": 0.09671731743486887
+        },
+        {
+          "term": "method",
+          "weight": 0.09263101484781265
+        },
+        {
+          "term": "xml_file",
+          "weight": 0.0902089951424764
+        },
+        {
+          "term": "lang",
+          "weight": 0.07818935014596917
+        },
+        {
+          "term": "java_lang",
+          "weight": 0.07662532654758793
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "java",
+          "count": 11604
+        },
+        {
+          "tag": "spring",
+          "count": 2225
+        },
+        {
+          "tag": "xml",
+          "count": 1559
+        },
+        {
+          "tag": "maven",
+          "count": 1247
+        },
+        {
+          "tag": "eclipse",
+          "count": 1118
+        },
+        {
+          "tag": "android",
+          "count": 1092
+        },
+        {
+          "tag": "spring-mvc",
+          "count": 746
+        },
+        {
+          "tag": "hibernate",
+          "count": 674
+        },
+        {
+          "tag": "c#",
+          "count": 529
+        },
+        {
+          "tag": "spring-boot",
+          "count": 490
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 21853070,
+          "title": "getting a java.lang.IllegalAccessError in a Maven Spring project",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.40194548,
+          "tags": [
+            "spring",
+            "mongodb",
+            "maven",
+            "pom.xml"
+          ]
+        },
+        {
+          "id": 20240300,
+          "title": "Downcasting objects in Java",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.38590588,
+          "tags": [
+            "java",
+            "downcasting"
+          ]
+        },
+        {
+          "id": 38456090,
+          "title": "How to run Spring http invoker with java configuration",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.3818493,
+          "tags": [
+            "java",
+            "xml",
+            "spring",
+            "spring-mvc"
+          ]
+        },
+        {
+          "id": 39550080,
+          "title": "How to get values from XML in java",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.38121918,
+          "tags": [
+            "android",
+            "java"
+          ]
+        },
+        {
+          "id": 31963680,
+          "title": "java.lang.ClassNotFoundException in Spring project",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.37768476,
+          "tags": [
+            "spring",
+            "maven",
+            "exception",
+            "dependency-injection",
+            "autowired"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 10,
+      "label": "Thiết kế Giao diện UI/Layout trên Di động \u0026 Desktop",
+      "size": 22982,
+      "percentage": 6.851238511460964,
+      "topKeywords": [
+        {
+          "term": "view",
+          "weight": 0.32021845915681335
+        },
+        {
+          "term": "button",
+          "weight": 0.25242054396244074
+        },
+        {
+          "term": "screen",
+          "weight": 0.15211974006645876
+        },
+        {
+          "term": "click",
+          "weight": 0.13676985443986597
+        },
+        {
+          "term": "item",
+          "weight": 0.1365641097667858
+        },
+        {
+          "term": "layout",
+          "weight": 0.13341263023095581
+        },
+        {
+          "term": "custom",
+          "weight": 0.1297995205199696
+        },
+        {
+          "term": "listview",
+          "weight": 0.11718490981504379
+        },
+        {
+          "term": "bar",
+          "weight": 0.11541083489595379
+        },
+        {
+          "term": "event",
+          "weight": 0.10514606673628177
+        },
+        {
+          "term": "window",
+          "weight": 0.10215016903477338
+        },
+        {
+          "term": "set",
+          "weight": 0.10090152023560241
+        },
+        {
+          "term": "change",
+          "weight": 0.10015383564705879
+        },
+        {
+          "term": "fragment",
+          "weight": 0.09993698510661836
+        },
+        {
+          "term": "add",
+          "weight": 0.09883499253561584
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "android",
+          "count": 4793
+        },
+        {
+          "tag": "ios",
+          "count": 4586
+        },
+        {
+          "tag": "c#",
+          "count": 2605
+        },
+        {
+          "tag": "objective-c",
+          "count": 2031
+        },
+        {
+          "tag": "javascript",
+          "count": 1918
+        },
+        {
+          "tag": "java",
+          "count": 1625
+        },
+        {
+          "tag": "swift",
+          "count": 1615
+        },
+        {
+          "tag": "wpf",
+          "count": 1396
+        },
+        {
+          "tag": "jquery",
+          "count": 966
+        },
+        {
+          "tag": "uitableview",
+          "count": 859
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 29435620,
+          "title": "xcode/storyboard: can\u0027t drag bar button to toolbar at top",
+          "score": 42,
+          "year": 2015,
+          "cosineSim": 0.35289545,
+          "tags": [
+            "xcode",
+            "navigation",
+            "ios",
+            "uibarbuttonitem"
+          ]
+        },
+        {
+          "id": 26360740,
+          "title": "Cannot replace fragment inside tab with another fragment",
+          "score": 1,
+          "year": 2014,
+          "cosineSim": 0.34370125,
+          "tags": [
+            "android",
+            "android-layout",
+            "android-fragments",
+            "google-maps-android-api-2",
+            "mapfragment"
+          ]
+        },
+        {
+          "id": 23698060,
+          "title": "How to get a \"Done\" or \"Back\" button in an EKEventViewController when no having a navigation bar?",
+          "score": 3,
+          "year": 2014,
+          "cosineSim": 0.33234851,
+          "tags": [
+            "objective-c",
+            "ios",
+            "uinavigationcontroller",
+            "ekevent"
+          ]
+        },
+        {
+          "id": 25362050,
+          "title": "how to disable a navigation bar button item in iOS",
+          "score": 11,
+          "year": 2014,
+          "cosineSim": 0.33217941,
+          "tags": [
+            "ios",
+            "ios7",
+            "uinavigationbar"
+          ]
+        },
+        {
+          "id": 33970670,
+          "title": "Button inside list view is creating issue on scrolling and on button click",
+          "score": 9,
+          "year": 2015,
+          "cosineSim": 0.31664269,
+          "tags": [
+            "android",
+            "button",
+            "android-listview",
+            "custom-lists"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 11,
+      "label": "Web Backend, Dịch vụ Mạng \u0026 REST API (HTTP)",
+      "size": 30091,
+      "percentage": 8.97052554383308,
+      "topKeywords": [
+        {
+          "term": "server",
+          "weight": 0.2677847720122223
+        },
+        {
+          "term": "api",
+          "weight": 0.24842926252650346
+        },
+        {
+          "term": "request",
+          "weight": 0.23277874194175807
+        },
+        {
+          "term": "client",
+          "weight": 0.19579313238812474
+        },
+        {
+          "term": "web",
+          "weight": 0.1571720621782035
+        },
+        {
+          "term": "service",
+          "weight": 0.1537108767514919
+        },
+        {
+          "term": "http",
+          "weight": 0.1342369442504888
+        },
+        {
+          "term": "response",
+          "weight": 0.13209800818133802
+        },
+        {
+          "term": "send",
+          "weight": 0.1284461100684629
+        },
+        {
+          "term": "application",
+          "weight": 0.1242045887425524
+        },
+        {
+          "term": "user",
+          "weight": 0.11363786494084874
+        },
+        {
+          "term": "data",
+          "weight": 0.10287314144616602
+        },
+        {
+          "term": "connection",
+          "weight": 0.10226073992866014
+        },
+        {
+          "term": "access",
+          "weight": 0.09702044277336337
+        },
+        {
+          "term": "app",
+          "weight": 0.09251279007165442
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "c#",
+          "count": 3381
+        },
+        {
+          "tag": "java",
+          "count": 2458
+        },
+        {
+          "tag": "javascript",
+          "count": 2385
+        },
+        {
+          "tag": "php",
+          "count": 1946
+        },
+        {
+          "tag": "node.js",
+          "count": 1741
+        },
+        {
+          "tag": "python",
+          "count": 1470
+        },
+        {
+          "tag": "asp.net",
+          "count": 1268
+        },
+        {
+          "tag": "android",
+          "count": 1142
+        },
+        {
+          "tag": "rest",
+          "count": 1119
+        },
+        {
+          "tag": "ios",
+          "count": 986
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 34685030,
+          "title": "Server Side Proxy using Node.js",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.33272704,
+          "tags": [
+            "curl",
+            "javascript",
+            "json",
+            "node.js",
+            "proxy"
+          ]
+        },
+        {
+          "id": 30738160,
+          "title": "First authentification in order to get token",
+          "score": 4,
+          "year": 2015,
+          "cosineSim": 0.32410911,
+          "tags": [
+            "https",
+            "php",
+            "android",
+            "ssl",
+            "token"
+          ]
+        },
+        {
+          "id": 17458500,
+          "title": "Why am I receiving a java.net.SocketException: Connection reset error from web service through SOAP UI and Java client?",
+          "score": 6,
+          "year": 2013,
+          "cosineSim": 0.32323137,
+          "tags": [
+            "java",
+            "web-services",
+            "soap",
+            "soapui"
+          ]
+        },
+        {
+          "id": 34018760,
+          "title": "Consuming private API REST (Android + Symfony)",
+          "score": 3,
+          "year": 2015,
+          "cosineSim": 0.32106352,
+          "tags": [
+            "android",
+            "rest",
+            "php",
+            "symfony2",
+            "authentication"
+          ]
+        },
+        {
+          "id": 37547490,
+          "title": "Error 401 on WEB API 2 when there is lot of request from Android device",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.32027616,
+          "tags": [
+            "web-services",
+            "asp.net-web-api2",
+            "http-status-code-401",
+            "unauthorized"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 12,
+      "label": "Cơ sở dữ liệu Quan hệ \u0026 Truy vấn SQL",
+      "size": 23850,
+      "percentage": 7.110000804905751,
+      "topKeywords": [
+        {
+          "term": "query",
+          "weight": 0.41027873723231034
+        },
+        {
+          "term": "table",
+          "weight": 0.3270524268407549
+        },
+        {
+          "term": "sql",
+          "weight": 0.326093121598005
+        },
+        {
+          "term": "mysql",
+          "weight": 0.21592824466078805
+        },
+        {
+          "term": "database",
+          "weight": 0.20544289638187116
+        },
+        {
+          "term": "tables",
+          "weight": 0.15551687310953557
+        },
+        {
+          "term": "data",
+          "weight": 0.12411275414321771
+        },
+        {
+          "term": "sql_server",
+          "weight": 0.12383809884793405
+        },
+        {
+          "term": "select",
+          "weight": 0.1201041055489633
+        },
+        {
+          "term": "records",
+          "weight": 0.09797091176427997
+        },
+        {
+          "term": "join",
+          "weight": 0.09614346361996773
+        },
+        {
+          "term": "id",
+          "weight": 0.09490524604094148
+        },
+        {
+          "term": "server",
+          "weight": 0.09106693109213002
+        },
+        {
+          "term": "insert",
+          "weight": 0.09001503892248512
+        },
+        {
+          "term": "result",
+          "weight": 0.08872020009796966
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "sql",
+          "count": 6615
+        },
+        {
+          "tag": "mysql",
+          "count": 5969
+        },
+        {
+          "tag": "sql-server",
+          "count": 3395
+        },
+        {
+          "tag": "php",
+          "count": 2957
+        },
+        {
+          "tag": "c#",
+          "count": 2414
+        },
+        {
+          "tag": "database",
+          "count": 1351
+        },
+        {
+          "tag": "java",
+          "count": 1256
+        },
+        {
+          "tag": "oracle",
+          "count": 1109
+        },
+        {
+          "tag": "postgresql",
+          "count": 977
+        },
+        {
+          "tag": "entity-framework",
+          "count": 971
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 14736890,
+          "title": "sql query with sum or column",
+          "score": 4,
+          "year": 2013,
+          "cosineSim": 0.43593561,
+          "tags": [
+            "mysql",
+            "sql",
+            "oracle10g"
+          ]
+        },
+        {
+          "id": 32559940,
+          "title": "SQL Server - Join query",
+          "score": 1,
+          "year": 2015,
+          "cosineSim": 0.42857539,
+          "tags": [
+            "sql-server"
+          ]
+        },
+        {
+          "id": 15217710,
+          "title": "SQL Server query split table",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.41092655,
+          "tags": [
+            "sql-server"
+          ]
+        },
+        {
+          "id": 37731440,
+          "title": "Update PostgreSQL tables with one SQL query",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.39136791,
+          "tags": [
+            "sql",
+            "postgresql",
+            "postgresql-9.3",
+            "postgresql-9.2",
+            "postgresql-9.4"
+          ]
+        },
+        {
+          "id": 35332930,
+          "title": "How to create Insert with Select query in a variables using SQL Server",
+          "score": 2,
+          "year": 2016,
+          "cosineSim": 0.38788276,
+          "tags": [
+            "sql",
+            "sql-server"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 13,
+      "label": "Phát triển Web Động, Biểu mẫu \u0026 PHP/AJAX",
+      "size": 22749,
+      "percentage": 6.7817781262390335,
+      "topKeywords": [
+        {
+          "term": "page",
+          "weight": 0.3802952153213156
+        },
+        {
+          "term": "php",
+          "weight": 0.37575379204364967
+        },
+        {
+          "term": "form",
+          "weight": 0.2057457146303128
+        },
+        {
+          "term": "url",
+          "weight": 0.1871373874923746
+        },
+        {
+          "term": "html",
+          "weight": 0.13881038754479624
+        },
+        {
+          "term": "javascript",
+          "weight": 0.13663023173032496
+        },
+        {
+          "term": "ajax",
+          "weight": 0.13360737295853992
+        },
+        {
+          "term": "redirect",
+          "weight": 0.11694291260232996
+        },
+        {
+          "term": "user",
+          "weight": 0.10942313431495812
+        },
+        {
+          "term": "button",
+          "weight": 0.10330037896749925
+        },
+        {
+          "term": "file",
+          "weight": 0.10044813586033913
+        },
+        {
+          "term": "htaccess",
+          "weight": 0.09866820687621115
+        },
+        {
+          "term": "pages",
+          "weight": 0.09236415346994775
+        },
+        {
+          "term": "site",
+          "weight": 0.09222946231754965
+        },
+        {
+          "term": "website",
+          "weight": 0.08881184620650817
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "php",
+          "count": 8726
+        },
+        {
+          "tag": "javascript",
+          "count": 5187
+        },
+        {
+          "tag": "jquery",
+          "count": 2894
+        },
+        {
+          "tag": "html",
+          "count": 2488
+        },
+        {
+          "tag": "ajax",
+          "count": 1632
+        },
+        {
+          "tag": ".htaccess",
+          "count": 1323
+        },
+        {
+          "tag": "wordpress",
+          "count": 1280
+        },
+        {
+          "tag": "c#",
+          "count": 956
+        },
+        {
+          "tag": "asp.net",
+          "count": 816
+        },
+        {
+          "tag": "apache",
+          "count": 799
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 36366930,
+          "title": "php make xml code but browser open in html",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.3540836,
+          "tags": [
+            "php",
+            "xml"
+          ]
+        },
+        {
+          "id": 19133850,
+          "title": "how to make div invisible on page called by ajax request",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.34893375,
+          "tags": [
+            "javascript"
+          ]
+        },
+        {
+          "id": 19505180,
+          "title": "ajax page redirection 405 error",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.34554626,
+          "tags": [
+            "html",
+            "ajax",
+            "forms",
+            "jquery"
+          ]
+        },
+        {
+          "id": 14157420,
+          "title": "Correct use of History.js and AJAX dynamic loading",
+          "score": 1,
+          "year": 2013,
+          "cosineSim": 0.33881961,
+          "tags": [
+            "php",
+            "javascript",
+            "jquery",
+            "ajax",
+            "history"
+          ]
+        },
+        {
+          "id": 39409810,
+          "title": "how to use htaccess code for url rewrite in php for dynamic page",
+          "score": 1,
+          "year": 2016,
+          "cosineSim": 0.3386299,
+          "tags": [
+            "php",
+            ".htaccess",
+            "url",
+            "url-rewriting"
+          ]
+        }
+      ]
+    },
+    {
+      "clusterId": 14,
+      "label": "Kiến trúc Web MVC \u0026 Framework (AngularJS, Rails, Django)",
+      "size": 18917,
+      "percentage": 5.639408185593379,
+      "topKeywords": [
+        {
+          "term": "model",
+          "weight": 0.32178823819996166
+        },
+        {
+          "term": "controller",
+          "weight": 0.2751481493844633
+        },
+        {
+          "term": "angular",
+          "weight": 0.25989330980663944
+        },
+        {
+          "term": "rails",
+          "weight": 0.2504079376067103
+        },
+        {
+          "term": "angularjs",
+          "weight": 0.20987266503488847
+        },
+        {
+          "term": "js",
+          "weight": 0.15877008426402522
+        },
+        {
+          "term": "ng",
+          "weight": 0.14411219004564835
+        },
+        {
+          "term": "view",
+          "weight": 0.13363398055037376
+        },
+        {
+          "term": "django",
+          "weight": 0.1334936663746945
+        },
+        {
+          "term": "directive",
+          "weight": 0.12227187257355393
+        },
+        {
+          "term": "html",
+          "weight": 0.11093126306270186
+        },
+        {
+          "term": "template",
+          "weight": 0.11078703317908326
+        },
+        {
+          "term": "models",
+          "weight": 0.10940830901321538
+        },
+        {
+          "term": "scope",
+          "weight": 0.09959489753056164
+        },
+        {
+          "term": "data",
+          "weight": 0.09699009380017395
+        }
+      ],
+      "topTags": [
+        {
+          "tag": "angularjs",
+          "count": 5633
+        },
+        {
+          "tag": "javascript",
+          "count": 4254
+        },
+        {
+          "tag": "ruby-on-rails",
+          "count": 3545
+        },
+        {
+          "tag": "django",
+          "count": 1504
+        },
+        {
+          "tag": "ruby",
+          "count": 1446
+        },
+        {
+          "tag": "asp.net-mvc",
+          "count": 1083
+        },
+        {
+          "tag": "python",
+          "count": 1006
+        },
+        {
+          "tag": "c#",
+          "count": 988
+        },
+        {
+          "tag": "php",
+          "count": 929
+        },
+        {
+          "tag": "ruby-on-rails-4",
+          "count": 850
+        }
+      ],
+      "representativeQuestions": [
+        {
+          "id": 25618250,
+          "title": "how to get data from controller to $scope in mvc using angularjs",
+          "score": 2,
+          "year": 2014,
+          "cosineSim": 0.41273536,
+          "tags": [
+            "javascript",
+            "jquery",
+            "asp.net-mvc",
+            "angularjs"
+          ]
+        },
+        {
+          "id": 20181440,
+          "title": "Angular route when() without mapping to controller or template",
+          "score": 3,
+          "year": 2013,
+          "cosineSim": 0.36102592,
+          "tags": [
+            "angularjs",
+            "routes",
+            "javascript"
+          ]
+        },
+        {
+          "id": 30071260,
+          "title": "Binding value to select in angular js across 2 controllers",
+          "score": 2,
+          "year": 2015,
+          "cosineSim": 0.36057221,
+          "tags": [
+            "javascript",
+            "jquery",
+            "html",
+            "ajax",
+            "angularjs"
+          ]
+        },
+        {
+          "id": 19747830,
+          "title": "how do i pass scope from controller to service in angularjs?",
+          "score": 7,
+          "year": 2013,
+          "cosineSim": 0.35990814,
+          "tags": [
+            "javascript",
+            "angularjs"
+          ]
+        },
+        {
+          "id": 34465690,
+          "title": "Invoking angular controller both through ng-controller as well as through route",
+          "score": 3,
+          "year": 2015,
+          "cosineSim": 0.34875547,
+          "tags": [
+            "angularjs",
+            "javascript"
+          ]
+        }
+      ]
+    }
+  ]
+}
