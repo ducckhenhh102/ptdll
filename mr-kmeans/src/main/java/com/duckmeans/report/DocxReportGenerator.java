@@ -115,10 +115,10 @@ public final class DocxReportGenerator {
     private static final int SZ_TABLE = 20;   // 10pt
     private static final int SZ_CODE = 19;    // 9.5pt
 
-    private static final String HEADER_BG = "1E3A8A";
-    private static final String ZEBRA_BG = "F8FAFC";
-    private static final String CODE_BG = "F1F5F9";
-    private static final String BORDER_HEX = "CBD5E1";
+    private static final String HEADER_BG = "FFFFFF";
+    private static final String ZEBRA_BG = "FFFFFF";
+    private static final String CODE_BG = "FFFFFF";
+    private static final String BORDER_HEX = "000000";
 
     private static final String STYLE_TOC_HEADING = "TOCHeading";
     private static final String STYLE_TOC1 = "TOC1";
@@ -314,18 +314,18 @@ public final class DocxReportGenerator {
 
     private static void registerDocumentStyles(XWPFDocument doc) {
         XWPFStyles styles = doc.createStyles();
-        addParagraphStyle(styles, "Normal", "Normal", -1, SZ_BODY, false, false, "111827");
-        addParagraphStyle(styles, "Heading1", "heading 1", 0, SZ_CHAPTER, true, false, "1E3A8A");
-        addParagraphStyle(styles, "Heading2", "heading 2", 1, SZ_H2, true, false, "0F172A");
-        addParagraphStyle(styles, "Heading3", "heading 3", 2, SZ_H3, true, true, "1E293B");
-        addParagraphStyle(styles, STYLE_TOC_HEADING, "TOC Heading", -1, SZ_CHAPTER, true, false, "1E3A8A");
-        addParagraphStyle(styles, STYLE_CAPTION_TABLE, STYLE_CAPTION_TABLE, -1, SZ_CAPTION, true, true, "1E293B");
-        addParagraphStyle(styles, STYLE_CAPTION_FIGURE, STYLE_CAPTION_FIGURE, -1, SZ_CAPTION, false, true, "334155");
+        addParagraphStyle(styles, "Normal", "Normal", -1, SZ_BODY, false, false, "000000");
+        addParagraphStyle(styles, "Heading1", "heading 1", 0, SZ_CHAPTER, true, false, "000000");
+        addParagraphStyle(styles, "Heading2", "heading 2", 1, SZ_H2, true, false, "000000");
+        addParagraphStyle(styles, "Heading3", "heading 3", 2, SZ_H3, true, true, "000000");
+        addParagraphStyle(styles, STYLE_TOC_HEADING, "TOC Heading", -1, SZ_CHAPTER, true, false, "000000");
+        addParagraphStyle(styles, STYLE_CAPTION_TABLE, STYLE_CAPTION_TABLE, -1, SZ_CAPTION, true, true, "000000");
+        addParagraphStyle(styles, STYLE_CAPTION_FIGURE, STYLE_CAPTION_FIGURE, -1, SZ_CAPTION, false, true, "000000");
 
-        addTocStyle(styles, STYLE_TOC1, "toc 1", 0, SZ_BODY, true, false, "0F172A", 90, 40, 276);
-        addTocStyle(styles, STYLE_TOC2, "toc 2", 320, 24, false, false, "1E293B", 30, 30, 276);
-        addTocStyle(styles, STYLE_TOC3, "toc 3", 640, 22, false, true, "334155", 20, 20, 276);
-        addTocStyle(styles, STYLE_TOC4, "toc 4", 0, 22, false, false, "1E293B", 16, 16, 252);
+        addTocStyle(styles, STYLE_TOC1, "toc 1", 0, SZ_BODY, true, false, "000000", 90, 40, 276);
+        addTocStyle(styles, STYLE_TOC2, "toc 2", 320, 24, false, false, "000000", 30, 30, 276);
+        addTocStyle(styles, STYLE_TOC3, "toc 3", 640, 22, false, true, "000000", 20, 20, 276);
+        addTocStyle(styles, STYLE_TOC4, "toc 4", 0, 22, false, false, "000000", 16, 16, 252);
     }
 
     private static void addParagraphStyle(XWPFStyles styles,
@@ -431,7 +431,7 @@ public final class DocxReportGenerator {
         XWPFParagraph fp = footer.createParagraph();
         fp.setAlignment(ParagraphAlignment.CENTER);
         XWPFRun fr1 = fp.createRun();
-        applyFont(fr1, 20, false, false, "475569");
+        applyFont(fr1, 20, false, false, "000000");
         fr1.setText("Trang ");
         CTSimpleField pageField = fp.getCTP().addNewFldSimple();
         pageField.setInstr("PAGE");
@@ -468,21 +468,21 @@ public final class DocxReportGenerator {
         XWPFTableCell cell = frame.getRow(0).getCell(0);
         styleCellWidthOnly(cell, CONTENT_WIDTH_TWIPS);
 
-        addCellCentered(cell, true, "BỘ GIÁO DỤC VÀ ĐÀO TẠO", 26, true, false, "0F172A", 60);
-        addCellCentered(cell, false, "TRƯỜNG ĐẠI HỌC [ĐIỀN TÊN TRƯỜNG]", 26, true, false, "0F172A", 60);
-        addCellCentered(cell, false, "KHOA CÔNG NGHỆ THÔNG TIN", 24, true, false, "334155", 160);
-        addCellCentered(cell, false, "━━━━━━━━━━━━━━━ ◆ ━━━━━━━━━━━━━━━", 22, false, false, "1E3A8A", 340);
+        addCellCentered(cell, true, "BỘ GIÁO DỤC VÀ ĐÀO TẠO", 26, true, false, "000000", 60);
+        addCellCentered(cell, false, "TRƯỜNG ĐẠI HỌC [ĐIỀN TÊN TRƯỜNG]", 26, true, false, "000000", 60);
+        addCellCentered(cell, false, "KHOA CÔNG NGHỆ THÔNG TIN", 24, true, false, "000000", 160);
+        addCellCentered(cell, false, "━━━━━━━━━━━━━━━ ◆ ━━━━━━━━━━━━━━━", 22, false, false, "000000", 340);
 
-        addCellCentered(cell, false, "BÁO CÁO ĐỒ ÁN MÔN HỌC", 32, true, false, "1E3A8A", 120);
-        addCellCentered(cell, false, "PHÂN TÍCH DỮ LIỆU LỚN (BIG DATA)", 30, true, false, "1E3A8A", 340);
+        addCellCentered(cell, false, "BÁO CÁO ĐỒ ÁN MÔN HỌC", 32, true, false, "000000", 120);
+        addCellCentered(cell, false, "PHÂN TÍCH DỮ LIỆU LỚN (BIG DATA)", 30, true, false, "000000", 340);
 
-        addCellCentered(cell, false, "ĐỀ TÀI:", 24, true, true, "475569", 100);
+        addCellCentered(cell, false, "ĐỀ TÀI:", 24, true, true, "000000", 100);
         addCellCentered(cell, false,
                 "ÁP DỤNG MÔ HÌNH MAPREDUCE VÀO\nTHUẬT TOÁN K\u2011MEANS ĐỂ PHÂN CỤM CHỦ ĐỀ\nCÁC CÂU HỎI LẬP TRÌNH",
-                30, true, false, "0F172A", 200);
+                30, true, false, "000000", 200);
         addCellCentered(cell, false,
                 "(Hướng triển khai cá nhân: Hadoop MapReduce thuần Java, In-Mapper Combining,\nSpherical K-Means, SequenceFile & Web Demo Javalin)",
-                24, false, true, "334155", 400);
+                24, false, true, "000000", 400);
 
         addCellLeftInfo(cell, "Giảng viên hướng dẫn:", "[Điền họ tên Giảng viên hướng dẫn]");
         addCellLeftInfo(cell, "Sinh viên thực hiện:", "Nguyễn Quang Đức (Thành viên 4 — TV4)");
@@ -494,8 +494,8 @@ public final class DocxReportGenerator {
         addCellLeftInfo(cell, "Quy mô thực nghiệm:", scopeDesc);
         addCellLeftInfo(cell, "Mã nguồn độc lập:", "https://github.com/ducckhenhh102/ptdll");
 
-        addCellCentered(cell, false, "", 20, false, false, "0F172A", 320);
-        addCellCentered(cell, false, "Hà Nội, năm 2026", 26, true, false, "0F172A", 60);
+        addCellCentered(cell, false, "", 20, false, false, "000000", 320);
+        addCellCentered(cell, false, "Hà Nội, năm 2026", 26, true, false, "000000", 60);
     }
 
     // ==================== FRONT MATTER & STANDARD WORD TOC ====================
@@ -711,20 +711,20 @@ public final class DocxReportGenerator {
 
             XWPFRun textRun = p.createRun();
             if (entry.level == 1) {
-                applyFont(textRun, SZ_BODY, true, false, "0F172A");
+                applyFont(textRun, SZ_BODY, true, false, "000000");
             } else if (entry.level == 2) {
-                applyFont(textRun, 24, false, false, "1E293B");
+                applyFont(textRun, 24, false, false, "000000");
             } else {
-                applyFont(textRun, 22, false, true, "334155");
+                applyFont(textRun, 22, false, true, "000000");
             }
             textRun.setText(entry.text);
 
             XWPFRun tabRun = p.createRun();
-            applyFont(tabRun, 22, false, false, "64748B");
+            applyFont(tabRun, 22, false, false, "000000");
             tabRun.addTab();
 
             XWPFRun pagePlaceholder = p.createRun();
-            applyFont(pagePlaceholder, entry.level == 1 ? SZ_BODY : 24, entry.level == 1, false, "475569");
+            applyFont(pagePlaceholder, entry.level == 1 ? SZ_BODY : 24, entry.level == 1, false, "000000");
             pagePlaceholder.setText("...");
 
             if (i == entries.size() - 1) {
@@ -1975,7 +1975,7 @@ public final class DocxReportGenerator {
         p.setSpacingAfter(220);
         p.setKeepNext(true);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_CHAPTER, true, false, "1E3A8A");
+        applyFont(r, SZ_CHAPTER, true, false, "000000");
         r.setText(text);
     }
 
@@ -1989,7 +1989,7 @@ public final class DocxReportGenerator {
         p.setKeepNext(true);
         setOutlineLevel(p, 0);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_CHAPTER, true, false, "1E3A8A");
+        applyFont(r, SZ_CHAPTER, true, false, "000000");
         r.setText(text);
     }
 
@@ -2003,7 +2003,7 @@ public final class DocxReportGenerator {
         p.setKeepNext(true);
         setOutlineLevel(p, 0);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_CHAPTER, true, false, "1E3A8A");
+        applyFont(r, SZ_CHAPTER, true, false, "000000");
         r.setText(text);
     }
 
@@ -2016,7 +2016,7 @@ public final class DocxReportGenerator {
         p.setKeepNext(true);
         setOutlineLevel(p, 1);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_H2, true, false, "0F172A");
+        applyFont(r, SZ_H2, true, false, "000000");
         r.setText(text);
     }
 
@@ -2029,7 +2029,7 @@ public final class DocxReportGenerator {
         p.setKeepNext(true);
         setOutlineLevel(p, 2);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_H3, true, true, "1E293B");
+        applyFont(r, SZ_H3, true, true, "000000");
         r.setText(text);
     }
 
@@ -2042,7 +2042,7 @@ public final class DocxReportGenerator {
         p.setSpacingAfter(120);
         p.setSpacingBetween(1.3);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_BODY, false, false, "111827");
+        applyFont(r, SZ_BODY, false, false, "000000");
         r.setText(text);
     }
 
@@ -2054,7 +2054,7 @@ public final class DocxReportGenerator {
         p.setSpacingBefore(0);
         p.setSpacingAfter(120);
         p.setSpacingBetween(1.3);
-        appendFormattedRuns(p, markup, SZ_BODY, false, false, "111827");
+        appendFormattedRuns(p, markup, SZ_BODY, false, false, "000000");
     }
 
     private static void addBullet(XWPFDocument doc, String text) {
@@ -2067,7 +2067,7 @@ public final class DocxReportGenerator {
         p.setSpacingAfter(90);
         p.setSpacingBetween(1.25);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_BODY, false, false, "111827");
+        applyFont(r, SZ_BODY, false, false, "000000");
         r.setText("•  " + text);
     }
 
@@ -2080,7 +2080,7 @@ public final class DocxReportGenerator {
         p.setSpacingBefore(0);
         p.setSpacingAfter(90);
         p.setSpacingBetween(1.25);
-        appendFormattedRuns(p, "•  " + markup, SZ_BODY, false, false, "111827");
+        appendFormattedRuns(p, "•  " + markup, SZ_BODY, false, false, "000000");
     }
 
     /**
@@ -2139,7 +2139,7 @@ public final class DocxReportGenerator {
         p.setSpacingAfter(90);
         p.setSpacingBetween(1.25);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_BODY, false, false, "111827");
+        applyFont(r, SZ_BODY, false, false, "000000");
         r.setText(text);
     }
 
@@ -2151,7 +2151,7 @@ public final class DocxReportGenerator {
         p.setSpacingAfter(60);
         p.setKeepNext(true);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_CAPTION, true, true, "1E293B");
+        applyFont(r, SZ_CAPTION, true, true, "000000");
         r.setText(caption);
     }
 
@@ -2163,7 +2163,7 @@ public final class DocxReportGenerator {
         p.setSpacingAfter(60);
         p.setKeepNext(true);
         XWPFRun r = p.createRun();
-        applyFont(r, SZ_CAPTION, true, true, "1E293B");
+        applyFont(r, SZ_CAPTION, true, true, "000000");
         r.setText(title);
     }
 
@@ -2203,7 +2203,7 @@ public final class DocxReportGenerator {
             p.setSpacingAfter(20);
             p.setSpacingBetween(1.05);
             XWPFRun r = p.createRun();
-            applyCustomFont(r, CODE_FONT, SZ_CODE, false, false, "0F172A");
+            applyCustomFont(r, CODE_FONT, SZ_CODE, false, false, "000000");
             r.setText(lines.get(i));
         }
 
@@ -2240,10 +2240,10 @@ public final class DocxReportGenerator {
         p.setSpacingAfter(80);
         p.setSpacingBetween(1.2);
         XWPFRun r1 = p.createRun();
-        applyFont(r1, 24, true, false, "1E3A8A");
+        applyFont(r1, 24, true, false, "000000");
         r1.setText(label + " ");
         XWPFRun r2 = p.createRun();
-        applyFont(r2, 24, false, false, "0F172A");
+        applyFont(r2, 24, false, false, "000000");
         r2.setText(value);
     }
 
@@ -2353,7 +2353,7 @@ public final class DocxReportGenerator {
                 p.setKeepNext(true);
             }
             XWPFRun r = p.createRun();
-            applyFont(r, SZ_TABLE, true, false, "FFFFFF");
+            applyFont(r, SZ_TABLE, true, false, "000000");
             r.setText(headers.get(c));
         }
 
@@ -2383,10 +2383,10 @@ public final class DocxReportGenerator {
                 }
                 String cellVal = c < rowData.size() ? rowData.get(c) : "";
                 if (cellVal.contains("_{") || cellVal.contains("^{")) {
-                    appendFormattedRuns(p, cellVal, SZ_TABLE, false, false, "0F172A");
+                    appendFormattedRuns(p, cellVal, SZ_TABLE, false, false, "000000");
                 } else {
                     XWPFRun r = p.createRun();
-                    applyFont(r, SZ_TABLE, false, false, "0F172A");
+                    applyFont(r, SZ_TABLE, false, false, "000000");
                     r.setText(cellVal);
                 }
             }
@@ -2426,7 +2426,7 @@ public final class DocxReportGenerator {
         border.setVal(STBorder.DOUBLE);
         border.setSz(BigInteger.valueOf(12));
         border.setSpace(BigInteger.ZERO);
-        border.setColor("1E3A8A");
+        border.setColor("000000");
     }
 
     private static void setBorder(CTBorder border) {
@@ -2485,7 +2485,7 @@ public final class DocxReportGenerator {
         capPara.setSpacingBefore(0);
         capPara.setSpacingAfter(150);
         XWPFRun capRun = capPara.createRun();
-        applyFont(capRun, SZ_CAPTION, false, true, "334155");
+        applyFont(capRun, SZ_CAPTION, false, true, "000000");
         capRun.setText(caption);
     }
 
