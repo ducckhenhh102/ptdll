@@ -104,8 +104,10 @@ class ReportGeneratorTest {
             assertEquals(BigInteger.valueOf(1440), pgMar.getRight());
 
             String fullText = extractAllText(doc);
-            assertTrue(fullText.contains("LỜI CAM ĐOAN"), "Missing LỜI CAM ĐOAN");
-            assertTrue(fullText.contains("LỜI CẢM ƠN"), "Missing LỜI CẢM ƠN");
+            assertTrue(doc.getHeaderList().isEmpty(), "Document must not include page running headers");
+            assertFalse(fullText.contains("LỜI CAM ĐOAN"), "LỜI CAM ĐOAN must be omitted");
+            assertFalse(fullText.contains("LỜI CẢM ƠN"), "LỜI CẢM ƠN must be omitted");
+            assertFalse(fullText.contains("PHỤ LỤC"), "PHỤ LỤC must be omitted");
             assertTrue(fullText.contains("MỤC LỤC"), "Missing MỤC LỤC");
             assertTrue(fullText.contains("DANH MỤC TỪ VIẾT TẮT"), "Missing DANH MỤC TỪ VIẾT TẮT");
             assertTrue(fullText.contains("DANH MỤC BẢNG BIỂU"), "Missing DANH MỤC BẢNG BIỂU");

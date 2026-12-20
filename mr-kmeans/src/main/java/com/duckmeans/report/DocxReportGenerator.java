@@ -11,7 +11,6 @@ import org.apache.poi.xwpf.usermodel.TableRowAlign;
 import org.apache.poi.xwpf.usermodel.VerticalAlign;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFFooter;
-import org.apache.poi.xwpf.usermodel.XWPFHeader;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.apache.poi.xwpf.usermodel.XWPFRun;
 import org.apache.poi.xwpf.usermodel.XWPFStyle;
@@ -251,7 +250,7 @@ public final class DocxReportGenerator {
             writeChapter3(doc, summary, heatmap, chartsDir);
             writeChapter4(doc, summary, kSweep, clusters, heatmap, benchmarks, chartsDir, screenshotsDir);
             writeChapter5(doc, summary, benchmarks);
-            writeReferencesAndAppendix(doc, summary, benchmarks);
+            writeReferences(doc);
 
             try (OutputStream out = Files.newOutputStream(outDocx)) {
                 doc.write(out);
@@ -428,13 +427,6 @@ public final class DocxReportGenerator {
         sectPr.addNewTitlePg();
         XWPFHeaderFooterPolicy policy = new XWPFHeaderFooterPolicy(doc, sectPr);
 
-        XWPFHeader header = policy.createHeader(XWPFHeaderFooterPolicy.DEFAULT);
-        XWPFParagraph hp = header.createParagraph();
-        hp.setAlignment(ParagraphAlignment.RIGHT);
-        XWPFRun hr = hp.createRun();
-        applyFont(hr, 18, false, true, "64748B");
-        hr.setText("Đồ án Big Data — Phân cụm chủ đề câu hỏi lập trình bằng Hadoop MapReduce Java & Spherical K-Means");
-
         XWPFFooter footer = policy.createFooter(XWPFHeaderFooterPolicy.DEFAULT);
         XWPFParagraph fp = footer.createParagraph();
         fp.setAlignment(ParagraphAlignment.CENTER);
@@ -526,25 +518,8 @@ public final class DocxReportGenerator {
                                          Path screenshotsDir) throws IOException {
         int sampleSize = summary != null ? summary.getSampleSize() : 335535;
         int kSelected = summary != null ? summary.getKSelected() : 15;
-        String yearRange = summary != null ? summary.getYearRange() : "2013-2016";
-        long seed = summary != null ? summary.getSeed() : 2026L;
 
-        // 1. Lời cam đoan
-        addFrontHeadingIncludedInToc(doc, "LỜI CAM ĐOAN");
-        addBody(doc, "Tôi tên là Nguyễn Quang Đức (Thành viên 4 — TV4), cam đoan toàn bộ nội dung báo cáo đồ án môn học Phân tích Dữ liệu lớn (Big Data) với đề tài “Áp dụng mô hình MapReduce vào thuật toán K-means để phân cụm chủ đề các câu hỏi lập trình” và hệ thống mã nguồn đi kèm (MR-KMeans) là kết quả nghiên cứu, thiết kế, cài đặt và thực nghiệm độc lập của cá nhân tôi.");
-        addBody(doc, "Tôi khẳng định đã tuân thủ bốn nguyên tắc liêm chính học thuật của đồ án:");
-        addBullet(doc, "Xây dựng kho lưu trữ mã nguồn độc lập (https://github.com/ducckhenhh102/ptdll) theo kiến trúc Hadoop MapReduce thuần Java 8 và Web Demo Javalin 4.6.8, không sao chép mã nguồn, cấu hình hay lời văn báo cáo từ bất kỳ thành viên nào khác.");
-        addBullet(doc, "Tự thiết kế quy trình xử lý dữ liệu StackSample giai đoạn " + yearRange + " trên " + datasetLabelShort(sampleSize)
-                + " với hạt giống tái lập seed = " + seed + ", tuân thủ trích dẫn nguồn Stack Overflow / Kaggle [1] và giấy phép Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0) [2].");
-        addBullet(doc, "Đảm bảo nguyên tắc không rò rỉ nhãn (Zero Tag Leakage): dữ liệu thẻ Tags.csv không tham gia vào giai đoạn tiền xử lý văn bản, xây dựng từ điển TF-IDF hay huấn luyện tâm cụm K-Means, mà chỉ được nối hậu kiểm ở Stage 5 (TagJoinEvalJob) sau khi phân cụm kết thúc.");
-        addBullet(doc, "Mọi số liệu định lượng, bộ đếm Hadoop TaskCounter, biểu đồ 300 DPI, log kiểm tra cụm và ảnh chụp giao diện HDFS NameNode, YARN ResourceManager, Web Demo trong báo cáo đều xuất phát trực tiếp từ các lượt chạy thực nghiệm trên cụm Apache Hadoop 3.3.6.");
-
-        // 2. Lời cảm ơn
-        addFrontHeadingIncludedInToc(doc, "LỜI CẢM ƠN");
-        addBody(doc, "Trước hết, tôi xin gửi lời cảm ơn chân thành đến Giảng viên hướng dẫn bộ môn Phân tích Dữ liệu lớn (Big Data), người đã định hướng đề tài, truyền đạt nền tảng lý thuyết về hệ sinh thái Apache Hadoop, mô hình lập trình phân tán MapReduce và đặt ra các yêu cầu thực nghiệm chặt chẽ giúp tôi rèn luyện năng lực thiết kế hệ thống độc lập.");
-        addBody(doc, "Tôi cũng xin cảm ơn cộng đồng nguồn mở Apache Software Foundation (Hadoop, Commons CSV, POI), Javalin, JFreeChart và nền tảng Stack Overflow / Kaggle đã cung cấp công cụ và tập dữ liệu mở phục vụ nghiên cứu học thuật. Do giới hạn về điều kiện phần cứng thử nghiệm trên một máy cá nhân, đồ án khó tránh khỏi những điểm còn có thể cải thiện; tôi rất mong nhận được ý kiến đóng góp từ thầy/cô để tiếp tục hoàn thiện hệ thống.");
-
-        // 3. Mục lục chuẩn Microsoft Word (OOXML Complex Field + TOC1/TOC2/TOC3 + Dot Leaders)
+        // 1. Mục lục chuẩn Microsoft Word (OOXML Complex Field + TOC1/TOC2/TOC3 + Dot Leaders)
         addTocPageHeading(doc, "MỤC LỤC");
         List<TocEntry> tocEntries = buildCanonicalTocEntries(sampleSize, kSelected, clusters);
         addComplexTocField(doc, " TOC \\o \"1-3\" \\h \\z \\u ", tocEntries);
@@ -592,8 +567,6 @@ public final class DocxReportGenerator {
                                                            int kSelected,
                                                            MetricsExporter.ClustersData clusters) {
         List<TocEntry> entries = new ArrayList<>();
-        entries.add(new TocEntry(1, "LỜI CAM ĐOAN"));
-        entries.add(new TocEntry(1, "LỜI CẢM ƠN"));
         entries.add(new TocEntry(1, "DANH MỤC TỪ VIẾT TẮT"));
         entries.add(new TocEntry(1, "DANH MỤC BẢNG BIỂU"));
         entries.add(new TocEntry(1, "DANH MỤC HÌNH VẼ"));
@@ -653,10 +626,6 @@ public final class DocxReportGenerator {
         entries.add(new TocEntry(2, "5.3. Hướng phát triển trong tương lai"));
 
         entries.add(new TocEntry(1, "TÀI LIỆU THAM KHẢO"));
-        entries.add(new TocEntry(1, "PHỤ LỤC: HƯỚNG DẪN TÁI LẬP THỰC NGHIỆM VÀ KỊCH BẢN DEMO"));
-        entries.add(new TocEntry(2, "Phụ lục A: Cấu trúc kho mã nguồn độc lập (MR-KMeans)"));
-        entries.add(new TocEntry(2, "Phụ lục B: Lệnh tái lập toàn bộ quá trình biên dịch, thực nghiệm và xuất báo cáo"));
-        entries.add(new TocEntry(2, "Phụ lục C: Kịch bản trình diễn bảo vệ đồ án (7 phút)"));
         return entries;
     }
 
@@ -1895,11 +1864,9 @@ public final class DocxReportGenerator {
         addBullet(doc, "Kết hợp biểu diễn vector nhúng ngữ nghĩa (CodeBERT / Sentence Embeddings) và tính năng gợi ý thẻ: Nén không gian đặc trưng dày đặc hơn nhằm cải thiện độ tách biệt cụm và hỗ trợ gợi ý tự động Top-5 thẻ Stack Overflow trên Web Demo.");
     }
 
-    // ==================== REFERENCES & APPENDIX ====================
+    // ==================== REFERENCES ====================
 
-    private static void writeReferencesAndAppendix(XWPFDocument doc,
-                                                   MetricsExporter.SummaryData summary,
-                                                   MetricsExporter.BenchmarksData benchmarks) {
+    private static void writeReferences(XWPFDocument doc) {
         addChapterTitle(doc, "TÀI LIỆU THAM KHẢO", true);
         addRef(doc, "[1] Stack Overflow & Kaggle (2016). StackSample: 10% of Stack Overflow Q&A. https://www.kaggle.com/datasets/stackoverflow/stacksample");
         addRef(doc, "[2] Creative Commons. Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0) Legal Code. https://creativecommons.org/licenses/by-sa/3.0/");
@@ -1913,68 +1880,6 @@ public final class DocxReportGenerator {
         addRef(doc, "[10] Dhillon, I. S., & Modha, D. S. (2001). Concept Decompositions for Large Sparse Text Data Using Clustering (Spherical K-Means). Machine Learning, 42(1), 143–175.");
         addRef(doc, "[11] Javalin Framework, JFreeChart & Apache POI Documentation. https://javalin.io/ — https://www.jfree.org/jfreechart/ — https://poi.apache.org/");
         addRef(doc, "[12] Pedregosa, F., et al. (scikit-learn Documentation). normalized_mutual_info_score — Equivalence with V-Measure under arithmetic averaging. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.normalized_mutual_info_score.html");
-
-        addChapterTitle(doc, "PHỤ LỤC: HƯỚNG DẪN TÁI LẬP THỰC NGHIỆM VÀ KỊCH BẢN DEMO", true);
-        int kSelected = summary != null ? summary.getKSelected() : 15;
-        int sampleSize = summary != null ? summary.getSampleSize() : 335535;
-        boolean full = isFullDataset(sampleSize);
-
-        double shufRedPct = 95.07;
-        if (benchmarks != null && benchmarks.getShuffleComparison() != null) {
-            long bShuf = 0, iShuf = 0;
-            for (MetricsExporter.ShuffleBenchmarkEntry e : benchmarks.getShuffleComparison()) {
-                if ("basic".equalsIgnoreCase(e.getMode())) bShuf = e.getTotalReduceShuffleBytes();
-                if ("inmapper".equalsIgnoreCase(e.getMode())) iShuf = e.getTotalReduceShuffleBytes();
-            }
-            if (bShuf > 0 && iShuf > 0) {
-                shufRedPct = 100.0 * (1.0 - (double) iShuf / bShuf);
-            }
-        }
-
-        addH2(doc, "Phụ lục A: Cấu trúc kho mã nguồn độc lập (MR-KMeans)");
-        addCodeBox(doc, "Cấu trúc dự án đa module Maven (https://github.com/ducckhenhh102/ptdll)",
-                Arrays.asList(
-                        "d:/bigdata/",
-                        "├── pom.xml                           # Parent POM (Java 8, quản lý 2 module)",
-                        "├── mr-kmeans/                        # Module 1: Hadoop MapReduce Java thuần (8 lớp, 24 tests)",
-                        "│   └── src/main/java/com/duckmeans/",
-                        "│       ├── prep/PrepareDataTool.java # Đọc ISO-8859-1 Multi-line CSV & lọc/lấy mẫu 2013–2016",
-                        "│       ├── text/TextPreprocessor.java# Làm sạch HTML/code, 14 thuật ngữ đặc thù, Unigram+Bigram",
-                        "│       ├── model/                    # SparseVectorWritable (VInt delta), ClusterPartialSumWritable",
-                        "│       ├── tfidf/                    # CleanAndDfJob, TfIdfVectorizeJob (SequenceFile L2)",
-                        "│       ├── kmeans/                   # CentroidInitTool, KMeansDriver (basic/combiner/inmapper)",
-                        "│       ├── eval/                     # ClusterAssignJob, TagJoinEvalJob, MetricsExporter",
-                        "│       ├── report/                   # ChartExporter (9 PNG 300 DPI), DocxReportGenerator",
-                        "│       └── cli/PipelineMain.java     # Giao diện dòng lệnh hợp nhất (9 lệnh con)",
-                        "├── web-demo/                         # Module 2: Web Demo Javalin 4.6.8 (5,68 MiB JAR, 1 lớp, 3 tests)",
-                        "│   └── src/main/resources/public/    # index.html, style.css, app.js, vendor/chart.umd.min.js",
-                        "├── docker/                           # docker-compose.yml & cấu hình core/hdfs/yarn/mapred-site.xml",
-                        "├── scripts/                          # build.ps1, run_phase1_ksweep.ps1, run_phase2_benchmarks.ps1,",
-                        "│                                     # run_live_demo.ps1, generate_report.ps1",
-                        "└── docs/report/                      # Bao_cao_BigData_MapReduce_KMeans_Java.docx"
-                ));
-
-        addH2(doc, "Phụ lục B: Lệnh tái lập toàn bộ quá trình biên dịch, thực nghiệm và xuất báo cáo");
-        addBody(doc, "Yêu cầu trên máy Windows gồm Docker Desktop đang chạy và hai tệp gốc Questions.csv, Tags.csv đặt trong data/raw/ (không cần cài JDK hoặc Maven cục bộ). Lưu ý: nếu chỉnh sửa thủ công trang bìa trực tiếp trong Word, hãy lưu bản nộp sang tên tệp riêng vì generate_report.ps1 mặc định ghi đè đúng đường dẫn docs/report/Bao_cao_BigData_MapReduce_KMeans_Java.docx:");
-        addBullet(doc, "Bước 1 — Biên dịch 2 module Maven và chạy 27 bài kiểm thử JUnit 5: powershell -ExecutionPolicy Bypass -File .\\scripts\\build.ps1");
-        String phase1Cmd = full
-                ? "Bước 2 — Chạy Nhịp 1 trên toàn bộ 335.535 câu hỏi hợp lệ 2013–2016 (MapReduce TF-IDF và khảo sát K ∈ {8, 10, 12, 15}): powershell -ExecutionPolicy Bypass -File .\\scripts\\run_phase1_ksweep.ps1 -SampleSize 2000000"
-                : "Bước 2 — Chạy Nhịp 1 (chuẩn bị " + fmtInt(sampleSize) + " câu hỏi phân tầng, MapReduce TF-IDF và khảo sát K ∈ {8, 10, 12, 15}): powershell -ExecutionPolicy Bypass -File .\\scripts\\run_phase1_ksweep.ps1 -SampleSize " + sampleSize;
-        addBullet(doc, phase1Cmd);
-        addBullet(doc, "Bước 3 — Kiểm tra output/phase1_ksweep/ksweep_summary.md, chốt K* = " + kSelected + " và tên chủ đề tiếng Việt trong output/cluster_labels.json.");
-        addBullet(doc, "Bước 4 — Chạy Nhịp 2 (đối chiếu 3 chế độ Shuffle, Random vs Biến thể K-Means++, khởi chạy Web Demo Javalin và xuất 9 ảnh PNG 300 DPI): powershell -ExecutionPolicy Bypass -File .\\scripts\\run_phase2_benchmarks.ps1 -K "
-                + kSelected + " -SampleSize " + sampleSize);
-        addBullet(doc, "Bước 5 — Xuất báo cáo Word 5 chương kèm cập nhật Mục lục tự động: powershell -ExecutionPolicy Bypass -File .\\scripts\\generate_report.ps1");
-        addBullet(doc, "Bước 6 — Chạy kịch bản demo rút gọn (5.000 câu, K = 10, 8.000 đặc trưng, 8 vòng, không ghi đè kết quả chính): powershell -ExecutionPolicy Bypass -File .\\scripts\\run_live_demo.ps1");
-
-        addH2(doc, "Phụ lục C: Kịch bản trình diễn bảo vệ đồ án (7 phút)");
-        addBullet(doc, "Phút 0–1 (Khởi chạy demo rút gọn ở nền): Kích hoạt ngay lệnh .\\scripts\\run_live_demo.ps1 (thời lượng ~5 phút 41 giây) để các Job MapReduce 5.000 câu chạy thật trên YARN song song với phần trình bày.");
-        addBullet(doc, "Phút 1–3 (Hạ tầng HDFS & YARN): Mở NameNode UI (http://localhost:9870) chỉ nhánh /duckmeans/ và mở YARN ResourceManager UI (http://localhost:18088) theo dõi các Job demo đang chạy cùng lịch sử 180 ứng dụng trước đó.");
-        addBullet(doc, "Phút 3–5 (Phân tích kết quả mô hình chính trên Web Demo): Mở http://localhost:18080, trình bày Tab 1 (Khảo sát K* = "
-                + kSelected + " trên " + fmtInt(sampleSize) + " câu hỏi), Tab 2 (hồ sơ " + kSelected
-                + " cụm & Heatmap hậu kiểm Tags.csv), Tab 3 (trọng tâm đối chiếu 3 chế độ Shuffle giảm "
-                + fmtDec(shufRedPct, 2) + "% Shuffle Bytes và khác biệt Map Output Records).");
-        addBullet(doc, "Phút 5–7 (Live Predictor & kết quả demo rút gọn): Chuyển sang Tab 4 thử dự đoán trực tiếp một câu hỏi lập trình mới (hiển thị Top-3 cụm gần nhất, từ khóa TF-IDF khớp và 3 câu hỏi đại diện của cụm dự đoán), sau đó quay lại terminal/YARN xác nhận kịch bản demo 5.000 câu đã hoàn tất SUCCEEDED.");
     }
 
     // ==================== OMML EQUATION BUILDERS ====================
