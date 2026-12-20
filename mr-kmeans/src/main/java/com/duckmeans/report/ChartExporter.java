@@ -381,7 +381,7 @@ public final class ChartExporter {
             String label = formatModeLabel(e.getMode());
             recordsDataset.addValue(e.getTotalMapOutputRecords(), "Map Output Records", label);
             double mb = e.getTotalReduceShuffleBytes() / (1024.0 * 1024.0);
-            shuffleMbDataset.addValue(mb, "Reduce Shuffle (MB)", label);
+            shuffleMbDataset.addValue(mb, "Reduce Shuffle (MiB)", label);
         }
 
         JFreeChart leftChart = ChartFactory.createBarChart(
@@ -397,9 +397,9 @@ public final class ChartExporter {
         styleMiniBarChart(leftChart, CORAL, "#,##0");
 
         JFreeChart rightChart = ChartFactory.createBarChart(
-                "Dung lượng Reduce Shuffle (MB)",
+                "Dung lượng Reduce Shuffle (MiB)",
                 "Chế độ MapReduce",
-                "Dung lượng (MB)",
+                "Dung lượng (MiB)",
                 shuffleMbDataset,
                 PlotOrientation.VERTICAL,
                 false,
@@ -444,7 +444,7 @@ public final class ChartExporter {
 
         for (MetricsExporter.InitBenchmarkEntry entry : entries) {
             String name = "kmeans++".equalsIgnoreCase(entry.getInitMethod())
-                    ? String.format(Locale.ROOT, "Spherical K-Means++ (%d vòng, Inertia=%.1f)",
+                    ? String.format(Locale.ROOT, "Biến thể K-Means++ (%d vòng, Inertia=%.1f)",
                             entry.getIterations(), entry.getFinalInertia())
                     : String.format(Locale.ROOT, "Random Init (%d vòng, Inertia=%.1f)",
                             entry.getIterations(), entry.getFinalInertia());
@@ -458,9 +458,9 @@ public final class ChartExporter {
         }
 
         JFreeChart chart = ChartFactory.createXYLineChart(
-                "Đường cong hội tụ Cosine SSE: Random Init vs Spherical K-Means++",
+                "Đường cong tổng khoảng cách Cosine: Random Init vs Biến thể K-Means++",
                 "Vòng lặp (Iteration)",
-                "Cosine SSE (Inertia)",
+                "Tổng khoảng cách Cosine (đầu vòng)",
                 dataset,
                 PlotOrientation.VERTICAL,
                 true,
@@ -716,13 +716,13 @@ public final class ChartExporter {
                 if ("basic".equalsIgnoreCase(e.getMode())) {
                     bEntry = e;
                     basicRecs = String.format(Locale.ROOT, "%,d bản ghi", e.getTotalMapOutputRecords());
-                    basicMapBytes = String.format(Locale.ROOT, "%.2f MB", e.getTotalMapOutputBytes() / (1024.0 * 1024.0));
-                    basicBytes = String.format(Locale.ROOT, "%.2f MB", e.getTotalReduceShuffleBytes() / (1024.0 * 1024.0));
+                    basicMapBytes = String.format(Locale.ROOT, "%.2f MiB", e.getTotalMapOutputBytes() / (1024.0 * 1024.0));
+                    basicBytes = String.format(Locale.ROOT, "%.2f MiB", e.getTotalReduceShuffleBytes() / (1024.0 * 1024.0));
                 } else if ("combiner".equalsIgnoreCase(e.getMode())) {
                     combOutRecs = String.format(Locale.ROOT, "%,d bản ghi", e.getTotalCombineOutputRecords());
                 } else if ("inmapper".equalsIgnoreCase(e.getMode())) {
                     inEntry = e;
-                    optBytes = String.format(Locale.ROOT, "%.2f MB", e.getTotalReduceShuffleBytes() / (1024.0 * 1024.0));
+                    optBytes = String.format(Locale.ROOT, "%.2f MiB", e.getTotalReduceShuffleBytes() / (1024.0 * 1024.0));
                 }
             }
             if (bEntry != null && inEntry != null) {

@@ -134,15 +134,23 @@ class ReportGeneratorTest {
             assertTrue(fullText.contains("Hình 3.1:"), "Missing diagram caption Hình 3.1");
             assertTrue(fullText.contains("CC BY-SA 3.0"), "Missing CC BY-SA 3.0 citation");
             assertTrue(fullText.contains("StackSample"), "Missing StackSample citation");
-            assertTrue(fullText.contains("0.2145"), "Missing fixture Silhouette value 0.2145");
-            assertTrue(fullText.contains("0.6840"), "Missing fixture Purity value 0.6840");
+            assertTrue(fullText.contains("0,2145"), "Missing fixture Silhouette value 0,2145");
+            assertTrue(fullText.contains("0,6840"), "Missing fixture Purity value 0,6840");
             assertTrue(fullText.contains("inmapper"), "Missing inmapper mode reference");
             assertTrue(fullText.contains("kmeans++"), "Missing kmeans++ reference");
+            assertTrue(fullText.contains("MiB"), "Missing MiB unit in Shuffle benchmark");
+            assertTrue(fullText.contains("9 lớp kiểm thử"), "Missing exact 9 test classes count");
+            assertTrue(fullText.contains("3 câu hỏi đại diện của cụm dự đoán"),
+                    "Missing accurate PredictorService representative questions wording");
             assertTrue(fullText.contains("Lập trình Java & Spring Boot"), "Missing custom cluster label");
-            assertTrue(fullText.contains("xấp xỉ 0 (5.22e-15)"),
-                    "Section 4.3 prose should report non-zero max centroid cosine diff 5.22e-15");
-            assertFalse(fullText.contains("xấp xỉ 0 (0.00e+00)"),
-                    "Section 4.3 prose must not report misleading 0.00e+00");
+            assertTrue(fullText.contains("5,22 × 10⁻¹⁵"),
+                    "Section 4.3 prose should report non-zero max centroid cosine diff 5,22 × 10⁻¹⁵");
+            assertFalse(fullText.contains("chiến thắng toàn diện"),
+                    "Must avoid exaggerated phrasing");
+            assertFalse(fullText.contains("ô ngoài đường chéo"),
+                    "Must not refer to off-diagonal cells for unordered cluster/tag matrix");
+            assertTrue(bodyXml.contains("oMathPara"),
+                    "Missing native Word OMML equations in Chapter 2");
         }
 
         // Second generate with a sample screenshot PNG present
