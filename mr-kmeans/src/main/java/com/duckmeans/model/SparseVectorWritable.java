@@ -20,6 +20,8 @@ public class SparseVectorWritable implements Writable {
     private static final int[] EMPTY_INTS = new int[0];
     private static final float[] EMPTY_FLOATS = new float[0];
 
+    // Hai mảng song song biểu diễn vector thưa:
+    // indices[] lưu chỉ số từ (termId) theo thứ tự tăng dần chặt, values[] lưu trọng số TF-IDF khác 0 tương ứng.
     private int[] indices;
     private float[] values;
 
@@ -99,6 +101,8 @@ public class SparseVectorWritable implements Writable {
     /**
      * Computes the dot product against a dense double vector (e.g. a cached centroid row).
      */
+    // Tính tích vô hướng giữa vector thưa (tài liệu) và vector đặc (tâm cụm): chỉ duyệt O(nnz) chiều khác 0.
+    // Vì cả hai vector đã chuẩn hóa L2 (độ dài = 1), tích vô hướng chính là độ tương đồng Cosine (cos).
     public double dot(double[] dense) {
         if (dense == null) {
             throw new IllegalArgumentException("dense vector must not be null");
@@ -116,6 +120,7 @@ public class SparseVectorWritable implements Writable {
     /**
      * Computes the dot product with another sorted sparse vector in O(nnzA + nnzB).
      */
+    // Tích vô hướng 2 vector thưa bằng kỹ thuật 2 con trỏ (tương tự bước trộn của Merge Sort).
     public double dot(SparseVectorWritable other) {
         if (other == null) {
             throw new IllegalArgumentException("other vector must not be null");
@@ -156,6 +161,7 @@ public class SparseVectorWritable implements Writable {
     /**
      * Normalizes values in-place to unit L2 norm; leaves zero-norm or empty vectors untouched.
      */
+    // Chuẩn hóa L2 tại chỗ: chia từng phần tử cho căn bậc hai tổng bình phương để ||v||_2 = 1 (nằm trên siêu cầu đơn vị).
     public void l2Normalize() {
         double norm = norm2();
         if (norm <= 0.0 || Double.isNaN(norm) || Double.isInfinite(norm)) {
@@ -166,6 +172,9 @@ public class SparseVectorWritable implements Writable {
         }
     }
 
+    // Tuần tự hóa nhị phân Hadoop Writable:
+    // Ghi VInt(số chiều), sau đó với mỗi chiều ghi hiệu số delta = (idx - prev) bằng VInt (1-2 byte) xen kẽ float (4 byte).
+    // Cách nén delta+VInt giúp 335.443 vector 15.000 chiều chỉ nặng 62,62 MiB thay vì hàng chục GB.
     @Override
     public void write(DataOutput out) throws IOException {
         WritableUtils.writeVInt(out, indices.length);
@@ -178,6 +187,7 @@ public class SparseVectorWritable implements Writable {
         }
     }
 
+    // Giải tuần tự hóa: đọc ngược lại số chiều và cộng dồn từng delta để khôi phục đúng mảng indices[] ban đầu.
     @Override
     public void readFields(DataInput in) throws IOException {
         int len = WritableUtils.readVInt(in);

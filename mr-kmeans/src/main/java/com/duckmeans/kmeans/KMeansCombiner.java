@@ -22,6 +22,8 @@ public class KMeansCombiner
         this.sumBuffer = CentroidIO.allocateSumBuffer(context.getConfiguration());
     }
 
+    // Standard Combiner (chế độ combiner): Hadoop gọi sau bước spill/sort cục bộ trên máy Mapper
+    // để gộp nhiều ClusterPartialSumWritable cùng clusterId thành 1 tổng vector thưa trước khi đẩy qua mạng Shuffle.
     @Override
     protected void reduce(IntWritable clusterId, Iterable<ClusterPartialSumWritable> values, Context context)
             throws IOException, InterruptedException {

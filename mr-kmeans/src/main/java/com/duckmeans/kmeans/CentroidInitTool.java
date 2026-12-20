@@ -131,6 +131,10 @@ public final class CentroidInitTool {
         return chosen;
     }
 
+    // Biến thể khởi tạo Spherical K-Means++ chạy trên mẫu tối đa 10.000 vector (sampleCap):
+    // - Chọn tâm đầu tiên ngẫu nhiên, sau đó cập nhật khoảng cách cosine nhỏ nhất d_cos(x, C) = min(1 - x·c).
+    // - Ở mỗi bước tiếp theo, lấy mẫu tâm mới với xác suất tỷ lệ theo d_cos^2 (lưu ý học thuật: khác chuẩn Euclid
+    //   Arthur & Vassilvitskii 2007 vốn tuyến tính theo d_cos vì ||x - c||_2^2 = 2 * d_cos trên mặt cầu đơn vị).
     private static List<SparseVectorWritable> selectKMeansPlusPlus(List<SparseVectorWritable> sample,
                                                                    int k,
                                                                    Random rng) {
@@ -153,6 +157,7 @@ public final class CentroidInitTool {
                 if (used[i]) {
                     weights[i] = 0.0;
                 } else {
+                    // Trọng số lấy mẫu tỷ lệ theo bình phương khoảng cách cosine (d_cos^2)
                     double d = minDist[i];
                     double w = d * d;
                     weights[i] = w;

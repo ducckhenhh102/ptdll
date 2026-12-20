@@ -21,6 +21,9 @@ import java.util.regex.Pattern;
  */
 public final class TextPreprocessor {
 
+    // Các ngưỡng tiền xử lý văn bản lập trình (dùng chung 100% giữa Hadoop MapReduce và Web Demo Javalin):
+    // - Giữ thẻ inline <code> ngắn <= 40 ký tự (tên hàm/lớp như HashMap, SELECT), bỏ khối <pre> dài gây nhiễu.
+    // - Giới hạn 200 token đầu của Body, nhân đôi trọng số Title (x2), bỏ câu có ít hơn 5 token hợp lệ.
     public static final int MAX_INLINE_CODE_LENGTH = 40;
     public static final int MAX_BODY_TOKENS = 200;
     public static final int MIN_VALID_TOKENS = 5;
@@ -65,6 +68,8 @@ public final class TextPreprocessor {
         }
     }
 
+    // Bảo toàn 14 thuật ngữ công nghệ chứa ký tự đặc biệt (+, #, ., /, -) trước khi tách token [a-z0-9_]+.
+    // Xếp từ cụm dài nhất đến ngắn nhất (ví dụ asp.net trước .net) để tránh thay thế cắt ngang nhầm cụm.
     // Ordered from most specific to shortest so compound terms (e.g. asp.net) match before .net.
     private static final List<TermReplacement> SPECIAL_TERM_REPLACEMENTS = Collections.unmodifiableList(
             Arrays.asList(

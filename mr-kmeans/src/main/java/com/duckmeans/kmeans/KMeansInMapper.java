@@ -25,6 +25,8 @@ public class KMeansInMapper extends Mapper<IntWritable, SparseVectorWritable, In
     private final ClusterPartialSumWritable outPartial = new ClusterPartialSumWritable();
     private final double[] bestDistScratch = new double[1];
 
+    // setup() chạy 1 lần mỗi Mapper (mỗi InputSplit):
+    // Nạp K tâm vòng trước và cấp sẵn mảng cộng dồn trong RAM: double[K][V] (~1,72 MiB khi K=15, V=15.000).
     @Override
     protected void setup(Context context) throws IOException {
         Configuration conf = context.getConfiguration();
@@ -35,9 +37,12 @@ public class KMeansInMapper extends Mapper<IntWritable, SparseVectorWritable, In
         this.localCounts = new long[k];
     }
 
+    // Điểm cốt lõi của In-Mapper Combining:
+    // map() KHÔNG gọi context.write() — chỉ gán cụm gần nhất và cộng dồn trực tiếp vào mảng RAM localSums[bestK].
     @Override
     protected void map(IntWritable docId, SparseVectorWritable vec, Context context) {
         int bestK = CentroidIO.findNearestCluster(vec, centroids, bestDistScratch);
+        // Hadoop Counter chỉ hỗ trợ số nguyên long, nên nhân 10^6 để lưu tổng khoảng cách cosine đầu vòng.
         long sseScaled = Math.round(bestDistScratch[0] * 1_000_000L);
 
         context.getCounter(KMeansCounters.DOCS_PROCESSED).increment(1L);
@@ -47,6 +52,8 @@ public class KMeansInMapper extends Mapper<IntWritable, SparseVectorWritable, In
         CentroidIO.accumulateSparseIntoDense(vec, localSums[bestK]);
     }
 
+    // cleanup() chạy 1 lần khi Mapper đọc hết toàn bộ Split:
+    // Chỉ phát ra tối đa K bản ghi (4 splits * 15 cụm * 20 vòng = 1.200 bản ghi, giảm 99,98% so với 6.708.860 của basic).
     @Override
     protected void cleanup(Context context) throws IOException, InterruptedException {
         for (int c = 0; c < k; c++) {

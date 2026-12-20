@@ -38,23 +38,27 @@ public final class WebDemoApp {
         final Path resolvedDir = dataDir.toAbsolutePath().normalize();
         final PredictorService predictor = new PredictorService(resolvedDir);
 
+        // Phục vụ giao diện tĩnh (HTML/CSS/JS + Chart.js offline) đóng gói ngay trong resources/public của JAR.
         Javalin app = Javalin.create(config -> {
             config.addStaticFiles("/public", Location.CLASSPATH);
             config.enableCorsForAllOrigins();
         });
 
+        // Endpoint kiểm tra sức khỏe server (dùng bởi start_demo.ps1 và kiểm thử).
         app.get("/api/health", ctx ->
                 ctx.status(200)
                         .contentType(JSON_CONTENT_TYPE)
                         .result(GSON.toJson(Collections.singletonMap("status", "ok")))
         );
 
+        // 5 endpoint GET đọc trực tiếp các tệp JSON kết quả thực nghiệm Hadoop trong output/web-data/.
         app.get("/api/overview", ctx -> serveJsonFile(ctx, resolvedDir.resolve("summary.json")));
         app.get("/api/k-sweep", ctx -> serveJsonFile(ctx, resolvedDir.resolve("k_sweep.json")));
         app.get("/api/clusters", ctx -> serveJsonFile(ctx, resolvedDir.resolve("clusters.json")));
         app.get("/api/heatmap", ctx -> serveJsonFile(ctx, resolvedDir.resolve("heatmap.json")));
         app.get("/api/benchmarks", ctx -> serveJsonFile(ctx, resolvedDir.resolve("benchmarks.json")));
 
+        // Endpoint POST nhận tiêu đề + nội dung câu hỏi mới và gọi PredictorService phân loại trực tiếp.
         app.post("/api/predict", ctx -> handlePredict(ctx, predictor));
 
         return app;

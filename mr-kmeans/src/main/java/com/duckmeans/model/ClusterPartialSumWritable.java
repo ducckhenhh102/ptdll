@@ -14,6 +14,8 @@ import java.util.Objects;
  */
 public class ClusterPartialSumWritable implements Writable {
 
+    // Gói dữ liệu trung gian (Value) truyền qua pha Shuffle của MapReduce K-Means:
+    // count = số câu hỏi đã gom được trong cụm; sumVector = tổng vector của các câu đó (chưa chia trung bình).
     private long count;
     private SparseVectorWritable sumVector;
 
@@ -46,12 +48,14 @@ public class ClusterPartialSumWritable implements Writable {
         this.sumVector = sumVector != null ? sumVector : new SparseVectorWritable();
     }
 
+    // Ghi nhị phân ra luồng Shuffle: ghi số đếm bằng VLong rồi gọi tiếp hàm nén delta+VInt của sumVector.
     @Override
     public void write(DataOutput out) throws IOException {
         WritableUtils.writeVLong(out, count);
         sumVector.write(out);
     }
 
+    // Đọc ngược từ luồng Shuffle vào Reducer/Combiner.
     @Override
     public void readFields(DataInput in) throws IOException {
         long decodedCount = WritableUtils.readVLong(in);

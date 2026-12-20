@@ -19,6 +19,7 @@ public class KMeansBasicMapper extends Mapper<IntWritable, SparseVectorWritable,
     private final ClusterPartialSumWritable outPartial = new ClusterPartialSumWritable();
     private final double[] bestDistScratch = new double[1];
 
+    // setup() chạy 1 lần khi Mapper khởi tạo: nạp toàn bộ K tâm cụm vòng trước từ DistributedCache vào mảng 2D trong RAM.
     @Override
     protected void setup(Context context) throws IOException {
         Configuration conf = context.getConfiguration();
@@ -27,6 +28,8 @@ public class KMeansBasicMapper extends Mapper<IntWritable, SparseVectorWritable,
         this.centroids = CentroidIO.loadCentroidsFromContext(context, k, vocabSize);
     }
 
+    // Chế độ basic / combiner: mỗi câu hỏi tìm tâm gần nhất theo tích vô hướng cực đại (argmax x·c),
+    // cộng dồn khoảng cách cosine đầu vòng vào Counter SSE_SCALED rồi phát ngay (clusterId, count=1, vec) ra Map Output.
     @Override
     protected void map(IntWritable docId, SparseVectorWritable vec, Context context)
             throws IOException, InterruptedException {
@@ -36,6 +39,7 @@ public class KMeansBasicMapper extends Mapper<IntWritable, SparseVectorWritable,
         context.getCounter(KMeansCounters.DOCS_PROCESSED).increment(1L);
         context.getCounter(KMeansCounters.SSE_SCALED).increment(sseScaled);
 
+        // Chú ý: vẫn phát đủ N bản ghi (335.443 bản ghi/vòng) ra bộ đệm spill của Mapper.
         outClusterId.set(bestK);
         outPartial.set(1L, vec);
         context.write(outClusterId, outPartial);

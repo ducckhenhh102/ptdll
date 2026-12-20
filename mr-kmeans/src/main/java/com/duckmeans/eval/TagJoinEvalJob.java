@@ -37,6 +37,8 @@ import java.util.Set;
  */
 public final class TagJoinEvalJob {
 
+    // Tiền tố phân biệt nguồn dữ liệu trong Reduce-side Join (MultipleInputs):
+    // "C:" đánh dấu bản ghi đến từ kết quả gán cụm, "T:" đánh dấu bản ghi đến từ Tags.csv (Zero Tag Leakage).
     public static final String DOC_TAGS_SUBDIR = "doc_tags";
     private static final String PREFIX_CLUSTER = "C:";
     private static final String PREFIX_TAG = "T:";
@@ -54,6 +56,7 @@ public final class TagJoinEvalJob {
         return new Path(tagCountsOutDir, DOC_TAGS_SUBDIR);
     }
 
+    // Mapper nhánh 1: đọc kết quả gán cụm (docId\tclusterId\tcosineSim) và phát (docId, "C:<clusterId>").
     public static final class AssignMapper extends Mapper<LongWritable, Text, LongWritable, Text> {
 
         private final LongWritable docIdOut = new LongWritable();
@@ -82,6 +85,7 @@ public final class TagJoinEvalJob {
         }
     }
 
+    // Mapper nhánh 2: đọc tệp Tags.csv hậu kiểm (Id,Tag) và phát (docId, "T:<tag>").
     public static final class TagCsvMapper extends Mapper<LongWritable, Text, LongWritable, Text> {
 
         private final LongWritable docIdOut = new LongWritable();
@@ -132,6 +136,7 @@ public final class TagJoinEvalJob {
         }
     }
 
+    // Reducer nối 2 nhánh theo chung khóa docId: ghép 1 mã cụm ("C:") với toàn bộ tập thẻ ("T:") của câu hỏi đó.
     public static final class JoinReducer extends Reducer<LongWritable, Text, NullWritable, Text> {
 
         private final Text lineOut = new Text();

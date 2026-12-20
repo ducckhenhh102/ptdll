@@ -57,6 +57,8 @@ public final class TfIdfVectorizeJob {
         }
     }
 
+    // Job Map-only (0 Reducer): mỗi Mapper nạp sẵn từ điển vocab.tsv (15.000 từ) vào RAM qua DistributedCache,
+    // chuyển trực tiếp từng câu thành vector TF-IDF chuẩn L2 và ghi ra SequenceFile nhị phân cho K-Means.
     public static final class VectorizeMapper extends Mapper<LongWritable, Text, IntWritable, SparseVectorWritable> {
 
         private final Map<String, VocabEntry> vocab = new HashMap<>();
@@ -115,6 +117,7 @@ public final class TfIdfVectorizeJob {
                 if (tf <= 0) {
                     continue;
                 }
+                // Trọng số Sublinear TF-IDF: (1 + ln(tf)) * idf giúp giảm độ lấn át của các từ lặp lại quá nhiều lần.
                 double tfidf = (1.0 + Math.log(tf)) * vocabEntry.idf;
                 if (tfidf <= 0.0 || Double.isNaN(tfidf) || Double.isInfinite(tfidf)) {
                     continue;
@@ -129,6 +132,7 @@ public final class TfIdfVectorizeJob {
                 return;
             }
 
+            // Đóng gói thành SparseVectorWritable (tự sắp xếp indices tăng dần) và chuẩn hóa L2 về mặt cầu đơn vị.
             SparseVectorWritable vector = new SparseVectorWritable(
                     Arrays.copyOf(indices, count),
                     Arrays.copyOf(weights, count)

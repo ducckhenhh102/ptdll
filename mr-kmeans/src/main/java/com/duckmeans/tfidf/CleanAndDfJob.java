@@ -46,10 +46,13 @@ import java.util.Set;
  */
 public final class CleanAndDfJob {
 
+    // Ngưỡng lọc từ điển TF-IDF: loại bỏ từ quá phổ biến xuất hiện ở >50% tổng số câu (MAX_DF_RATIO),
+    // và phân bổ 75% từ điển cho Unigram (từ đơn) + 25% cho Bigram (cụm 2 từ liên tiếp).
     public static final String DOCS_OUTPUT_NAME = "docs";
     public static final double MAX_DF_RATIO = 0.5;
     public static final double UNIGRAM_QUOTA_RATIO = 0.75;
 
+    // Áp dụng In-Mapper Combining ngay cả ở bước đếm DF: gom DF cục bộ trong RAM, chỉ flush khi vượt 200.000 từ.
     private static final int IN_MAPPER_DF_FLUSH_LIMIT = 200_000;
 
     private static final Set<String> SPECIAL_UNIGRAMS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
@@ -113,6 +116,7 @@ public final class CleanAndDfJob {
                 return;
             }
 
+            // Gọi TextPreprocessor tách từ (Title x2 + Body <= 200 token); bỏ qua câu quá ngắn/rỗng.
             Map<String, Integer> tfMap = TextPreprocessor.extractTermFrequencies(cols[3], cols[4]);
             if (tfMap.isEmpty()) {
                 context.getCounter(Counters.SKIPPED_SHORT_DOCS).increment(1L);
@@ -121,6 +125,8 @@ public final class CleanAndDfJob {
 
             context.getCounter(Counters.VALID_DOCS).increment(1L);
 
+            // Ghi dòng tài liệu đã làm sạch (docId\tterm:tf,...) ra nhánh MultipleOutputs "docs"
+            // đồng thời tăng bộ đếm DF cục bộ (mỗi từ xuất hiện trong tài liệu này được +1 DF).
             lineBuilder.setLength(0);
             lineBuilder.append(docIdStr).append('\t');
             boolean first = true;

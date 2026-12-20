@@ -21,6 +21,9 @@ public class KMeansReducer extends Reducer<IntWritable, ClusterPartialSumWritabl
         this.sumBuffer = CentroidIO.allocateSumBuffer(context.getConfiguration());
     }
 
+    // Reducer cập nhật tâm cụm mới cho Spherical K-Means:
+    // 1) Cộng mọi tổng cục bộ (từ tất cả Mapper/Combiner) cùng clusterId vào sumBuffer.
+    // 2) Chia cho totalCount để lấy vector trung bình, sau đó chuẩn hóa L2 về lại siêu cầu đơn vị (||c||_2 = 1).
     @Override
     protected void reduce(IntWritable clusterId, Iterable<ClusterPartialSumWritable> values, Context context)
             throws IOException, InterruptedException {
@@ -38,6 +41,7 @@ public class KMeansReducer extends Reducer<IntWritable, ClusterPartialSumWritabl
             return;
         }
 
+        // Xuất dạng văn bản thưa: clusterId\tidx1:val1,idx2:val2,...
         outText.set(CentroidIO.formatDenseVector(sumBuffer));
         context.write(clusterId, outText);
     }

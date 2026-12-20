@@ -32,6 +32,8 @@ public final class PredictorService {
     private final List<CentroidCluster> centroids;
     private final Map<Integer, ClusterMeta> clusterMetaMap;
 
+    // Khởi tạo tầng suy luận trực tuyến (online inference): nạp 1 lần vào RAM 3 tệp kết quả từ Hadoop
+    // (vocab.tsv, centroids_final.tsv, clusters.json) để dự đoán câu hỏi mới trong vài mili-giây mà không cần chạy lại YARN.
     public PredictorService(Path dataDir) throws IOException {
         Objects.requireNonNull(dataDir, "dataDir must not be null");
         Path vocabFile = dataDir.resolve("vocab.tsv");
@@ -54,6 +56,7 @@ public final class PredictorService {
         String safeTitle = title == null ? "" : title;
         String safeBody = body == null ? "" : body;
 
+        // Bước 1: Dùng lại ĐÚNG TextPreprocessor của Hadoop (Title x2 + Body <= 200 token + 14 thuật ngữ đặc biệt).
         Map<String, Integer> termFreqs = TextPreprocessor.extractTermFrequencies(safeTitle, safeBody);
         if (termFreqs.isEmpty()) {
             return PredictResponse.noMatch(
@@ -63,6 +66,7 @@ public final class PredictorService {
             );
         }
 
+        // Bước 2: Tra từ điển vocab.tsv và tính trọng số Sublinear TF-IDF = (1 + ln(tf)) * idf.
         List<WeightedTerm> matched = new ArrayList<>();
         double sumSq = 0.0;
         for (Map.Entry<String, Integer> entry : termFreqs.entrySet()) {
@@ -93,6 +97,7 @@ public final class PredictorService {
             return PredictResponse.noMatch("Mô hình chưa có tâm cụm nào được nạp.");
         }
 
+        // Bước 3: Chuẩn hóa L2 vector câu hỏi (chia cho căn tổng bình phương) rồi tính độ tương đồng Cosine với cả K tâm cụm.
         double norm = Math.sqrt(sumSq);
         List<MatchedKeyword> normalizedKeywords = new ArrayList<>(matched.size());
         for (WeightedTerm wt : matched) {
@@ -146,6 +151,7 @@ public final class PredictorService {
                 normalizedKeywords.subList(0, Math.min(TOP_KEYWORDS_LIMIT, normalizedKeywords.size()))
         );
 
+        // Bước 4: Lấy cụm có điểm Cosine cao nhất kèm 3 câu hỏi đại diện đầu tiên của cụm đó (từ clusters.json).
         ClusterScore winner = topClusters.get(0);
         ClusterMeta winnerMeta = clusterMetaMap.get(winner.clusterId);
         List<SimilarQuestion> similarQuestions = Collections.emptyList();

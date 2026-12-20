@@ -222,6 +222,7 @@ public final class KMeansDriver {
         double finalMaxShift = 0.0;
         int iterationsRun = 0;
 
+        // Vòng lặp K-Means trên YARN: mỗi vòng lặp nộp 1 MapReduce Job độc lập đọc lại cùng SequenceFile vectorsDir.
         for (int iter = 1; iter <= maxIter; iter++) {
             Path prevCentroidsFile = new Path(runDir, "centroids/iter_" + (iter - 1) + "/centroids.tsv");
             Path qualifiedPrev = fs.makeQualified(prevCentroidsFile);
@@ -238,6 +239,7 @@ public final class KMeansDriver {
 
             Job job = Job.getInstance(jobConf, "KMeans-" + normalizedMode + "-iter-" + iter);
             job.setJarByClass(KMeansDriver.class);
+            // Phát tán tệp tâm cụm vòng (iter-1) tới ổ cục bộ mọi Mapper qua Hadoop DistributedCache.
             job.addCacheFile(qualifiedPrev.toUri());
 
             job.setInputFormatClass(SequenceFileInputFormat.class);
@@ -266,6 +268,7 @@ public final class KMeansDriver {
             mergeReducerOutput(mrOutDir, conf, newCentroids, seen, k, vocabSize);
             fs.delete(mrOutDir, true);
 
+            // Cơ chế chống cụm rỗng: nếu cụm c không có câu hỏi nào được gán ở vòng này, giữ lại tâm chuẩn L2 của vòng trước.
             int emptyClusters = 0;
             for (int c = 0; c < k; c++) {
                 if (!seen[c]) {
@@ -277,6 +280,7 @@ public final class KMeansDriver {
             Path iterCentroidsFile = new Path(runDir, "centroids/iter_" + iter + "/centroids.tsv");
             CentroidIO.writeCentroidsDense(iterCentroidsFile, conf, newCentroids);
 
+            // Kiểm tra độ dịch chuyển tâm cụm lớn nhất (maxShift = max d_cos(c_mới, c_cũ)) để xét điều kiện hội tụ.
             double maxShift = 0.0;
             for (int c = 0; c < k; c++) {
                 double shift = CentroidIO.cosineDistance(newCentroids[c], prevCentroids[c]);
@@ -285,6 +289,7 @@ public final class KMeansDriver {
                 }
             }
 
+            // Đọc bộ đếm thực tế của Hadoop (TaskCounter) để lập bảng đối chiếu 3 chiến lược Shuffle (basic / combiner / inmapper).
             Counters counters = job.getCounters();
             double sse = counters.findCounter(KMeansCounters.SSE_SCALED).getValue() / 1_000_000.0;
             long mapInputRecords = counters.findCounter(TaskCounter.MAP_INPUT_RECORDS).getValue();
@@ -332,6 +337,7 @@ public final class KMeansDriver {
         return new KMeansRunResult(finalCentroidsFile, iterationsRun, converged, finalMaxShift, metricsList);
     }
 
+    // Chuyển đổi 3 kiến trúc pha Shuffle trên cùng 1 khung Driver & Reducer để thí nghiệm đối chứng công bằng.
     private static void configureMode(Job job, String mode) {
         switch (mode) {
             case "basic":
