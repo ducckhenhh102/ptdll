@@ -4,6 +4,8 @@ import com.duckmeans.cli.PipelineMain;
 import com.duckmeans.eval.MetricsExporter;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import org.apache.poi.xslf.usermodel.XMLSlideShow;
+import org.apache.poi.xslf.usermodel.XSLFSlide;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.apache.poi.xwpf.usermodel.XWPFTable;
@@ -213,6 +215,27 @@ class ReportGeneratorTest {
         try (InputStream in = Files.newInputStream(outDocx);
              XWPFDocument doc = new XWPFDocument(in)) {
             assertTrue(doc.getAllPictures().size() >= 5);
+        }
+
+        Path outPptx = tempDir.resolve("cli-slides.pptx");
+        PipelineMain.main(new String[]{
+                "slides",
+                "--web-data-dir", webDataDir.toString(),
+                "--charts-dir", chartsDir.toString(),
+                "--screenshots-dir", screenshotsDir.toString(),
+                "--out", outPptx.toString()
+        });
+        assertTrue(Files.isRegularFile(outPptx));
+        try (InputStream in = Files.newInputStream(outPptx);
+             XMLSlideShow ppt = new XMLSlideShow(in)) {
+            assertEquals(13, ppt.getSlides().size(), "Expected 13 defense slides");
+            assertEquals(960, ppt.getPageSize().width);
+            assertEquals(540, ppt.getPageSize().height);
+            assertTrue(ppt.getPictureData().size() >= 9,
+                    "Expected at least 9 embedded PNG charts/diagrams in slides");
+            for (XSLFSlide s : ppt.getSlides()) {
+                assertNotNull(s.getNotes(), "Every slide must have Presenter View speaker notes");
+            }
         }
     }
 

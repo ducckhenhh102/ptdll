@@ -9,6 +9,7 @@ import com.duckmeans.kmeans.KMeansDriver;
 import com.duckmeans.prep.PrepareDataTool;
 import com.duckmeans.report.ChartExporter;
 import com.duckmeans.report.DocxReportGenerator;
+import com.duckmeans.report.PptxSlideGenerator;
 import com.duckmeans.tfidf.CleanAndDfJob;
 import com.duckmeans.tfidf.TfIdfVectorizeJob;
 import com.google.gson.Gson;
@@ -67,6 +68,9 @@ public final class PipelineMain {
                 break;
             case "report":
                 runReport(subArgs);
+                break;
+            case "slides":
+                runSlides(subArgs);
                 break;
             case "tfidf":
             case "init":
@@ -863,6 +867,40 @@ public final class PipelineMain {
         System.out.println("Generated Word report at " + outDocx);
     }
 
+    private static void runSlides(String[] args) throws IOException {
+        String webDataDir = "output/web-data";
+        String chartsDir = "output/charts";
+        String screenshotsDir = "output/screenshots";
+        String outPptx = "docs/report/Slide_BigData_MapReduce_KMeans_Java.pptx";
+
+        for (int i = 0; i < args.length; i++) {
+            switch (args[i]) {
+                case "--web-data-dir":
+                    webDataDir = requireValue(args, ++i, "--web-data-dir");
+                    break;
+                case "--charts-dir":
+                    chartsDir = requireValue(args, ++i, "--charts-dir");
+                    break;
+                case "--screenshots-dir":
+                    screenshotsDir = requireValue(args, ++i, "--screenshots-dir");
+                    break;
+                case "--out":
+                    outPptx = requireValue(args, ++i, "--out");
+                    break;
+                default:
+                    throw new IllegalArgumentException("Unknown slides argument: " + args[i]);
+            }
+        }
+
+        PptxSlideGenerator.generate(
+                Paths.get(webDataDir),
+                Paths.get(chartsDir),
+                Paths.get(screenshotsDir),
+                Paths.get(outPptx)
+        );
+        System.out.println("Generated PowerPoint slides at " + outPptx);
+    }
+
     private static boolean hasHelpFlag(String[] args) {
         for (String a : args) {
             if ("--help".equals(a) || "-h".equals(a)) {
@@ -899,5 +937,6 @@ public final class PipelineMain {
         System.out.println("  phase2-export  Aggregate Phase 2 Shuffle & Init benchmarks into benchmarks.json");
         System.out.println("  charts         Generate 9 high-DPI PNG charts & diagrams from output/web-data/*.json");
         System.out.println("  report         Generate Bao_cao_BigData_MapReduce_KMeans_Java.docx");
+        System.out.println("  slides         Generate Slide_BigData_MapReduce_KMeans_Java.pptx");
     }
 }
