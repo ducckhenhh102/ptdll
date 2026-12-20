@@ -453,7 +453,7 @@ public final class DocxReportGenerator {
 
         // 1. Lời cam đoan
         addFrontHeadingIncludedInToc(doc, "LỜI CAM ĐOAN");
-        addBody(doc, "Tôi tên là Nguyễn Quang Đức (Thành viên 4 — TV4), cam đoan toàn bộ nội dung báo cáo đồ án môn học Phân tích Dữ liệu lớn (Big Data) với đề tài “Áp dụng mô hình MapReduce vào thuật toán K-means để phân cụm chủ đề các câu hỏi lập trình” và hệ thống mã nguồn đi kèm (DuckMeans) là kết quả nghiên cứu, thiết kế, cài đặt và thực nghiệm độc lập của cá nhân tôi.");
+        addBody(doc, "Tôi tên là Nguyễn Quang Đức (Thành viên 4 — TV4), cam đoan toàn bộ nội dung báo cáo đồ án môn học Phân tích Dữ liệu lớn (Big Data) với đề tài “Áp dụng mô hình MapReduce vào thuật toán K-means để phân cụm chủ đề các câu hỏi lập trình” và hệ thống mã nguồn đi kèm (MR-KMeans) là kết quả nghiên cứu, thiết kế, cài đặt và thực nghiệm độc lập của cá nhân tôi.");
         addBody(doc, "Tôi khẳng định đã tuân thủ nghiêm ngặt bốn nguyên tắc liêm chính học thuật của đồ án:");
         addBullet(doc, "Xây dựng kho lưu trữ mã nguồn độc lập (https://github.com/ducckhenhh102/ptdll) theo kiến trúc Hadoop MapReduce thuần Java 8 và Web Demo Javalin 4.6.8, không sao chép mã nguồn, cấu hình hay lời văn báo cáo từ bất kỳ thành viên nào khác.");
         addBullet(doc, String.format(Locale.ROOT,
@@ -577,7 +577,7 @@ public final class DocxReportGenerator {
 
         entries.add(new TocEntry(1, "TÀI LIỆU THAM KHẢO"));
         entries.add(new TocEntry(1, "PHỤ LỤC: HƯỚNG DẪN TÁI LẬP THỰC NGHIỆM VÀ KỊCH BẢN DEMO"));
-        entries.add(new TocEntry(2, "Phụ lục A: Cấu trúc kho mã nguồn độc lập (DuckMeans)"));
+        entries.add(new TocEntry(2, "Phụ lục A: Cấu trúc kho mã nguồn độc lập (MR-KMeans)"));
         entries.add(new TocEntry(2, "Phụ lục B: Lệnh tái lập toàn bộ quá trình biên dịch, thực nghiệm và xuất báo cáo"));
         entries.add(new TocEntry(2, "Phụ lục C: Kịch bản trình diễn bảo vệ đồ án (7 phút)"));
         return entries;
@@ -761,7 +761,7 @@ public final class DocxReportGenerator {
 
         addH2(doc, "1.2. Mục tiêu của đề tài");
         addBody(doc, String.format(Locale.ROOT,
-                "Đề tài hướng đến xây dựng hoàn chỉnh một hệ thống phân cụm chủ đề câu hỏi lập trình độc lập bằng ngôn ngữ Java (mang tên DuckMeans), vận hành thực tế trên Apache Hadoop 3.3.6 với %s giai đoạn %s (seed = %d, từ điển V = %,d thuật ngữ Unigram + Bigram, số cụm lựa chọn K* = %d). Bốn mục tiêu cụ thể bao gồm:",
+                "Đề tài hướng đến xây dựng hoàn chỉnh một hệ thống phân cụm chủ đề câu hỏi lập trình độc lập bằng ngôn ngữ Java (mang tên MR-KMeans), vận hành thực tế trên Apache Hadoop 3.3.6 với %s giai đoạn %s (seed = %d, từ điển V = %,d thuật ngữ Unigram + Bigram, số cụm lựa chọn K* = %d). Bốn mục tiêu cụ thể bao gồm:",
                 datasetLabelShort(sampleSize), yearRange, seed, vocabSize, kSelected));
         addBullet(doc, "Mục tiêu 1 — Thuần thục cài đặt MapReduce Java ở mức kiến trúc hệ thống: Tự xây dựng toàn bộ đường ống xử lý từ làm sạch văn bản, đếm DF, tính Sublinear TF-IDF L2, khởi tạo tâm cụm, chạy lặp K-Means cho tới nối hậu kiểm bằng Hadoop MapReduce API thuần Java (org.apache.hadoop.mapreduce), kết hợp Custom Writable (VInt delta-encoding), SequenceFile nhị phân và DistributedCache.");
         addBullet(doc, "Mục tiêu 2 — Chứng minh định lượng hiệu quả tối ưu pha Shuffle: Thiết kế và đối chiếu trực tiếp 3 chiến lược MapReduce (No-Combiner, Standard Combiner và In-Mapper Combining) thông qua bộ đếm TaskCounter thực tế của Hadoop (Map Output Records, Map Output Bytes, Reduce Shuffle Bytes và thời gian thực thi), đồng thời kiểm chứng tính bất biến toán học của tâm cụm hội tụ trong ngưỡng sai số dấu phẩy động IEEE-754.");
@@ -793,7 +793,7 @@ public final class DocxReportGenerator {
                 ? "Toàn bộ 335.535 câu hỏi hợp lệ 2013–2016 (Score ≥ 1, ClosedDate = NA, seed = 2026) + kịch bản Live Demo 5k"
                 : String.format(Locale.ROOT, "Stratified Sampling đều 4 năm 2013–2016 (%,d câu, Score ≥ 1, seed = 2026) + Live Demo 5k", sampleSize);
         addStyledTable(doc,
-                Arrays.asList("Tiêu chí kỹ thuật", "Hướng tham chiếu (TV1)", "Hướng triển khai độc lập của TV4 (DuckMeans)"),
+                Arrays.asList("Tiêu chí kỹ thuật", "Hướng tham chiếu (TV1)", "Hướng triển khai độc lập của TV4 (MR-KMeans)"),
                 Arrays.asList(
                         Arrays.asList("Ngôn ngữ & API MapReduce", "Hadoop Streaming (Python) + đối chứng Spark MLlib", "100% Hadoop MapReduce thuần Java 8 (org.apache.hadoop.mapreduce)"),
                         Arrays.asList("Định dạng dữ liệu trung gian", "Parquet + TSV văn bản thưa", "Custom SparseVectorWritable (VInt delta-encoding) + SequenceFile nhị phân"),
@@ -806,7 +806,7 @@ public final class DocxReportGenerator {
                 new int[]{2200, 2800, 4029});
 
         addH2(doc, "1.5. Bố cục báo cáo");
-        addBody(doc, "Báo cáo được tổ chức thành 5 chương chặt chẽ theo trình tự từ nền tảng lý thuyết đến khảo sát dữ liệu, thiết kế kiến trúc, cài đặt thực nghiệm và kết luận: Chương 1 trình bày tổng quan, mục tiêu, phạm vi và điểm khác biệt của đồ án; Chương 2 hệ thống hóa cơ sở lý thuyết về Apache Hadoop 3.3.6 (HDFS/YARN), cơ chế nội bộ pha Shuffle trong MapReduce và 3 chế độ tối ưu cho K-Means, biểu diễn Sublinear TF-IDF L2, thuật toán Spherical K-Means++ và 7 độ đo đánh giá; Chương 3 trình bày kết quả phân tích EDA trên 1,26 triệu câu hỏi gốc StackSample và thiết kế chi tiết 6 giai đoạn hệ thống DuckMeans; Chương 4 báo cáo hạ tầng triển khai, kiểm thử tự động và phân tích sâu kết quả 4 thí nghiệm định lượng/định tính kèm minh chứng giao diện thực tế; Chương 5 tổng kết trung thực kết quả đạt được, phân tích 4 hạn chế hiện hữu và đề xuất 4 hướng phát triển tiếp theo.");
+        addBody(doc, "Báo cáo được tổ chức thành 5 chương chặt chẽ theo trình tự từ nền tảng lý thuyết đến khảo sát dữ liệu, thiết kế kiến trúc, cài đặt thực nghiệm và kết luận: Chương 1 trình bày tổng quan, mục tiêu, phạm vi và điểm khác biệt của đồ án; Chương 2 hệ thống hóa cơ sở lý thuyết về Apache Hadoop 3.3.6 (HDFS/YARN), cơ chế nội bộ pha Shuffle trong MapReduce và 3 chế độ tối ưu cho K-Means, biểu diễn Sublinear TF-IDF L2, thuật toán Spherical K-Means++ và 7 độ đo đánh giá; Chương 3 trình bày kết quả phân tích EDA trên 1,26 triệu câu hỏi gốc StackSample và thiết kế chi tiết 6 giai đoạn hệ thống MR-KMeans; Chương 4 báo cáo hạ tầng triển khai, kiểm thử tự động và phân tích sâu kết quả 4 thí nghiệm định lượng/định tính kèm minh chứng giao diện thực tế; Chương 5 tổng kết trung thực kết quả đạt được, phân tích 4 hạn chế hiện hữu và đề xuất 4 hướng phát triển tiếp theo.");
     }
 
     // ==================== CHAPTER 2 ====================
@@ -822,7 +822,7 @@ public final class DocxReportGenerator {
         addH2(doc, "2.1. Hệ sinh thái Apache Hadoop 3.3.6 (HDFS và YARN)");
         addH3(doc, "2.1.1. Kiến trúc lưu trữ phân tán HDFS");
         addBody(doc, "HDFS (Hadoop Distributed File System) là hệ thống tệp phân tán thiết kế theo kiến trúc chủ–tớ (Master–Worker) nhằm lưu trữ tin cậy các tệp dữ liệu lớn với mô hình ghi một lần, đọc nhiều lần (Write-Once, Read-Many) và tối ưu thông lượng đọc tuần tự trên cụm máy chủ phổ thông (White, 2015). Hai thành phần nòng cốt của HDFS gồm:");
-        addBullet(doc, "NameNode (nút chủ): Lưu giữ toàn bộ cây thư mục không gian tên (namespace), siêu dữ liệu (metadata), quyền truy cập và bảng ánh xạ từ tên tệp sang danh sách các khối dữ liệu (block) nằm trên từng DataNode trực tiếp trong RAM (kết hợp EditLog và FsImage trên đĩa để phục hồi sau khởi động lại). Trong hệ thống DuckMeans, toàn bộ dữ liệu được tổ chức khoa học dưới nhánh /duckmeans/ trên NameNode (cổng RPC nội bộ 9000, Web UI giám sát 9870).");
+        addBullet(doc, "NameNode (nút chủ): Lưu giữ toàn bộ cây thư mục không gian tên (namespace), siêu dữ liệu (metadata), quyền truy cập và bảng ánh xạ từ tên tệp sang danh sách các khối dữ liệu (block) nằm trên từng DataNode trực tiếp trong RAM (kết hợp EditLog và FsImage trên đĩa để phục hồi sau khởi động lại). Trong hệ thống MR-KMeans, toàn bộ dữ liệu được tổ chức khoa học dưới nhánh /duckmeans/ trên NameNode (cổng RPC nội bộ 9000, Web UI giám sát 9870).");
         addBullet(doc, "DataNode (nút thợ): Lưu trữ vật lý các khối dữ liệu (kích thước block mặc định 128 MB) dưới dạng tệp hệ điều hành cục bộ, định kỳ gửi tín hiệu Heartbeat (mỗi 3 giây) và báo cáo danh sách khối (Block Report) về NameNode. Khi tệp questions.tsv đạt kích thước ~546 MB (với 335.535 câu hỏi), HDFS tự động phân mảnh thành nhiều khối 128 MB giúp các tác vụ Map đọc song song theo nguyên tắc tính địa phương dữ liệu (Data Locality). Trên cụm thực nghiệm 1 nút Docker, hệ số nhân bản dfs.replication được cấu hình bằng 1 nhằm tối ưu dung lượng đĩa cục bộ.");
 
         addH3(doc, "2.1.2. Kiến trúc quản lý tài nguyên YARN và vòng đời Job MapReduce");
@@ -1742,7 +1742,7 @@ public final class DocxReportGenerator {
             }
         }
 
-        addH2(doc, "Phụ lục A: Cấu trúc kho mã nguồn độc lập (DuckMeans)");
+        addH2(doc, "Phụ lục A: Cấu trúc kho mã nguồn độc lập (MR-KMeans)");
         addCodeBox(doc, "Cấu trúc dự án đa module Maven (https://github.com/ducckhenhh102/ptdll)",
                 Arrays.asList(
                         "d:/bigdata/",

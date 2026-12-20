@@ -13,7 +13,7 @@
     <artifactId>web-demo</artifactId>
     <packaging>jar</packaging>
 
-    <name>DuckMeans Web Demo</name>
+    <name>MR-KMeans Web Demo</name>
 
     <dependencies>
         <dependency>

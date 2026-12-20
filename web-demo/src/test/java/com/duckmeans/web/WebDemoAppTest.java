@@ -58,7 +58,7 @@ class WebDemoAppTest {
     void shouldServeAllDashboardJsonEndpointsAndStaticIndex() throws Exception {
         HttpResult indexResp = get("/");
         assertEquals(200, indexResp.status);
-        assertTrue(indexResp.body.contains("DuckMeans"));
+        assertTrue(indexResp.body.contains("MR-KMeans"));
 
         HttpResult overviewResp = get("/api/overview");
         assertEquals(200, overviewResp.status);

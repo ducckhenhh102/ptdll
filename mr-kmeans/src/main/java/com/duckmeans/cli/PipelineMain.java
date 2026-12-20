@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Unified CLI entrypoint for the DuckMeans Hadoop MapReduce pipeline,
+ * Unified CLI entrypoint for the MR-KMeans Hadoop MapReduce pipeline,
  * benchmark aggregation, JFreeChart PNG export, and Apache POI Word report generation.
  */
 public final class PipelineMain {
@@ -886,7 +886,7 @@ public final class PipelineMain {
     }
 
     private static void printHelp() {
-        System.out.println("DuckMeans MapReduce K-Means++ CLI (com.duckmeans.cli.PipelineMain)");
+        System.out.println("MR-KMeans MapReduce K-Means++ CLI (com.duckmeans.cli.PipelineMain)");
         System.out.println("Usage: <subcommand> [options]");
         System.out.println();
         System.out.println("Subcommands:");

@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Javalin 4.6.8 HTTP server serving the DuckMeans Vietnamese visualization dashboard
+ * Javalin 4.6.8 HTTP server serving the MR-KMeans Vietnamese visualization dashboard
  * and live TF-IDF question predictor API.
  */
 public final class WebDemoApp {

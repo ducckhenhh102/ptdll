@@ -9,7 +9,7 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
 
-    <name>DuckMeans Parent</name>
+    <name>MR-KMeans Parent</name>
     <description>Java Hadoop MapReduce Spherical K-Means++ Topic Clustering for StackSample</description>
 
     <modules>

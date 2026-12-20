@@ -13,7 +13,7 @@
     <artifactId>mr-kmeans</artifactId>
     <packaging>jar</packaging>
 
-    <name>DuckMeans MapReduce K-Means++</name>
+    <name>MR-KMeans MapReduce K-Means++</name>
 
     <dependencies>
         <dependency>
