@@ -158,6 +158,10 @@ class ReportGeneratorTest {
             assertFalse(fullText.contains("cận dưới O(S · K)"), "Must not use O(...) as lower bound");
             assertFalse(fullText.contains("tf_{t,d}"), "Inline math subscripts must be rendered via Word subscript runs");
             assertFalse(fullText.contains("Δ_max^(t)"), "Inline math superscripts must be rendered via Word superscript runs");
+            assertTrue(fullText.contains("25 byte"), "Minh họa 3.1 must report exact 25-byte VInt+float layout");
+            assertFalse(fullText.contains("Tổng 23 byte"), "Obsolete 23-byte example must be removed");
+            assertFalse(fullText.contains("giữ toàn bộ thẻ khi xây dựng Heatmap"),
+                    "Must accurately describe 12-column Top-12 Heatmap");
             assertTrue(bodyXml.contains("oMathPara"),
                     "Missing native Word OMML equations in Chapter 2");
         }

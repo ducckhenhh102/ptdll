@@ -884,7 +884,7 @@ public final class DocxReportGenerator {
                 + " bản ghi vector thưa bị tuần tự hóa ra Map Output và đẩy qua pha Shuffle tới Reducer, khớp với số liệu đo thực tế ở Bảng 4.4.");
 
         addH3(doc, "2.2.3. Bộ gom cục bộ chuẩn (Standard Combiner / combiner)");
-        addBody(doc, "Cơ chế Combiner chuẩn (KMeansCombiner) hoạt động như một mini-Reducer cục bộ trên nút Mapper trong pha spill/merge trước khi truyền dữ liệu qua mạng [4]. Nhờ tính chất kết hợp và giao hoán của phép cộng vector và phép đếm (count₁ + count₂, sum₁ + sum₂), KMeansCombiner nén các bản ghi cùng khóa clusterId thành một đối tượng ClusterPartialSumWritable duy nhất trên mỗi phân mảnh. Cách này giảm mạnh Reduce Shuffle Bytes, nhưng Mapper vẫn phải phát toàn bộ N bản ghi trung gian vào bộ đệm sắp xếp (Map Output Records và Map Output Bytes giữ nguyên như basic).");
+        addBody(doc, "Cơ chế Combiner chuẩn (KMeansCombiner) hoạt động như một mini-Reducer cục bộ trên nút Mapper trong pha ghi tràn (spill) và gộp (merge) trước khi truyền dữ liệu qua mạng [4], [5]. Nhờ tính chất kết hợp và giao hoán của phép cộng vector và phép đếm (count₁ + count₂, sum₁ + sum₂), KMeansCombiner có thể cộng gộp các bản ghi cùng khóa clusterId. Tuy nhiên, cơ chế ghi tràn và gộp của Hadoop cho phép một tác vụ Map ghi nhiều đợt dữ liệu, nên số bản ghi đầu ra của Combiner phụ thuộc vào quá trình ghi tràn và gộp chứ không bị chặn cứng theo thiết kế ở mức K bản ghi như In-Mapper Combining. Trong thí nghiệm này, Standard Combiner giảm 6.708.860 bản ghi đầu vào xuống 1.200 bản ghi sau khi gộp, nhưng Mapper vẫn phải phát toàn bộ N bản ghi trung gian vào bộ đệm sắp xếp (Map Output Records và Map Output Bytes giữ nguyên như basic).");
 
         addH3(doc, "2.2.4. Tích lũy ngay trong Mapper (In-Mapper Combining / inmapper)");
         addBody(doc, "Mẫu thiết kế In-Mapper Combining [6] loại bỏ bước phát và sắp xếp N bản ghi trung gian bằng cách tích lũy ngay trong RAM của từng MapTask. Vì K (8–15) và V (15.000) đều nhỏ và biết trước, mảng tích lũy double[K][V] cùng mảng đếm long[K] chỉ tốn khoảng "
@@ -898,7 +898,7 @@ public final class DocxReportGenerator {
                 Arrays.asList(
                         Arrays.asList("Số bản ghi Map Output", "N (mọi vector đầu vào)", "N (trước khi Combine)", "≤ S × K (tối đa K / InputSplit)"),
                         Arrays.asList("Chi phí tuần tự hóa & sắp xếp Map", "O(N · L̄)", "O(N · L̄) + bước Combiner", "O(S × K × V_{nz})"),
-                        Arrays.asList("Lưu lượng Reduce Shuffle", "O(N · L̄)", "O(S × K × V_{nz})", "O(S × K × V_{nz})"),
+                        Arrays.asList("Lưu lượng Reduce Shuffle", "O(N · L̄)", "O(S × K × V_{nz}) (khi mỗi khóa được gộp thành một bản ghi trên mỗi tác vụ Map)", "O(S × K × V_{nz})"),
                         Arrays.asList("Bộ nhớ RAM phụ thêm trong Mapper", "O(K · V) cho centroids", "O(K · V) cho centroids", "O(2 · K · V) (~3,43 MiB với K=15)"),
                         Arrays.asList("Độ sai lệch tổng vector lý thuyết", "Chuẩn đối chiếu", "Tương đương trong sai số dấu phẩy động", "Tương đương trong sai số dấu phẩy động")
                 ),
@@ -1015,7 +1015,7 @@ public final class DocxReportGenerator {
                                 + ommlDelim("(", ")", ommlFrac(ommlSub(ommlRun("S"), ommlRun("i")) + ommlRun(" + ") + ommlSub(ommlRun("S"), ommlRun("j")), ommlSub(ommlRun("M"), ommlRun("i,j"))))));
 
         addH3(doc, "2.5.2. Nhóm chỉ số hậu kiểm ngoài (Zero Tag Leakage trên Single-Label Proxy)");
-        addBody(doc, "Vì câu hỏi Stack Overflow mang từ 1 đến 5 thẻ đa nhãn trong khi K-Means gán cứng một cụm duy nhất, hệ thống xây dựng tập đối chiếu đơn nhãn (Single-Label Proxy) ở bước hậu kiểm: chọn Top-12 thẻ phổ biến nhất của tập dữ liệu và lọc các câu hỏi mang đúng 1 thẻ trong Top-12 (các câu mang 0 thẻ hoặc ≥ 2 thẻ Top-12 vẫn được thống kê đầy đủ trong Heatmap và hồ sơ Top Tags của cụm). Các công thức Purity, NMI và V-Measure [7], [12] được định nghĩa như sau:");
+        addBody(doc, "Vì câu hỏi Stack Overflow mang từ 1 đến 5 thẻ đa nhãn trong khi K-Means gán cứng một cụm duy nhất, hệ thống phân tách rõ hai góc nhìn hậu kiểm theo nhóm 12 thẻ phổ biến nhất (Top-12): (i) ma trận Heatmap có 12 cột đếm từng lượt gắn thẻ thuộc Top-12 (một câu hỏi có từ 2 thẻ Top-12 trở lên đóng góp vào nhiều cột tương ứng, còn câu hỏi không mang thẻ nào trong Top-12 không đóng góp lượt đếm cho ô nào của Heatmap nhưng vẫn được thống kê trong hồ sơ Top Tags đầy đủ của cụm); và (ii) tập đối chiếu đơn nhãn (Single-Label Proxy) chỉ giữ các câu hỏi mang đúng 1 thẻ thuộc Top-12 để tính Purity, NMI, ARI và V-Measure [7], [12]:");
 
         // OMML Equation 2.7: Purity, NMI & V-Measure
         addOmmlEquation(doc,
@@ -1115,8 +1115,8 @@ public final class DocxReportGenerator {
         addBullet(doc, "Từ nhiễu diễn đàn Q&A và chênh lệch độ dài Title/Body: Các từ phổ biến trên diễn đàn (question, help, problem, error, code, using, thanks, please) được đưa vào danh sách stop words bổ sung. Đặc trưng đầu vào ghép Title (trọng số ×2) với tối đa 200 token đầu của Body, cân bằng tối đa 75% Unigram và tối thiểu 25% Bigram trong Top-15.000 từ điển theo DF.");
         addBullet(doc, "Bản chất đa nhãn: Trung bình mỗi câu hỏi mang " + fmtDec(avgTagsPerQ, 2) + " thẻ ("
                 + fmtInt(writtenTags) + " thẻ / " + fmtInt(sampleSize)
-                + " câu). Hệ thống giữ toàn bộ thẻ khi xây dựng Heatmap và đồng thời dùng tập Single-Label Proxy ("
-                + fmtInt(proxyDocs) + " câu) để tính các chỉ số ngoài đơn nhãn.");
+                + " câu). Hệ thống dùng ma trận Heatmap 12 cột đếm lượt gắn thẻ thuộc Top-12 (một câu hỏi có thể đóng góp vào nhiều cột, còn câu không mang thẻ Top-12 không đóng góp vào ô nào) song song với tập Single-Label Proxy ("
+                + fmtInt(proxyDocs) + " câu mang đúng 1 thẻ Top-12) để tính các chỉ số ngoài đơn nhãn.");
 
         addTableCaption(doc, "Bảng 3.3: Bảng ánh xạ bảo toàn 14 thuật ngữ lập trình chứa ký tự đặc biệt trong TextPreprocessor.");
         addStyledTable(doc,
@@ -1191,9 +1191,13 @@ public final class DocxReportGenerator {
         addCodeBox(doc, "Minh họa 3.1: Cấu trúc tuần tự hóa nhị phân của SparseVectorWritable & ClusterPartialSumWritable",
                 Arrays.asList(
                         "SparseVectorWritable { indices = [12, 45, 310, 1024], values = [0.60f, 0.50f, 0.45f, 0.43f] }",
-                        "  -> Ghi VInt(length = 4)",
-                        "  -> Ghi delta indices bằng VInt:  12 (1B),  45-12=33 (1B),  310-45=265 (2B),  1024-310=714 (2B)",
-                        "  -> Ghi mảng values (4 × 4B float = 16B)  ==>  Tổng 23 byte (thay vì 60.000 byte mảng đặc)",
+                        "  Thứ tự ghi trong SparseVectorWritable.write(DataOutput) (quy tắc VInt của Hadoop):",
+                        "    1) VInt(số phần tử = 4)                : 1 byte",
+                        "    2) Cặp 1: VInt(12 - 0 = 12)  + 0.60f   : 1 byte + 4 byte = 5 byte",
+                        "    3) Cặp 2: VInt(45 - 12 = 33) + 0.50f   : 1 byte + 4 byte = 5 byte",
+                        "    4) Cặp 3: VInt(310 - 45 = 265) + 0.45f : 3 byte + 4 byte = 7 byte  (VInt 265: 1B độ dài + 2B dữ liệu)",
+                        "    5) Cặp 4: VInt(1024 - 310 = 714)+0.43f : 3 byte + 4 byte = 7 byte  (VInt 714: 1B độ dài + 2B dữ liệu)",
+                        "  ==> Tổng riêng SparseVectorWritable trong ví dụ: 9 byte VInt + 16 byte float = 25 byte.",
                         "",
                         "ClusterPartialSumWritable { long count, SparseVectorWritable sumVector }",
                         "  -> Ghi VLong(count) + sumVector.write(out)  (dùng chung cho Basic, Combiner và In-Mapper)"
@@ -1507,7 +1511,7 @@ public final class DocxReportGenerator {
                             + " chưa đủ để kết luận phương pháp nào ổn định hơn hoặc xác định chắc chắn nguyên nhân chênh lệch. Ngoài ra, như đã nêu ở Mục 2.4, CentroidInitTool dùng trọng số bình phương khoảng cách cosine trên tập mẫu tối đa 10.000 vector — một biến thể có thể tăng xác suất chọn các điểm xa trung tâm so với trọng số tuyến tính theo d_{cos}. Để kiểm chứng giả thuyết về ảnh hưởng của điểm ngoại lai, cần phân tích trực tiếp các tâm khởi tạo.");
                     addBody(doc, "Lý do giữ cấu hình chính cho phần phân tích cụm và Web Demo: Dù với seed = " + seed
                             + " Random Init đạt Cosine Inertia thấp hơn đồng thời có Purity và NMI cao hơn biến thể K-Means++, nghiên cứu vẫn sử dụng biến thể K-Means++ cho phần phân tích "
-                            + kSelected + " cụm và Web Demo để giữ cùng cấu hình với thí nghiệm khảo sát K và so sánh các chiến lược Shuffle. Để đánh giá độ ổn định của hai phương pháp khởi tạo, cần lặp lại thí nghiệm với nhiều seed độc lập và so sánh giá trị trung bình cùng độ lệch chuẩn của các chỉ số.");
+                            + kSelected + " cụm và Web Demo để giữ cùng cấu hình với thí nghiệm khảo sát K và so sánh các chiến lược Shuffle.");
                 }
             }
         }
@@ -1592,23 +1596,25 @@ public final class DocxReportGenerator {
                 figIdx++;
             }
             if (full) {
-                addCodeBox(doc, "Minh họa 4.1: Log kiểm tra dung lượng HDFS, trạng thái cuối 180 ứng dụng YARN và kiểm tra lỗi OOM",
+                addCodeBox(doc, "Minh họa 4.1: Tổng hợp kết quả kiểm tra HDFS, YARN và log container",
                         Arrays.asList(
-                                "$ docker exec duckmeans-namenode hdfs dfsadmin -report",
+                                "# 1. Dung lượng HDFS và số block (docker exec duckmeans-namenode hdfs dfsadmin -report)",
                                 "  Live datanodes (1): Hostname: datanode",
                                 "  DFS Used: 2385715200 (2.22 GB) | Num of Blocks: 1524 | Missing blocks: 0 | Corrupt replicas: 0",
                                 "",
-                                "$ docker exec duckmeans-namenode hdfs dfs -du -h /duckmeans",
+                                "# 2. Phân bổ dung lượng nhánh /duckmeans (docker exec duckmeans-namenode hdfs dfs -du -h /duckmeans)",
                                 "  538.7 M  /duckmeans/raw     (questions.tsv: 521.12 MiB, tags.csv: 17.59 MiB)",
                                 "  414.4 M  /duckmeans/cleaned (docs: 315.8 M, df_tmp: 98.6 M) | 533.8 K  /duckmeans/vocab",
                                 "   62.6 M  /duckmeans/vectors (4 SequenceFile parts: part-m-00000..00003)",
                                 "    1.1 G  /duckmeans/runs    |  25.1 M  /duckmeans/live",
                                 "",
-                                "$ docker exec duckmeans-resourcemanager yarn application -list -appStates ALL",
+                                "# 3. Trạng thái cuối các ứng dụng YARN (docker exec duckmeans-resourcemanager yarn application -list -appStates ALL)",
                                 "  Total number of applications: 180  -->  Final-State breakdown: SUCCEEDED = 180, FAILED = 0, KILLED = 0",
                                 "",
-                                "$ docker logs duckmeans-nodemanager & duckmeans-resourcemanager (lọc OutOfMemoryError / Container killed)",
-                                "  NodeManager OOM/killed matches: 0 | ResourceManager OOM/FAILED matches: 0"
+                                "# 4. Hai lệnh PowerShell kiểm tra log container NodeManager và ResourceManager:",
+                                "  docker logs duckmeans-nodemanager 2>&1 | Select-String -Pattern 'OutOfMemoryError|Container killed'",
+                                "  docker logs duckmeans-resourcemanager 2>&1 | Select-String -Pattern 'OutOfMemoryError|FAILED'",
+                                "  --> Không tìm thấy các chuỗi trên trong log đã kiểm tra."
                         ));
             }
         }
@@ -1771,25 +1777,55 @@ public final class DocxReportGenerator {
                         + specialFound + " nằm trong nhóm từ khóa trọng số TF-IDF cao nhất của tâm cụm, cho thấy việc bảo toàn ký tự đặc biệt trước bước loại dấu câu giữ lại tín hiệu phân biệt ngôn ngữ.");
             }
 
-            List<String> multiExamples = new ArrayList<>();
+            java.util.Set<String> top12Set = new java.util.LinkedHashSet<>();
+            if (summary != null && summary.getTop12Tags() != null) {
+                top12Set.addAll(summary.getTop12Tags());
+            } else if (tags != null) {
+                top12Set.addAll(tags);
+            }
+
+            MetricsExporter.RepresentativeQuestion multiTop12Ex = null;
+            List<String> multiTop12Matched = null;
+            MetricsExporter.RepresentativeQuestion singleTop12MultiTagEx = null;
+            String singleTop12MatchedTag = null;
+
             for (MetricsExporter.ClusterProfile cp : clusters.getClusters()) {
                 if (cp.getRepresentativeQuestions() == null) continue;
                 for (MetricsExporter.RepresentativeQuestion rq : cp.getRepresentativeQuestions()) {
-                    if (rq.getTags() != null && rq.getTags().size() >= 3) {
-                        multiExamples.add("ID " + rq.getId() + " (“" + rq.getTitle() + "” tại C" + cp.getClusterId()
-                                + ", mang " + rq.getTags().size() + " thẻ [" + String.join(", ", rq.getTags()) + "])");
-                        break;
+                    if (rq.getTags() == null || rq.getTags().isEmpty()) continue;
+                    List<String> inTop12 = new ArrayList<>();
+                    for (String tg : rq.getTags()) {
+                        if (top12Set.contains(tg)) {
+                            inTop12.add(tg);
+                        }
+                    }
+                    if (multiTop12Ex == null && inTop12.size() >= 2) {
+                        multiTop12Ex = rq;
+                        multiTop12Matched = inTop12;
+                    } else if (singleTop12MultiTagEx == null && rq.getTags().size() >= 3 && inTop12.size() == 1) {
+                        singleTop12MultiTagEx = rq;
+                        singleTop12MatchedTag = inTop12.get(0);
                     }
                 }
-                if (multiExamples.size() >= 2) break;
             }
-            double purityVal = summary != null ? summary.getPurity() : 0.3997;
-            String exClause = !multiExamples.isEmpty()
-                    ? " — ví dụ " + String.join(" hay ", multiExamples)
-                    : "";
-            addBullet(doc, "Ảnh hưởng của bản chất đa nhãn: Nhiều câu hỏi mang đồng thời 3–5 thẻ giao thoa nhiều tầng công nghệ"
-                    + exClause + ". Do K-Means gán cứng mỗi câu hỏi vào một cụm duy nhất, các thẻ công nghệ dùng chung như javascript, html, css hay php phân tán trên nhiều cụm trong Hình 4.5 và là một nguyên nhân khiến chỉ số Purity đơn nhãn đạt mức "
-                    + fmtDec(purityVal, 4) + ".");
+
+            StringBuilder filterEx = new StringBuilder(
+                    "Phân biệt cách tính Heatmap và tập đơn nhãn (Single-Label Proxy): Heatmap đếm từng lượt gắn thẻ thuộc nhóm 12 thẻ phổ biến nhất; một câu hỏi có thể đóng góp vào nhiều cột, còn câu hỏi không có thẻ nào trong nhóm này không đóng góp vào ô nào. Để tính Purity, NMI, ARI và V-Measure, hệ thống chỉ chọn những câu hỏi có đúng một thẻ thuộc Top-12.");
+            if (multiTop12Ex != null) {
+                filterEx.append(" Ví dụ, câu ").append(multiTop12Ex.getId())
+                        .append(" có cả ").append(String.join(" và ", multiTop12Matched))
+                        .append(" nên đóng góp vào ").append(multiTop12Matched.size())
+                        .append(" cột của Heatmap và bị loại khỏi tập đơn nhãn.");
+            }
+            if (singleTop12MultiTagEx != null) {
+                filterEx.append(" Ngược lại, câu ").append(singleTop12MultiTagEx.getId())
+                        .append(" mang ").append(singleTop12MultiTagEx.getTags().size())
+                        .append(" thẻ [").append(String.join(", ", singleTop12MultiTagEx.getTags()))
+                        .append("] nhưng chỉ có ").append(singleTop12MatchedTag)
+                        .append(" thuộc Top-12 nên vẫn được giữ lại trong tập đơn nhãn với nhãn ")
+                        .append(singleTop12MatchedTag).append(".");
+            }
+            addBullet(doc, filterEx.toString());
         }
     }
 
@@ -2452,6 +2488,11 @@ public final class DocxReportGenerator {
 
         double maxWidthPt = 445.0;
         double maxHeightPt = 315.0;
+        String fileLower = imgPath.getFileName().toString().toLowerCase(Locale.ROOT);
+        if (fileLower.contains("overview") || fileLower.contains("predictor")) {
+            maxWidthPt = 452.0;
+            maxHeightPt = 430.0;
+        }
         double ratio = (double) img.getHeight() / img.getWidth();
         double widthPt = maxWidthPt;
         double heightPt = widthPt * ratio;
