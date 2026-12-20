@@ -1226,7 +1226,7 @@ public final class DocxReportGenerator {
                 new int[]{1300, 2200, 900, 4629});
 
         addH2(doc, "3.6. Kiến trúc Web Demo Javalin 4.6.8 và Live Predictor");
-        addBody(doc, "Module web-demo xây dựng bằng Javalin 4.6.8 trên Java 8 [11] (tệp shaded JAR 5,68 MiB sau khi loại trừ Hadoop, Apache POI và JFreeChart; giới hạn RAM -Xmx256m). Kịch bản khởi động container sao chép JAR sang /tmp/web-demo-1.0.0.jar kèm cờ -Dsun.zip.disableMemoryMapping=true để tránh lỗi SIGBUS khi ghi đè volume. Lớp PredictorService nạp sẵn vocab.tsv, centroids_final.tsv và clusters.json, tái sử dụng trực tiếp TextPreprocessor từ mr-kmeans để đồng nhất phép biến đổi TF-IDF L2. Giao diện đóng gói cục bộ Chart.js 4.4.3 (/vendor/chart.umd.min.js) nhằm hoạt động không cần Internet.");
+        addBody(doc, "Web Demo dùng Javalin 4.6.8 trên Java 8 [11]. Khi khởi động, PredictorService nạp vocab.tsv, centroids_final.tsv và clusters.json. Dịch vụ dùng chung TextPreprocessor với mr-kmeans để xử lý câu hỏi mới và tạo vector TF-IDF chuẩn hóa L2. Chart.js 4.4.3 được đóng gói cục bộ để hiển thị biểu đồ khi không có Internet.");
 
         addTableCaption(doc, "Bảng 3.7: Đặc tả 6 điểm cuối REST API của ứng dụng Web Demo Javalin 4.6.8.");
         addStyledTable(doc,
